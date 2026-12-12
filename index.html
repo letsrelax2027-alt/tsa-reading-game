@@ -62,6 +62,13 @@ h1{font-size:clamp(34px,6vw,54px);margin:8px 0 6px;line-height:1.15}
 .line .zh{font-size:21px;color:#0b7285;font-weight:700;margin-top:4px;line-height:1.5}
 .line.reading{background:#fff3bf;outline:4px solid var(--yellow)}
 .line.evidence{background:#d3f9d8;outline:5px solid var(--green);animation:pulse 1s ease-in-out 3}
+.linebtns{display:flex;flex-direction:column;gap:8px;align-items:center;flex:0 0 auto}
+.zhbtn{border:3px solid var(--green);background:#e6fcf5;color:#0b5d33;border-radius:999px;font-weight:900;line-height:1.2}
+.zhbtn.on{background:var(--green);color:#fff}
+.line .zhbtn{font-size:16px;padding:6px 10px;min-height:44px;white-space:nowrap}
+.qtools{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.qtools .zhbtn{font-size:20px;padding:12px 20px}
+.opt-zhbtn{flex:0 0 58px;align-self:center;height:58px;border-radius:50%;font-size:26px;line-height:1;padding:0}
 @keyframes pulse{50%{transform:scale(1.02)}}
 .qcard{position:sticky;top:96px}
 .qprog{font-size:19px;font-weight:900;color:var(--muted)}
@@ -129,6 +136,9 @@ h1{font-size:clamp(34px,6vw,54px);margin:8px 0 6px;line-height:1.15}
 .eq-head{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
 .eq-head .qtext{flex:1 1 220px;min-width:0}
 .readq{flex:0 1 auto;max-width:100%;white-space:normal;line-height:1.3;background:var(--sky);border:3px solid var(--line);color:var(--blue2);border-radius:999px;padding:10px 18px;font-size:20px;font-weight:900;font-family:"PingFang TC","Microsoft JhengHei",sans-serif;min-height:56px}
+.passage .zhbtn,.poster .zhbtn{font-size:15px;padding:3px 10px;min-height:36px;margin:0 2px;vertical-align:middle;white-space:nowrap;font-family:"PingFang TC","Microsoft JhengHei",sans-serif}
+.eq-head .zhbtn{font-size:20px;padding:10px 18px;min-height:56px;font-family:"PingFang TC","Microsoft JhengHei",sans-serif}
+.eopt-zhbtn{flex:0 0 52px;align-self:center;height:52px;border-radius:50%;font-size:24px;line-height:1;padding:0;font-family:"PingFang TC","Microsoft JhengHei",sans-serif}
 .sheet .reading{background:#fff3bf;outline:4px solid var(--yellow);border-radius:8px}
 .passage .zh-under{margin:2px 0 12px;padding:7px 11px;background:#eefafb;border-radius:8px;line-height:1.55}
 .poster .zh-under{margin-top:2px;line-height:1.5}
@@ -427,7 +437,7 @@ function showHome(){stopSpeak();cur=null;play=null;
  if(!identity){showIdentity();return;}
  var h='<div class="studentbar"><span>👤 '+esc(studentLabel())+'</span><button class="switchbtn" onclick="showIdentity()">🔄 換學生 Switch student</button></div>'
   +'<h1>選擇年份 Choose a year 👇</h1><p class="sub">小三英文閱讀 Primary 3 English Reading · '+(S.mode==='exam'?'📝 考試模式 Exam Mode：試卷排版，提供翻譯和朗讀幫助 Exam paper layout, with translation and read-aloud help':'🌈 支援模式 Support Mode：提供朗讀和翻譯幫助 With read-aloud and translation help')+'</p>'
-   +'<section class="howto"><h2>🎮 遊戲簡介 How to play</h2><ol><li>選擇年份和文章。Choose a year and a text.</li><li>閱讀文章，回答問題。題目和選項都可以使用 🔊 朗讀 Read Aloud 和 🌐 翻譯 Translation。Read the text and answer the questions. Questions and options can be read aloud and translated.</li><li>答對問題，得到星星分數；到 🎁 獎品店 Prize Shop 換取獎品。Earn star points for correct answers, then spend them on prizes.</li></ol><p class="score-line">⭐ 第一次答對得 10 分 Correct first time: 10 points · 看過提示後答對得 5 分 Correct after a hint: 5 points</p></section><div class="years">';
+   +'<section class="howto"><h2>🎮 遊戲簡介 How to play</h2><ol><li>選擇年份和文章。Choose a year and a text.</li><li>閱讀文章，回答問題。每一句、每一題和每個選項旁邊都有 🔊 朗讀和 🌐 翻譯按鈕，只翻譯你需要的地方；也可以按「全部翻譯」。Read the text and answer the questions. Every line, question and option has its own 🔊 Read Aloud and 🌐 Translation button, so you can translate only what you need, or press Show All.</li><li>答對問題，得到星星分數；到 🎁 獎品店 Prize Shop 換取獎品。Earn star points for correct answers, then spend them on prizes.</li></ol><p class="score-line">⭐ 第一次答對得 10 分 Correct first time: 10 points · 看過提示後答對得 5 分 Correct after a hint: 5 points</p></section><div class="years">';
  DATA.slice().reverse().forEach(function(d){var texts=uniqueTexts(d),q=0;texts.forEach(function(item){q+=item.text.questions.length;});
   h+='<button class="year" onclick="showYear('+d.year+')">'+d.year+'<small>'+texts.length+' 篇文章 texts · '+q+' 題 questions</small></button>';});
  h+='</div><div class="note">💡 同一年重複出現的文章只會顯示一次。Repeated texts in the same year are shown only once.<br>2016、2017 年小三是試行／研究試卷，考評局沒有提供，所以沒有這兩年。There are no 2016 or 2017 papers because they were tryout / research papers and were not provided.</div>';
@@ -447,12 +457,19 @@ function openUnique(y,ui){stopSpeak();var item=uniqueTexts(findYear(y))[ui];
  if(S.mode==='exam')startExam();else startSupport();
 }
 function playHead(){return '<div class="playhead"><button class="back" onclick="showYear('+cur.year+')">⬅ 文章 Texts</button><span class="chip">'+cur.year+' · '+esc(sourceLabel(cur))+'</span><h1>'+esc(cur.displayTitle)+'</h1></div>';}
+/* ---------- PER-ITEM TRANSLATION ---------- */
+function zhItems(){return document.querySelectorAll('.zhitem');}
+function setZhItem(el,show){el.style.display=show?'block':'none';var b=document.querySelector('[data-zh="'+el.id+'"]');if(b){b.classList.toggle('on',show);b.setAttribute('aria-pressed',show?'true':'false');}}
+function allZhShown(){var items=zhItems();if(!items.length)return false;for(var i=0;i<items.length;i++){if(items[i].style.display==='none')return false;}return true;}
+function syncZhBtns(){var all=allZhShown();if(play)play.allZh=all;document.querySelectorAll('.zh-all-btn').forEach(function(b){b.setAttribute('aria-pressed',all?'true':'false');b.classList.toggle('on',all);b.textContent=all?'🌐 隱藏全部 Hide All':'🌐 全部翻譯 Show All';});}
+function toggleZhItem(btn){var el=document.getElementById(btn.getAttribute('data-zh'));if(!el)return;setZhItem(el,el.style.display==='none');syncZhBtns();}
+function toggleAllZh(){var show=!allZhShown();zhItems().forEach(function(el){setZhItem(el,show);});syncZhBtns();}
 /* ---------- SUPPORT MODE ---------- */
 function startSupport(){var t=cur.text;
- play={qi:0,hint:false,earned:0,firstTry:0,answered:false,showZh:false,readToken:0};
+ play={qi:0,hint:false,earned:0,firstTry:0,answered:false,allZh:false,readToken:0};
  var h=playHead()+'<div class="cols"><section class="card"><p class="intro">'+esc(t.intro)+'</p>';
- h+='<div class="tools"><button class="tool" onclick="readAll()">🔊 朗讀全文 Read all</button><button class="tool orange" onclick="supportStopRead()">⏹ 停止 Stop</button><button class="tool green" id="zhBtn" aria-pressed="false" onclick="toggleZh()">🌐 中文翻譯 Chinese Translation</button></div><div id="lines">';
- t.lines.forEach(function(l,i){h+='<div class="line" id="line'+i+'"><button class="say" aria-label="朗讀這一句 Read this line" onclick="readLine('+i+')">🔊</button><div><div class="en">'+esc(l.en)+'</div><div class="zh" style="display:none">'+esc(l.zh)+'</div></div></div>';});
+ h+='<div class="tools"><button class="tool" onclick="readAll()">🔊 朗讀全文 Read all</button><button class="tool orange" onclick="supportStopRead()">⏹ 停止 Stop</button><button class="tool green zh-all-btn" aria-pressed="false" onclick="toggleAllZh()">🌐 全部翻譯 Show All</button></div><div id="lines">';
+ t.lines.forEach(function(l,i){h+='<div class="line" id="line'+i+'"><div class="linebtns"><button class="say" aria-label="朗讀這一句 Read this line" onclick="readLine('+i+')">🔊</button><button class="zhbtn" data-zh="lzh'+i+'" aria-pressed="false" aria-label="翻譯這一句 Translation for this line" title="翻譯這一句 Translation for this line" onclick="toggleZhItem(this)">🌐 翻譯</button></div><div><div class="en">'+esc(l.en)+'</div><div class="zh zhitem" id="lzh'+i+'" style="display:none">'+esc(l.zh)+'</div></div></div>';});
  h+='</div></section><section class="card qcard" id="qcard"></section></div>';
  app.innerHTML=h;window.scrollTo({top:0,behavior:"instant"});renderQ();
 }
@@ -466,24 +483,20 @@ function readAll(){supportStopRead();var token=play.readToken;var i=0;
   if(el){el.classList.add('reading');el.scrollIntoView({block:'nearest',behavior:'smooth'});}
   speak(cur.text.lines[i].en,function(){i++;next();});}
  next();}
-function toggleZh(){play.showZh=!play.showZh;
- document.querySelectorAll('#lines .zh').forEach(function(el){el.style.display=play.showZh?'block':'none';});
- document.querySelectorAll('#qcard .qzh, #qcard .opt-zh').forEach(function(el){el.style.display=play.showZh?'block':'none';});
- var b=document.getElementById('zhBtn');if(b){b.classList.toggle('on',play.showZh);b.setAttribute('aria-pressed',play.showZh?'true':'false');}}
 function renderQ(keep){var t=cur.text,q=t.questions[play.qi];if(!keep){play.hint=false;play.answered=false;}
  document.querySelectorAll('.line.evidence').forEach(function(el){el.classList.remove('evidence');});
  var h='<div class="qprog">第 '+(play.qi+1)+' 題 Question '+(play.qi+1)+' / '+t.questions.length+'</div><div class="dots">';
  t.questions.forEach(function(_,i){h+='<span class="dot '+(i<play.qi?'done':i===play.qi?'now':'')+'"></span>';});
  h+='</div><div class="qtext">'+esc(q.q)+'</div>';
- if(q.q_zh)h+='<p class="qzh" style="display:'+(play.showZh?'block':'none')+'">'+esc(q.q_zh)+'</p>';
- h+='<button class="tool" onclick="readQ()">🔊 讀題目和選項 Read question and options</button>';
+ if(q.q_zh)h+='<p class="qzh zhitem" id="qzh" style="display:'+(play.allZh?'block':'none')+'">'+esc(q.q_zh)+'</p>';
+ h+='<div class="qtools"><button class="tool" onclick="readQ()">🔊 讀題目和選項 Read question and options</button>'+(q.q_zh?'<button class="zhbtn'+(play.allZh?' on':'')+'" data-zh="qzh" aria-pressed="'+(play.allZh?'true':'false')+'" onclick="toggleZhItem(this)">🌐 翻譯這一題 Translate this question</button>':'')+'</div>';
  if(q.needs_picture)h+='<div class="picnote">📷 請看試卷裏的圖畫。Look at the picture in the paper.</div>';
  h+='<div class="opts">';
  q.options.forEach(function(o,i){var oz=(q.options_zh&&q.options_zh[i])||'';
-  h+='<div class="optrow"><button class="opt" id="opt'+i+'" onclick="answer('+i+')"><span class="letter">'+'ABCD'[i]+'</span><span class="opt-main">'+esc(o)+(oz?'<span class="opt-zh" style="display:'+(play.showZh?'block':'none')+'">'+esc(oz)+'</span>':'')+'</span></button>'
-   +'<button class="opt-say" aria-label="朗讀選項 '+'ABCD'[i]+' Read option '+'ABCD'[i]+'" title="朗讀選項 '+'ABCD'[i]+' Read option '+'ABCD'[i]+'" onclick="readOption('+i+')">🔊</button></div>';});
+  h+='<div class="optrow"><button class="opt" id="opt'+i+'" onclick="answer('+i+')"><span class="letter">'+'ABCD'[i]+'</span><span class="opt-main">'+esc(o)+(oz?'<span class="opt-zh zhitem" id="ozh'+i+'" style="display:'+(play.allZh?'block':'none')+'">'+esc(oz)+'</span>':'')+'</span></button>'
+   +'<button class="opt-say" aria-label="朗讀選項 '+'ABCD'[i]+' Read option '+'ABCD'[i]+'" title="朗讀選項 '+'ABCD'[i]+' Read option '+'ABCD'[i]+'" onclick="readOption('+i+')">🔊</button>'+(oz?'<button class="zhbtn opt-zhbtn'+(play.allZh?' on':'')+'" data-zh="ozh'+i+'" aria-pressed="'+(play.allZh?'true':'false')+'" aria-label="翻譯選項 '+'ABCD'[i]+' Translation for option '+'ABCD'[i]+'" title="翻譯選項 '+'ABCD'[i]+' Translation for option '+'ABCD'[i]+'" onclick="toggleZhItem(this)">🌐</button>':'')+'</div>';});
  h+='</div><div class="feedback" id="fb"></div><button class="next" id="nextBtn" onclick="nextQ()">'+(play.qi+1<t.questions.length?'下一題 Next question ➡':'完成 Finish 🎉')+'</button>';
- document.getElementById('qcard').innerHTML=h;
+ document.getElementById('qcard').innerHTML=h;syncZhBtns();
 }
 function readQ(){supportStopRead();var token=play.readToken;var q=cur.text.questions[play.qi];
  speak(q.q,function(){if(!play||play.readToken!==token)return;var i=0;
@@ -522,20 +535,20 @@ function finishSupport(){var t=cur.text,total=t.questions.length;
 /* ---------- EXAM MODE ---------- */
 function isPoster(t){return /poster|notice|menu|timetable|table|card|sign|list/i.test(t.intro+' '+t.title);}
 function startExam(){var t=cur.text;
- play={sel:{},checked:false,showZh:false,earned:0};
- var h=playHead()+'<div id="scorebar"></div><div class="exam-tools" role="group" aria-label="考試支援 Exam help"><button class="tool exam-tool" onclick="examReadAll()">🔊 朗讀文章 Read passage</button><button class="tool green exam-tool exam-zh-btn" aria-pressed="false" onclick="examToggleZh()">🌐 翻譯中文 Translation</button><button class="tool orange exam-tool" onclick="examStopRead()">⏹ 停止 Stop</button></div><div class="sheet"><div class="exam-head"><div class="yr">'+cur.year+' 小三英文 Primary 3 English</div><div class="sch">試卷 Paper '+esc(sourcePapers(cur))+' · 閱讀理解 Reading</div></div>';
+ play={sel:{},checked:false,allZh:false,earned:0};
+ var h=playHead()+'<div id="scorebar"></div><div class="exam-tools" role="group" aria-label="考試支援 Exam help"><button class="tool exam-tool" onclick="examReadAll()">🔊 朗讀文章 Read passage</button><button class="tool green exam-tool zh-all-btn" aria-pressed="false" onclick="toggleAllZh()">🌐 全部翻譯 Show All</button><button class="tool orange exam-tool" onclick="examStopRead()">⏹ 停止 Stop</button></div><div class="sheet"><div class="exam-head"><div class="yr">'+cur.year+' 小三英文 Primary 3 English</div><div class="sch">試卷 Paper '+esc(sourcePapers(cur))+' · 閱讀理解 Reading</div></div>';
  h+='<h2>第 '+t.part+' 部分 Part '+t.part+'</h2><p class="eintro">'+esc(t.intro)+'</p>';
- if(isPoster(t)){h+='<div class="poster">';t.lines.forEach(function(l,i){h+='<div class="pline" id="eline'+i+'">'+esc(l.en)+'<div class="zh-under" style="display:none">'+esc(l.zh)+'</div></div>';});h+='</div>';}
+ if(isPoster(t)){h+='<div class="poster">';t.lines.forEach(function(l,i){h+='<div class="pline" id="eline'+i+'">'+esc(l.en)+' <button class="zhbtn" data-zh="ezh'+i+'" aria-pressed="false" aria-label="翻譯這一句 Translation for this line" title="翻譯這一句 Translation for this line" onclick="toggleZhItem(this)">🌐 翻譯</button><div class="zh-under zhitem" id="ezh'+i+'" style="display:none">'+esc(l.zh)+'</div></div>';});h+='</div>';}
  else{h+='<div class="passage"><strong>'+esc(t.title)+'</strong><br>';
   t.lines.forEach(function(l,i){var br=/^[A-Z][A-Za-z ]{0,18}:/.test(l.en)||l.en.length<28;
-   h+=(br&&i>0?'<br>':'')+'<span class="ev-span" id="eline'+i+'">'+esc(l.en)+'</span> <span class="zh-under" style="display:none">'+esc(l.zh)+'</span>'+(br?'<br>':' ');});
+   h+=(br&&i>0?'<br>':'')+'<span class="ev-span" id="eline'+i+'">'+esc(l.en)+'</span> <button class="zhbtn" data-zh="ezh'+i+'" aria-pressed="false" aria-label="翻譯這一句 Translation for this line" title="翻譯這一句 Translation for this line" onclick="toggleZhItem(this)">🌐 翻譯</button> <span class="zh-under zhitem" id="ezh'+i+'" style="display:none">'+esc(l.zh)+'</span>'+(br?'<br>':' ');});
   h+='</div>';}
- t.questions.forEach(function(q,qi){h+='<div class="eq" id="eq'+qi+'"><div class="eq-head"><div class="qtext">'+(qi+1)+'. '+esc(q.q)+'</div><button class="readq" aria-label="Read question '+(qi+1)+' 讀第'+(qi+1)+'題" onclick="examReadQ('+qi+')">🔊 讀題目和選項 Read question and options</button></div>';
-  if(q.q_zh)h+='<div class="zh-under exam-q-zh" style="display:none">'+esc(q.q_zh)+'</div>';
+ t.questions.forEach(function(q,qi){h+='<div class="eq" id="eq'+qi+'"><div class="eq-head"><div class="qtext">'+(qi+1)+'. '+esc(q.q)+'</div><button class="readq" aria-label="Read question '+(qi+1)+' 讀第'+(qi+1)+'題" onclick="examReadQ('+qi+')">🔊 讀題目和選項 Read question and options</button>'+(q.q_zh?'<button class="zhbtn" data-zh="eqzh'+qi+'" aria-pressed="false" onclick="toggleZhItem(this)">🌐 翻譯這一題 Translate this question</button>':'')+'</div>';
+  if(q.q_zh)h+='<div class="zh-under exam-q-zh zhitem" id="eqzh'+qi+'" style="display:none">'+esc(q.q_zh)+'</div>';
   if(q.needs_picture)h+='<div class="picnote">📷 請看試卷裏的圖畫。Look at the picture in the paper.</div>';
   h+='<div class="eopts">';q.options.forEach(function(o,i){var oz=(q.options_zh&&q.options_zh[i])||'';
-   h+='<div class="eoptrow"><button class="eopt" id="eopt'+qi+'-'+i+'" onclick="examPick('+qi+','+i+')"><span class="radio">'+'ABCD'[i]+'</span><span class="eopt-main">'+esc(o)+(oz?'<span class="zh-under opt-zh" style="display:none">'+esc(oz)+'</span>':'')+'</span></button>'
-    +'<button class="eopt-say" aria-label="朗讀選項 '+'ABCD'[i]+' Read option '+'ABCD'[i]+'" title="朗讀選項 '+'ABCD'[i]+' Read option '+'ABCD'[i]+'" onclick="examReadOption('+qi+','+i+')">🔊</button></div>';});
+   h+='<div class="eoptrow"><button class="eopt" id="eopt'+qi+'-'+i+'" onclick="examPick('+qi+','+i+')"><span class="radio">'+'ABCD'[i]+'</span><span class="eopt-main">'+esc(o)+(oz?'<span class="zh-under opt-zh zhitem" id="eozh'+qi+'-'+i+'" style="display:none">'+esc(oz)+'</span>':'')+'</span></button>'
+    +'<button class="eopt-say" aria-label="朗讀選項 '+'ABCD'[i]+' Read option '+'ABCD'[i]+'" title="朗讀選項 '+'ABCD'[i]+' Read option '+'ABCD'[i]+'" onclick="examReadOption('+qi+','+i+')">🔊</button>'+(oz?'<button class="zhbtn eopt-zhbtn" data-zh="eozh'+qi+'-'+i+'" aria-pressed="false" aria-label="翻譯選項 '+'ABCD'[i]+' Translation for option '+'ABCD'[i]+'" title="翻譯選項 '+'ABCD'[i]+' Translation for option '+'ABCD'[i]+'" onclick="toggleZhItem(this)">🌐</button>':'')+'</div>';});
   h+='</div><div id="review'+qi+'"></div></div>';});
  h+='</div><div class="examfoot" id="examfoot"><p style="font-size:21px;font-weight:800">完成全部題目後，按「提交並檢查答案」。Finish all the questions, then submit and check your answers.</p><button class="checkbtn" onclick="examCheck()">✔ 提交並檢查答案 Submit and check answers</button></div>';
  app.innerHTML=h;window.scrollTo({top:0,behavior:"instant"});
@@ -560,17 +573,14 @@ function examCheck(){examStopRead();var t=cur.text;var missing=t.questions.lengt
  if(!old||stars>old.stars)S.progress[cur.key]={stars:stars};save();
  if(correct>0)confetti();
  document.getElementById('scorebar').innerHTML='<div class="scorebar">📝 成績 Result：'+correct+' / '+t.questions.length+' 題答對 correct · +⭐'+play.earned+' 分 points<br><span class="stars">'+'★★★'.slice(0,stars)+'☆☆☆'.slice(0,3-stars)+'</span><br><span class="record-status" id="recordStatus">⏳ 正在記錄… Sending…</span></div>';
- examApplyZh();document.getElementById('examfoot').innerHTML='<div class="rowbtns"><button class="tool green exam-zh-btn" aria-pressed="false" onclick="examToggleZh()">🌐 翻譯中文 Translation</button><button class="tool" onclick="showShop(\'pet\')">🎁 去獎品店 Prize Shop</button><button class="tool orange" onclick="showYear('+cur.year+')">📖 選擇另一篇 Choose another text</button><button class="tool" onclick="setMode(\'support\')">🌈 以支援模式重溫 Review in Support Mode</button></div>';
+ examApplyZh();document.getElementById('examfoot').innerHTML='<div class="rowbtns"><button class="tool green zh-all-btn" aria-pressed="false" onclick="toggleAllZh()">🌐 全部翻譯 Show All</button><button class="tool" onclick="showShop(\'pet\')">🎁 去獎品店 Prize Shop</button><button class="tool orange" onclick="showYear('+cur.year+')">📖 選擇另一篇 Choose another text</button><button class="tool" onclick="setMode(\'support\')">🌈 以支援模式重溫 Review in Support Mode</button></div>';
  submitCompletion('考試',correct,t.questions.length,play.earned,stars);
  examApplyZh();window.scrollTo({top:0,behavior:"instant"});
 }
 function examEvidence(qi){document.querySelectorAll('.evidence').forEach(function(el){el.classList.remove('evidence');});
  var first=null;(cur.text.questions[qi].evidence||[]).forEach(function(li){var el=document.getElementById('eline'+li);if(el){el.classList.add('evidence');if(!first)first=el;}});
  if(first)first.scrollIntoView({block:'center',behavior:'smooth'});}
-function examToggleZh(){play.showZh=!play.showZh;examApplyZh();}
-function examApplyZh(){document.querySelectorAll('.zh-under').forEach(function(el){el.style.display=play.showZh?'block':'none';});
- document.querySelectorAll('.exam-zh-btn').forEach(function(b){b.setAttribute('aria-pressed',play.showZh?'true':'false');
-  b.textContent=play.showZh?'🌐 隱藏翻譯 Hide translation':'🌐 翻譯中文 Translation';});}
+function examApplyZh(){syncZhBtns();}
 function examStopRead(){if(play)play.readToken=(play.readToken||0)+1;stopSpeak();}
 function examReadAll(){examStopRead();var token=play.readToken;var i=0;
  function next(){if(!play||play.readToken!==token)return;
