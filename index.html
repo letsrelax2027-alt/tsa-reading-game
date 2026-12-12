@@ -332,9 +332,40 @@ function submitCompletion(mode,correct,total,earned,stars){
  });
 }
 function stopSpeak(){if(window.speechSynthesis)speechSynthesis.cancel();document.querySelectorAll('.reading').forEach(function(el){el.classList.remove('reading');});}
+function cleanForSpeech(text){
+ var t=String(text==null?'':text);
+ // Fill-in blanks: read "blank" once, never "underscore underscore ..."
+ t=t.replace(/_{2,}/g,' blank ');
+ t=t.replace(/_/g,' ');
+ // Class levels: P.2 -> Primary 2, P.3B -> Primary 3 B
+ t=t.replace(/\bP\.([1-6])([A-Za-z])\b/g,'Primary $1 $2');
+ t=t.replace(/\bP\.([1-6])\b/g,'Primary $1');
+ // Titles and common abbreviations (Miss stays as it is)
+ t=t.replace(/\bMrs\.?(?=\s|$)/g,'Missus');
+ t=t.replace(/\bMr\.?(?=\s|$)/g,'Mister');
+ t=t.replace(/\bDr\.?(?=\s|$)/g,'Doctor');
+ t=t.replace(/\bNo\.\s*(?=\d)/g,'Number ');
+ // Times: a.m./p.m. and 3 pm -> 3 P M (never touch the verb "am")
+ t=t.replace(/\ba\.m\.?/gi,'A M');
+ t=t.replace(/\bp\.m\.?/gi,'P M');
+ t=t.replace(/(\d)\s*(am|pm)\b/gi,function(m,n,ap){return n+' '+ap.charAt(0).toUpperCase()+' M';});
+ // Money: $50 -> 50 dollars, $1 -> 1 dollar, $10.50 -> 10 dollars 50 cents
+ t=t.replace(/\$\s*(\d+)(?:\.(\d{1,2}))?/g,function(m,d,c){
+  var out=d+(d==='1'?' dollar':' dollars');
+  if(c){var cents=parseInt((c+'0').slice(0,2),10);if(cents)out+=' '+cents+(cents===1?' cent':' cents');}
+  return out;
+ });
+ t=t.replace(/&/g,' and ');
+ t=t.replace(/(\d)\s*%/g,'$1 percent');
+ // Strip decorative symbols and emoji so they are not read aloud
+ t=t.replace(/[\u2600-\u27BF\u2B00-\u2BFF\uFE0F\u200D]/g,' ');
+ t=t.replace(/[\uD83C-\uD83E][\uDC00-\uDFFF]/g,' ');
+ t=t.replace(/[★☆●○■□▲△◆◇♥♡✓✔✗✘→←↑↓•·~^`|\\]/g,' ');
+ return t.replace(/\s+/g,' ').replace(/\s+([.,!?;:])/g,'$1').trim();
+}
 function speak(text,onend){
  if(!window.speechSynthesis){if(onend)onend();return;}
- var u=new SpeechSynthesisUtterance(text);u.lang='en-GB';u.rate=0.85;
+ var u=new SpeechSynthesisUtterance(cleanForSpeech(text));u.lang='en-GB';u.rate=0.85;
  var vs=speechSynthesis.getVoices();for(var i=0;i<vs.length;i++){if(/^en[-_]/i.test(vs[i].lang)){u.voice=vs[i];break;}}
  if(onend)u.onend=onend;u.onerror=onend||null;
  speechSynthesis.speak(u);
