@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <link rel="icon" href="data:,">
-<title>TSA Reading Game 小三閱讀遊戲</title>
+<title>小三英文閱讀遊戲 TSA Reading Game</title>
 <style>
 *{box-sizing:border-box}
 :root{--ink:#17304f;--blue:#1479d6;--blue2:#0b5cab;--sky:#e8f4ff;--yellow:#ffd93b;--green:#22a35a;--red:#e5484d;--purple:#7c4dff;--card:#fff;--muted:#5b718c;--line:#cfe2f2}
@@ -33,7 +33,8 @@ h1{font-size:clamp(34px,6vw,54px);margin:8px 0 6px;line-height:1.15}
 .year{background:var(--card);border:4px solid var(--line);border-radius:24px;padding:20px 10px;font-size:38px;font-weight:900;color:var(--blue2);box-shadow:0 6px 0 var(--line)}
 .year small{display:block;font-size:17px;color:var(--muted);margin-top:6px}
 .year:active{transform:translateY(4px);box-shadow:none}
-.note{margin-top:22px;background:#fff;border:3px dashed #ffa94d;border-radius:18px;padding:16px 20px;font-size:19px;font-weight:700}
+.howto{background:#fff;border:4px solid var(--yellow);border-radius:24px;padding:18px 22px;margin:0 0 24px;box-shadow:0 6px 0 #f0d060}.howto h2{margin:0 0 12px;font-size:28px}.howto ol{margin:0;padding-left:30px;font-size:21px;font-weight:800;line-height:1.65}.howto .score-line{margin:12px 0 0;font-size:20px;font-weight:800;color:var(--muted)}
+.note{margin-top:22px;background:#fff;border:3px dashed #ffa94d;border-radius:18px;padding:16px 20px;font-size:19px;font-weight:700;line-height:1.6}
 .back{background:#fff;border:3px solid var(--line);border-radius:999px;padding:10px 20px;font-size:20px;font-weight:900;color:var(--blue2)}
 .paper{margin:26px 0 12px;font-size:30px}
 .texts{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
@@ -182,19 +183,19 @@ h1{font-size:clamp(34px,6vw,54px);margin:8px 0 6px;line-height:1.15}
 .record-status.wait{background:#ffe3e3;color:#c92a2a}
 .teacher{margin-top:50px;text-align:center}
 .teacher button{background:transparent;color:var(--muted);font-size:17px;font-weight:700;text-decoration:underline;padding:14px}
-@media(max-width:860px){.cols{grid-template-columns:1fr}.qcard{position:static}.line .en{font-size:25px}.logo{font-size:22px}.mode button{padding:8px 11px;font-size:17px}.shopbtn{font-size:18px;padding:10px 14px}.points{font-size:21px;padding:7px 13px}}
+@media(max-width:860px){.cols{grid-template-columns:1fr}.qcard{position:static}.line .en{font-size:25px}.logo{font-size:21px;width:100%}.logo small{font-size:14px}.mode button{padding:8px 10px;font-size:16px}.shopbtn{font-size:17px;padding:9px 14px}.points{font-size:18px;padding:7px 13px}.howto ol{font-size:20px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 <header class="top"><div class="top-in">
-  <div class="logo">📖 TSA Reading Game<small>小三英文閱讀遊戲</small></div>
-  <div class="mode" role="group" aria-label="Mode 模式">
-    <button id="modeSupport" onclick="setMode('support')">🌈 支援模式</button>
-    <button id="modeExam" onclick="setMode('exam')">📝 考試模式</button>
+  <div class="logo">📖 TSA Reading Game<small>小三英文閱讀遊戲 · Primary 3 English Reading Game</small></div>
+  <div class="mode" role="group" aria-label="模式 Mode">
+    <button id="modeSupport" onclick="setMode('support')">🌈 支援模式 Support</button>
+    <button id="modeExam" onclick="setMode('exam')">📝 考試模式 Exam</button>
   </div>
-  <div class="points" id="points" aria-label="Points 分數">⭐ 0</div>
-  <button class="shopbtn" onclick="showShop('pet')">🎁 獎品店 Shop</button>
+  <div class="points" id="points" aria-label="分數 Points">⭐ 0 分 Points</div>
+  <button class="shopbtn" onclick="showShop('pet')">🎁 獎品店 Prize Shop</button>
 </div></header>
 <main class="wrap" id="app"></main>
 <div class="modal" id="modal"><div class="box" id="modalBox"></div></div>
@@ -223,7 +224,7 @@ function loadProfile(){
  try{localStorage.removeItem(LS);}catch(e){}
 }
 function save(){if(identity){if(!profiles)profiles={};profiles[identityKey(identity)]=S;persistProfiles();}renderPoints();}
-function renderPoints(){document.getElementById('points').textContent='⭐ '+S.points;
+function renderPoints(){document.getElementById('points').textContent='⭐ '+S.points+' 分 Points';
  document.getElementById('modeSupport').className=S.mode==='support'?'on':'';
  document.getElementById('modeExam').className=S.mode==='exam'?'on':'';
  if(S.bg)document.body.setAttribute('data-bg',S.bg);else document.body.removeAttribute('data-bg');}
@@ -243,7 +244,7 @@ var identity=null;
 try{identity=JSON.parse(localStorage.getItem(ID_LS)||'null');}catch(e){}
 identity=normalizeIdentity(identity);
 if(identity){try{localStorage.setItem(ID_LS,JSON.stringify(identity));}catch(e){}loadProfile();}
-function studentLabel(){return identity?(identity.cls+' · '+identity.num+'號 · '+identity.name):'';}
+function studentLabel(){return identity?(identity.cls+' 班 Class · 學號 No. '+identity.num+' · '+identity.name):'';}
 function idField(id,label,hint,value,attrs){
  return '<label class="id-field" for="'+id+'">'+label+' <small>'+hint+'</small>'
   +'<input id="'+id+'" value="'+esc(value)+'" autocomplete="off" '+attrs+'></label>';
@@ -251,16 +252,16 @@ function idField(id,label,hint,value,attrs){
 function showIdentity(){stopSpeak();cur=null;play=null;
  var id=identity||{cls:'',num:'',name:''};
  app.innerHTML='<section class="card identity"><div class="big-id">🙋</div>'
-  +'<h1>你係邊個？<br>Who are you?</h1>'
-  +'<p class="sub">填好先開始，老師會睇到你做咗邊篇。<br>Fill in, then start!</p>'
-  +'<p class="id-note">大細楷同 emoji 唔緊要 😊 系統會自動整理：<br>3a → 3A · 07 → 7 · Mary🌸 → MARY<br>同班同號再入，呢部機會攞番你嘅分數、獎品同進度。</p>'
+  +'<h1>你是誰？<br>Who are you?</h1>'
+  +'<p class="sub">請先填寫，然後開始。教師可以查看你完成了哪一篇文章。<br>Please fill in your details, then start. Your teacher can see which texts you have finished.</p>'
+  +'<p class="id-note">大小寫和 emoji 都沒有關係 😊 系統會自動整理：<br>3a → 3A · 07 → 7 · Mary🌸 → MARY<br>使用相同班別和學號再次進入，這台裝置會取回你的分數、獎品和進度。<br>Capital letters and emoji do not matter 😊 The system will tidy them up:<br>3a → 3A · 07 → 7 · Mary🌸 → MARY<br>Enter again with the same class and number, and this device will bring back your points, prizes and progress.</p>'
   +'<form id="idForm" novalidate>'
   +idField('idCls','🏫 班別 Class','例如 e.g. 3A',id.cls,'maxlength="16" autocapitalize="characters" placeholder="3A"')
   +idField('idNum','🔢 學號 Number','例如 e.g. 12',id.num,'maxlength="12" inputmode="numeric" placeholder="12"')
-  +idField('idName','🙋 姓名 Name','你嘅名 your name',id.name,'maxlength="40" autocapitalize="characters"')
+  +idField('idName','🙋 姓名 Name','你的姓名 your name',id.name,'maxlength="40" autocapitalize="characters"')
   +'<p class="id-error" id="idError" role="alert"></p>'
   +'<button type="submit" class="startbtn">▶ 開始 Start</button>'
-  +(identity?'<div class="rowbtns"><button type="button" class="back" onclick="showHome()">⬅ 返主頁 Back</button></div>':'')
+  +(identity?'<div class="rowbtns"><button type="button" class="back" onclick="showHome()">⬅ 返回主頁 Back</button></div>':'')
   +'</form></section>';
  document.getElementById('idForm').addEventListener('submit',saveIdentity);
  window.scrollTo({top:0,behavior:"instant"});
@@ -275,7 +276,7 @@ function saveIdentity(ev){ev.preventDefault();
   if(!pair[1]&&!missing)missing=el;
  });
  if(missing){
-  document.getElementById('idError').textContent='⚠️ 請填晒三格：班別、學號、姓名（emoji 唔計㗎）。Please fill in all three.';
+  document.getElementById('idError').textContent='⚠️ 請填寫全部三欄：班別、學號、姓名（emoji 不計算）。Please fill in all three boxes: class, number and name (emoji do not count).';
   missing.focus();return;
  }
  if(identity)save();
@@ -316,7 +317,7 @@ function submitCompletion(mode,correct,total,earned,stars){
  var q=loadQueue();q.push(rec);storeQueue(q);
  flushQueue(function(ok){
   var el=document.getElementById('recordStatus');if(!el)return;
-  el.textContent=ok?'✓ 已記錄畀老師睇 Saved for teacher':'📴 未傳到，開返網絡會自動再傳 Will send again when online';
+  el.textContent=ok?'✓ 已記錄，教師可以查看 Saved for teacher':'📴 尚未傳送，恢復網絡連接後會自動再次傳送 Will send again when online';
   el.className='record-status '+(ok?'ok':'wait');
  });
 }
@@ -361,7 +362,7 @@ function uniqueTexts(d){
  return out;
 }
 function sourceLabel(item){
- return item.sources.map(function(s){return s.paper+' Part '+s.part;}).join(' · ');
+ return item.sources.map(function(s){return s.paper+' 第 '+s.part+' 部分 Part '+s.part;}).join(' · ');
 }
 function sourcePapers(item){
  var papers=[];
@@ -384,18 +385,19 @@ function completedCount(){
 function showHome(){stopSpeak();cur=null;play=null;
  if(!identity){showIdentity();return;}
  var h='<div class="studentbar"><span>👤 '+esc(studentLabel())+'</span><button class="switchbtn" onclick="showIdentity()">🔄 換學生 Switch student</button></div>'
-  +'<h1>Choose a year 揀年份 👇</h1><p class="sub">Primary 3 English Reading 小三英文閱讀 · '+(S.mode==='exam'?'📝 考試模式：試卷排版，有翻譯同朗讀幫你':'🌈 支援模式：有朗讀同翻譯幫你')+'</p><div class="years">';
+  +'<h1>選擇年份 Choose a year 👇</h1><p class="sub">小三英文閱讀 Primary 3 English Reading · '+(S.mode==='exam'?'📝 考試模式 Exam Mode：試卷排版，提供翻譯和朗讀幫助 Exam paper layout, with translation and read-aloud help':'🌈 支援模式 Support Mode：提供朗讀和翻譯幫助 With read-aloud and translation help')+'</p>'
+   +'<section class="howto"><h2>🎮 遊戲簡介 How to play</h2><ol><li>選擇年份和文章。Choose a year and a text.</li><li>閱讀文章，回答問題。可以使用 🔊 朗讀 Read Aloud 和 🌐 翻譯 Translation。Read the text and answer the questions.</li><li>答對問題，得到星星分數；到 🎁 獎品店 Prize Shop 換取獎品。Earn star points for correct answers, then spend them on prizes.</li></ol><p class="score-line">⭐ 第一次答對得 10 分 Correct first time: 10 points · 看過提示後答對得 5 分 Correct after a hint: 5 points</p></section><div class="years">';
  DATA.slice().reverse().forEach(function(d){var texts=uniqueTexts(d),q=0;texts.forEach(function(item){q+=item.text.questions.length;});
-  h+='<button class="year" onclick="showYear('+d.year+')">'+d.year+'<small>'+texts.length+' 篇文章 · '+q+' 題</small></button>';});
- h+='</div><div class="note">💡 同一年重覆出現嘅文章只會顯示一次。答中一題得 ⭐10 分，睇咗提示先答中得 ⭐5 分。儲分去 🎁 獎品店買寵物食物、貼紙同獎品！<br>2016、2017 年小三係試行／研究試卷，考評局冇提供，所以冇呢兩年。</div>';
- h+='<div class="teacher"><button onclick="askReset()">老師專用：重設分數同獎品 Teacher reset</button></div>';
+  h+='<button class="year" onclick="showYear('+d.year+')">'+d.year+'<small>'+texts.length+' 篇文章 texts · '+q+' 題 questions</small></button>';});
+ h+='</div><div class="note">💡 同一年重複出現的文章只會顯示一次。Repeated texts in the same year are shown only once.<br>2016、2017 年小三是試行／研究試卷，考評局沒有提供，所以沒有這兩年。There are no 2016 or 2017 papers because they were tryout / research papers and were not provided.</div>';
+ h+='<div class="teacher"><button onclick="askReset()">教師專用：重設分數和獎品 Teacher reset</button></div>';
  app.innerHTML=h;window.scrollTo({top:0,behavior:"instant"});
 }
 function showYear(y){stopSpeak();cur=null;play=null;var d=findYear(y),texts=uniqueTexts(d);
- var h='<button class="back" onclick="showHome()">⬅ 年份 Years</button><h1>'+y+' 年</h1><p class="sub">Choose a text 揀一篇文章 · 共 '+texts.length+' 篇（重覆文章只顯示一次）</p><div class="texts">';
+ var h='<button class="back" onclick="showHome()">⬅ 年份 Years</button><h1>'+y+' 年 Year '+y+'</h1><p class="sub">選擇一篇文章 Choose a text · 共 '+texts.length+' 篇 '+texts.length+' texts（重複文章只顯示一次 Repeated texts are shown once）</p><div class="texts">';
  texts.forEach(function(item,ui){var pr=progressFor(y,item);
   var st=pr?('★★★'.slice(0,pr.stars)+'☆☆☆'.slice(0,3-pr.stars)):'☆☆☆';
-  h+='<button class="textcard" onclick="openUnique('+y+','+ui+')"><div class="part">Text '+(ui+1)+'</div><div class="ttl">'+esc(item.displayTitle)+'</div><div class="meta">'+item.text.questions.length+' 題 questions</div><div class="stars">'+st+'</div><div class="source">📄 '+esc(sourceLabel(item))+'</div></button>';});
+  h+='<button class="textcard" onclick="openUnique('+y+','+ui+')"><div class="part">文章 '+(ui+1)+' · Text '+(ui+1)+'</div><div class="ttl">'+esc(item.displayTitle)+'</div><div class="meta">'+item.text.questions.length+' 題 questions</div><div class="stars">'+st+'</div><div class="source">📄 '+esc(sourceLabel(item))+'</div></button>';});
  h+='</div>';
  app.innerHTML=h;window.scrollTo({top:0,behavior:"instant"});
 }
@@ -408,8 +410,8 @@ function playHead(){return '<div class="playhead"><button class="back" onclick="
 function startSupport(){var t=cur.text;
  play={qi:0,hint:false,earned:0,firstTry:0,answered:false,showZh:false};
  var h=playHead()+'<div class="cols"><section class="card"><p class="intro">'+esc(t.intro)+'</p>';
- h+='<div class="tools"><button class="tool" onclick="readAll()">🔊 Read all 讀晒成篇</button><button class="tool orange" onclick="stopSpeak()">⏹ Stop 停</button><button class="tool green" id="zhBtn" onclick="toggleZh()">🇨🇳 中文翻譯</button></div><div id="lines">';
- t.lines.forEach(function(l,i){h+='<div class="line" id="line'+i+'"><button class="say" aria-label="Read line 讀呢句" onclick="readLine('+i+')">🔊</button><div><div class="en">'+esc(l.en)+'</div><div class="zh" style="display:none">'+esc(l.zh)+'</div></div></div>';});
+ h+='<div class="tools"><button class="tool" onclick="readAll()">🔊 朗讀全文 Read all</button><button class="tool orange" onclick="stopSpeak()">⏹ 停止 Stop</button><button class="tool green" id="zhBtn" onclick="toggleZh()">🌐 中文翻譯 Chinese Translation</button></div><div id="lines">';
+ t.lines.forEach(function(l,i){h+='<div class="line" id="line'+i+'"><button class="say" aria-label="朗讀這一句 Read this line" onclick="readLine('+i+')">🔊</button><div><div class="en">'+esc(l.en)+'</div><div class="zh" style="display:none">'+esc(l.zh)+'</div></div></div>';});
  h+='</div></section><section class="card qcard" id="qcard"></section></div>';
  app.innerHTML=h;window.scrollTo({top:0,behavior:"instant"});renderQ();
 }
@@ -426,15 +428,15 @@ function toggleZh(){play.showZh=!play.showZh;
  var b=document.getElementById('zhBtn');if(b)b.classList.toggle('on',play.showZh);renderQ(true);}
 function renderQ(keep){var t=cur.text,q=t.questions[play.qi];if(!keep){play.hint=false;play.answered=false;}
  document.querySelectorAll('.line.evidence').forEach(function(el){el.classList.remove('evidence');});
- var h='<div class="qprog">Question '+(play.qi+1)+' / '+t.questions.length+' 第 '+(play.qi+1)+' 題</div><div class="dots">';
+ var h='<div class="qprog">第 '+(play.qi+1)+' 題 Question '+(play.qi+1)+' / '+t.questions.length+'</div><div class="dots">';
  t.questions.forEach(function(_,i){h+='<span class="dot '+(i<play.qi?'done':i===play.qi?'now':'')+'"></span>';});
  h+='</div><div class="qtext">'+esc(q.q)+'</div>';
  if(play.showZh&&q.q_zh)h+='<p class="qzh">'+esc(q.q_zh)+'</p>';
- h+='<button class="tool" onclick="readQ()">🔊 Read question 讀題目</button>';
- if(q.needs_picture)h+='<div class="picnote">📷 Look at the picture in the paper. 睇下試卷入面嘅圖。</div>';
+ h+='<button class="tool" onclick="readQ()">🔊 讀題目 Read question</button>';
+ if(q.needs_picture)h+='<div class="picnote">📷 請看試卷裏的圖畫。Look at the picture in the paper.</div>';
  h+='<div class="opts">';
  q.options.forEach(function(o,i){h+='<button class="opt" id="opt'+i+'" onclick="answer('+i+')"><span class="letter">'+'ABCD'[i]+'</span><span>'+esc(o)+'</span></button>';});
- h+='</div><div class="feedback" id="fb"></div><button class="next" id="nextBtn" onclick="nextQ()">'+(play.qi+1<t.questions.length?'Next question 下一題 ➡':'Finish 完成 🎉')+'</button>';
+ h+='</div><div class="feedback" id="fb"></div><button class="next" id="nextBtn" onclick="nextQ()">'+(play.qi+1<t.questions.length?'下一題 Next question ➡':'完成 Finish 🎉')+'</button>';
  document.getElementById('qcard').innerHTML=h;
 }
 function readQ(){stopSpeak();var q=cur.text.questions[play.qi];
@@ -444,12 +446,12 @@ function answer(i){if(play.answered)return;var q=cur.text.questions[play.qi];var
   play.earned+=pts;S.points+=pts;save();confetti();
   document.getElementById('opt'+i).classList.add('correct');
   q.options.forEach(function(_,j){document.getElementById('opt'+j).disabled=true;});
-  fb.className='feedback show good';fb.innerHTML='🎉 Correct! 答啱喇！ +⭐'+pts;
+  fb.className='feedback show good';fb.innerHTML='🎉 答對了！Correct! +⭐'+pts;
   document.getElementById('nextBtn').classList.add('show');speak('Correct! Well done!');
  }else{play.hint=true;var b=document.getElementById('opt'+i);b.classList.add('wrong');b.disabled=true;
   document.querySelectorAll('.line.evidence').forEach(function(el){el.classList.remove('evidence');});
   var first=null;(q.evidence||[]).forEach(function(li){var el=document.getElementById('line'+li);if(el){el.classList.add('evidence');if(!first)first=el;}});
-  fb.className='feedback show hint';fb.innerHTML='👀 Look here! 睇下綠色嗰句，再試一次！<br>Try again!';
+  fb.className='feedback show hint';fb.innerHTML='👀 請看綠色的句子，再試一次！Look at the green sentence and try again!';
   if(first)first.scrollIntoView({block:'center',behavior:'smooth'});
   speak('Look here. Try again.');
  }}
@@ -460,7 +462,7 @@ function finishSupport(){var t=cur.text,total=t.questions.length;
  var stars=play.firstTry===total?3:(play.firstTry>=Math.ceil(total/2)?2:1);
  var old=progressFor(cur.year,cur);
  if(!old||stars>old.stars)S.progress[cur.key]={stars:stars};save();confetti();
- app.innerHTML=playHead()+'<section class="card finish"><div class="big">🏆</div><h2>Well done! 做得好！</h2><div class="stars" style="font-size:52px">'+'★★★'.slice(0,stars)+'☆☆☆'.slice(0,3-stars)+'</div><p>一次答中 '+play.firstTry+' / '+total+' 題<br>今次得到 ⭐'+play.earned+' 分（合共 ⭐'+S.points+'）</p><span class="record-status" id="recordStatus">⏳ 記錄緊… Sending…</span><div class="rowbtns"><button class="tool green" onclick="showShop(\'pet\')">🎁 去獎品店</button><button class="tool" onclick="showYear('+cur.year+')">📖 揀另一篇</button><button class="tool orange" onclick="setMode(\'exam\')">📝 用考試模式再做</button></div></section>';
+ app.innerHTML=playHead()+'<section class="card finish"><div class="big">🏆</div><h2>做得好！Well done!</h2><div class="stars" style="font-size:52px">'+'★★★'.slice(0,stars)+'☆☆☆'.slice(0,3-stars)+'</div><p>第一次便答對 '+play.firstTry+' / '+total+' 題<br>Correct first time: '+play.firstTry+' / '+total+'<br>這次得到 ⭐'+play.earned+' 分（合共 ⭐'+S.points+' 分）<br>You earned ⭐'+play.earned+' points (⭐'+S.points+' points in total)</p><span class="record-status" id="recordStatus">⏳ 正在記錄… Sending…</span><div class="rowbtns"><button class="tool green" onclick="showShop(\'pet\')">🎁 去獎品店 Prize Shop</button><button class="tool" onclick="showYear('+cur.year+')">📖 選擇另一篇 Choose another text</button><button class="tool orange" onclick="setMode(\'exam\')">📝 以考試模式再做一次 Try Exam Mode</button></div></section>';
  submitCompletion('支援',play.firstTry,total,play.earned,stars);
  window.scrollTo({top:0,behavior:"instant"});
 }
@@ -468,42 +470,42 @@ function finishSupport(){var t=cur.text,total=t.questions.length;
 function isPoster(t){return /poster|notice|menu|timetable|table|card|sign|list/i.test(t.intro+' '+t.title);}
 function startExam(){var t=cur.text;
  play={sel:{},checked:false,showZh:false,earned:0};
- var h=playHead()+'<div id="scorebar"></div><div class="exam-tools" role="group" aria-label="Exam help 考試支援"><button class="tool exam-tool" onclick="examReadAll()">🔊 朗讀文章 Read passage</button><button class="tool green exam-tool exam-zh-btn" aria-pressed="false" onclick="examToggleZh()">🌐 翻譯中文 Translation</button><button class="tool orange exam-tool" onclick="examStopRead()">⏹ 停止 Stop</button></div><div class="sheet"><div class="exam-head"><div class="yr">'+cur.year+' Primary 3 English</div><div class="sch">Paper '+esc(sourcePapers(cur))+' · Reading</div></div>';
- h+='<h2>Part '+t.part+'</h2><p class="eintro">'+esc(t.intro)+'</p>';
+ var h=playHead()+'<div id="scorebar"></div><div class="exam-tools" role="group" aria-label="考試支援 Exam help"><button class="tool exam-tool" onclick="examReadAll()">🔊 朗讀文章 Read passage</button><button class="tool green exam-tool exam-zh-btn" aria-pressed="false" onclick="examToggleZh()">🌐 翻譯中文 Translation</button><button class="tool orange exam-tool" onclick="examStopRead()">⏹ 停止 Stop</button></div><div class="sheet"><div class="exam-head"><div class="yr">'+cur.year+' 小三英文 Primary 3 English</div><div class="sch">試卷 Paper '+esc(sourcePapers(cur))+' · 閱讀理解 Reading</div></div>';
+ h+='<h2>第 '+t.part+' 部分 Part '+t.part+'</h2><p class="eintro">'+esc(t.intro)+'</p>';
  if(isPoster(t)){h+='<div class="poster">';t.lines.forEach(function(l,i){h+='<div class="pline" id="eline'+i+'">'+esc(l.en)+'<div class="zh-under" style="display:none">'+esc(l.zh)+'</div></div>';});h+='</div>';}
  else{h+='<div class="passage"><strong>'+esc(t.title)+'</strong><br>';
   t.lines.forEach(function(l,i){var br=/^[A-Z][A-Za-z ]{0,18}:/.test(l.en)||l.en.length<28;
    h+=(br&&i>0?'<br>':'')+'<span class="ev-span" id="eline'+i+'">'+esc(l.en)+'</span> <span class="zh-under" style="display:none">'+esc(l.zh)+'</span>'+(br?'<br>':' ');});
   h+='</div>';}
- t.questions.forEach(function(q,qi){h+='<div class="eq" id="eq'+qi+'"><div class="eq-head"><div class="qtext">'+(qi+1)+'. '+esc(q.q)+'</div><button class="readq" aria-label="Read question '+(qi+1)+' 讀第'+(qi+1)+'題" onclick="examReadQ('+qi+')">🔊 讀題目</button></div>';
+ t.questions.forEach(function(q,qi){h+='<div class="eq" id="eq'+qi+'"><div class="eq-head"><div class="qtext">'+(qi+1)+'. '+esc(q.q)+'</div><button class="readq" aria-label="Read question '+(qi+1)+' 讀第'+(qi+1)+'題" onclick="examReadQ('+qi+')">🔊 讀題目 Read question</button></div>';
   if(q.q_zh)h+='<div class="zh-under exam-q-zh" style="display:none">'+esc(q.q_zh)+'</div>';
-  if(q.needs_picture)h+='<div class="picnote">📷 Look at the picture in the paper. 睇下試卷入面嘅圖。</div>';
+  if(q.needs_picture)h+='<div class="picnote">📷 請看試卷裏的圖畫。Look at the picture in the paper.</div>';
   h+='<div class="eopts">';q.options.forEach(function(o,i){h+='<button class="eopt" id="eopt'+qi+'-'+i+'" onclick="examPick('+qi+','+i+')"><span class="radio">'+'ABCD'[i]+'</span><span>'+esc(o)+'</span></button>';});
   h+='</div><div id="review'+qi+'"></div></div>';});
- h+='</div><div class="examfoot" id="examfoot"><p style="font-size:21px;font-weight:800">做晒先撳掣檢查。Finish all questions, then check.</p><button class="checkbtn" onclick="examCheck()">✔ Check answers 檢查答案</button></div>';
+ h+='</div><div class="examfoot" id="examfoot"><p style="font-size:21px;font-weight:800">完成全部題目後，按「提交並檢查答案」。Finish all the questions, then submit and check your answers.</p><button class="checkbtn" onclick="examCheck()">✔ 提交並檢查答案 Submit and check answers</button></div>';
  app.innerHTML=h;window.scrollTo({top:0,behavior:"instant"});
 }
 function examPick(qi,i){if(play.checked)return;play.sel[qi]=i;
  cur.text.questions[qi].options.forEach(function(_,j){document.getElementById('eopt'+qi+'-'+j).classList.toggle('sel',j===i);});}
 function examCheck(){examStopRead();var t=cur.text;var missing=t.questions.length-Object.keys(play.sel).length;
  if(missing>0&&!play.warned){play.warned=true;
-  document.getElementById('scorebar').innerHTML='<div class="scorebar">⚠️ 仲有 '+missing+' 題未答！再撳一次「檢查答案」就會交卷。</div>';
+  document.getElementById('scorebar').innerHTML='<div class="scorebar">⚠️ 還有 '+missing+' 題未回答！再按一次「提交並檢查答案」便會交卷。<br>'+missing+' question(s) not answered yet! Press Submit and check answers again to hand in your paper.</div>';
   window.scrollTo({top:0,behavior:"instant"});return;}
  play.checked=true;var correct=0;
  t.questions.forEach(function(q,qi){var sel=play.sel[qi];
   if(sel===q.answer)correct++;
   q.options.forEach(function(_,j){var b=document.getElementById('eopt'+qi+'-'+j);b.disabled=true;
    if(j===q.answer)b.classList.add('correct');else if(j===sel)b.classList.add('wrong');});
-  var r='<button class="reviewbtn" onclick="examEvidence('+qi+')">👀 睇答案位置 Show me where</button>';
-  document.getElementById('review'+qi).innerHTML=(sel===q.answer?'<div style="font-size:21px;font-weight:800;color:#0b5d33;margin-top:10px">✔ Correct 答啱</div>':'<div style="font-size:21px;font-weight:800;color:#c92a2a;margin-top:10px">✘ '+(sel==null?'未答 Not answered':'答錯')+'，正確答案係 '+'ABCD'[q.answer]+'</div>')+r;
+  var r='<button class="reviewbtn" onclick="examEvidence('+qi+')">👀 查看答案位置 Show me where</button>';
+  document.getElementById('review'+qi).innerHTML=(sel===q.answer?'<div style="font-size:21px;font-weight:800;color:#0b5d33;margin-top:10px">✔ 答對 Correct</div>':'<div style="font-size:21px;font-weight:800;color:#c92a2a;margin-top:10px">✘ '+(sel==null?'未答 Not answered':'答錯 Wrong')+'，正確答案是 The correct answer is '+'ABCD'[q.answer]+'</div>')+r;
  });
  play.earned=correct*10;S.points+=play.earned;
  var stars=correct===t.questions.length?3:(correct>=Math.ceil(t.questions.length/2)?2:1);
  var old=progressFor(cur.year,cur);
  if(!old||stars>old.stars)S.progress[cur.key]={stars:stars};save();
  if(correct>0)confetti();
- document.getElementById('scorebar').innerHTML='<div class="scorebar">📝 成績：'+correct+' / '+t.questions.length+' 題答啱 · +⭐'+play.earned+' 分<br><span class="stars">'+'★★★'.slice(0,stars)+'☆☆☆'.slice(0,3-stars)+'</span><br><span class="record-status" id="recordStatus">⏳ 記錄緊… Sending…</span></div>';
- examApplyZh();document.getElementById('examfoot').innerHTML='<div class="rowbtns"><button class="tool green exam-zh-btn" aria-pressed="false" onclick="examToggleZh()">🌐 翻譯中文 Translation</button><button class="tool" onclick="showShop(\'pet\')">🎁 去獎品店</button><button class="tool orange" onclick="showYear('+cur.year+')">📖 揀另一篇</button><button class="tool" onclick="setMode(\'support\')">🌈 支援模式重溫</button></div>';
+ document.getElementById('scorebar').innerHTML='<div class="scorebar">📝 成績 Result：'+correct+' / '+t.questions.length+' 題答對 correct · +⭐'+play.earned+' 分 points<br><span class="stars">'+'★★★'.slice(0,stars)+'☆☆☆'.slice(0,3-stars)+'</span><br><span class="record-status" id="recordStatus">⏳ 正在記錄… Sending…</span></div>';
+ examApplyZh();document.getElementById('examfoot').innerHTML='<div class="rowbtns"><button class="tool green exam-zh-btn" aria-pressed="false" onclick="examToggleZh()">🌐 翻譯中文 Translation</button><button class="tool" onclick="showShop(\'pet\')">🎁 去獎品店 Prize Shop</button><button class="tool orange" onclick="showYear('+cur.year+')">📖 選擇另一篇 Choose another text</button><button class="tool" onclick="setMode(\'support\')">🌈 以支援模式重溫 Review in Support Mode</button></div>';
  submitCompletion('考試',correct,t.questions.length,play.earned,stars);
  examApplyZh();window.scrollTo({top:0,behavior:"instant"});
 }
@@ -529,14 +531,14 @@ function examReadQ(qi){examStopRead();var token=play.readToken;var q=cur.text.qu
    if(i>=q.options.length){if(box)box.classList.remove('reading');return;}
    speak('ABCD'[i]+'. '+q.options[i],function(){i++;nx();});})();});}
 /* ---------- SHOP ---------- */
-var FOODS=[{id:'food-apple',emo:'🍎',en:'Apple',zh:'蘋果',price:30},{id:'food-cake',emo:'🍰',en:'Cake',zh:'蛋糕',price:40},{id:'food-bone',emo:'🍖',en:'Meat',zh:'肉肉',price:50},{id:'food-ice',emo:'🍦',en:'Ice cream',zh:'雪糕',price:40}];
-var PETWEAR=[{id:'pet-hat',emo:'🎩',en:'Magic hat',zh:'魔術帽',price:80},{id:'pet-bow',emo:'🎀',en:'Bow',zh:'蝴蝶結',price:60},{id:'pet-crown',emo:'👑',en:'Crown',zh:'皇冠',price:250},{id:'pet-scarf',emo:'🧣',en:'Scarf',zh:'頸巾',price:70}];
+var FOODS=[{id:'food-apple',emo:'🍎',en:'Apple',zh:'蘋果',price:30},{id:'food-cake',emo:'🍰',en:'Cake',zh:'蛋糕',price:40},{id:'food-bone',emo:'🍖',en:'Meat',zh:'肉類',price:50},{id:'food-ice',emo:'🍦',en:'Ice cream',zh:'雪糕',price:40}];
+var PETWEAR=[{id:'pet-hat',emo:'🎩',en:'Magic hat',zh:'魔術帽',price:80},{id:'pet-bow',emo:'🎀',en:'Bow',zh:'蝴蝶結',price:60},{id:'pet-crown',emo:'👑',en:'Crown',zh:'皇冠',price:250},{id:'pet-scarf',emo:'🧣',en:'Scarf',zh:'圍巾',price:70}];
 var STICKERS=[
- {set:'Animals 動物',items:[['st-dog','🐶','Dog','狗'],['st-cat','🐱','Cat','貓'],['st-panda','🐼','Panda','熊貓'],['st-lion','🦁','Lion','獅子']]},
- {set:'Food 食物',items:[['st-pizza','🍕','Pizza','薄餅'],['st-burger','🍔','Burger','漢堡包'],['st-cake','🎂','Birthday cake','生日蛋糕'],['st-orange','🍊','Orange','橙']]},
- {set:'Transport 交通工具',items:[['st-bus','🚌','Bus','巴士'],['st-train','🚆','Train','火車'],['st-plane','✈️','Plane','飛機'],['st-boat','⛵','Boat','船']]},
- {set:'Jobs 職業',items:[['st-police','👮','Police officer','警察'],['st-doctor','🩺','Doctor','醫生'],['st-teacher','🧑‍🏫','Teacher','老師'],['st-fire','🧑‍🚒','Firefighter','消防員']]}];
-var AVATAR=[{slot:'hat',id:'av-cap',emo:'🧢',en:'Cap',zh:'鴨嘴帽',price:50},{slot:'hat',id:'av-party',emo:'🥳',en:'Party hat',zh:'派對帽',price:80},
+ {set:'動物 Animals',items:[['st-dog','🐶','Dog','狗'],['st-cat','🐱','Cat','貓'],['st-panda','🐼','Panda','熊貓'],['st-lion','🦁','Lion','獅子']]},
+ {set:'食物 Food',items:[['st-pizza','🍕','Pizza','薄餅'],['st-burger','🍔','Burger','漢堡包'],['st-cake','🎂','Birthday cake','生日蛋糕'],['st-orange','🍊','Orange','橙']]},
+ {set:'交通工具 Transport',items:[['st-bus','🚌','Bus','巴士'],['st-train','🚆','Train','火車'],['st-plane','✈️','Plane','飛機'],['st-boat','⛵','Boat','船']]},
+ {set:'職業 Jobs',items:[['st-police','👮','Police officer','警察'],['st-doctor','🩺','Doctor','醫生'],['st-teacher','🧑‍🏫','Teacher','老師'],['st-fire','🧑‍🚒','Firefighter','消防員']]}];
+var AVATAR=[{slot:'hat',id:'av-cap',emo:'🧢',en:'Cap',zh:'棒球帽',price:50},{slot:'hat',id:'av-party',emo:'🥳',en:'Party hat',zh:'派對帽',price:80},
  {slot:'glasses',id:'av-glasses',emo:'👓',en:'Glasses',zh:'眼鏡',price:60},{slot:'glasses',id:'av-sun',emo:'🕶️',en:'Sunglasses',zh:'太陽眼鏡',price:90},
  {slot:'shirt',id:'av-shirt',emo:'👕',en:'T-shirt',zh:'T恤',price:50},{slot:'shirt',id:'av-dress',emo:'👗',en:'Dress',zh:'裙',price:100},{slot:'shirt',id:'av-super',emo:'🦸',en:'Superhero',zh:'超級英雄',price:200}];
 var UNLOCKS=[{id:'bg-rainbow',emo:'🌈',en:'Rainbow background',zh:'彩虹背景',price:150,bg:'rainbow'},
@@ -544,19 +546,19 @@ var UNLOCKS=[{id:'bg-rainbow',emo:'🌈',en:'Rainbow background',zh:'彩虹背�
  {id:'bg-garden',emo:'🌻',en:'Garden background',zh:'花園背景',price:150,bg:'garden'},
  {id:'bg-space',emo:'🚀',en:'Space background',zh:'太空背景',price:250,bg:'space'},
  {id:'song',emo:'🎵',en:'Happy song',zh:'開心歌',price:200},
- {id:'game',emo:'⭐',en:'Catch the stars game',zh:'捉星星小遊戲',price:250}];
+ {id:'game',emo:'⭐',en:'Catch the stars game',zh:'抓星星小遊戲',price:250}];
 function owned(id){return S.owned.indexOf(id)>=0;}
 function buyBtn(item,action){if(owned(item.id))return '<button class="buy owned" onclick="'+action+'">✔ 已擁有 Owned</button>';
  return '<button class="buy" '+(S.points<item.price?'disabled':'')+' onclick="buy(\''+item.id+'\','+item.price+',\''+action.split('(')[0]+'\')">⭐'+item.price+' 買 Buy</button>';}
 function buy(id,price,after){if(S.points<price||owned(id))return;S.points-=price;
  var food=FOODS.filter(function(f){return f.id===id;})[0];
  if(food){S.food[id]=(S.food[id]||0)+1;}else S.owned.push(id);
- save();confetti();shopMsg='🎉 買咗喇！You bought it!';
+ save();confetti();shopMsg='🎉 已購買！You bought it!';
  if(after==='applyUnlock')applyUnlock(id);else showShop(shopTab);}
 var shopTab='pet',shopMsg='';
 function showShop(tab){if(!identity){showIdentity();return;}stopSpeak();shopTab=tab||shopTab;
- var tabs=[['pet','🐶 寵物 Pet'],['stickers','📖 貼紙 Stickers'],['avatar','🧢 頭像 Avatar'],['mystery','🎁 神秘盒 Mystery'],['unlock','🔓 解鎖 Unlock'],['cabinet','🏆 獎品櫃 Cabinet']];
- var h='<button class="back" onclick="showHome()">⬅ 返去閱讀 Back to reading</button><h1>🎁 獎品店 Prize Shop</h1><p class="sub">你有 ⭐'+S.points+' 分，揀你鍾意嘅獎品！</p><div class="tabs">';
+ var tabs=[['pet','🐶 寵物 Pet'],['stickers','📖 貼紙 Stickers'],['avatar','🧢 頭像 Avatar'],['mystery','🎁 神秘盒 Mystery Box'],['unlock','🔓 解鎖 Unlock'],['cabinet','🏆 獎品櫃 Prize Cabinet']];
+ var h='<button class="back" onclick="showHome()">⬅ 返回閱讀 Back to reading</button><h1>🎁 獎品店 Prize Shop</h1><p class="sub">你有 ⭐'+S.points+' 分，請選擇你喜歡的獎品！<br>You have ⭐'+S.points+' points. Choose a prize you like!</p><div class="tabs">';
  tabs.forEach(function(t){h+='<button class="tab '+(shopTab===t[0]?'on':'')+'" onclick="showShop(\''+t[0]+'\')">'+t[1]+'</button>';});
  h+='</div><div class="msg '+(shopMsg?'show':'')+'">'+esc(shopMsg)+'</div>';shopMsg='';
  if(shopTab==='pet')h+=petHTML();else if(shopTab==='stickers')h+=stickersHTML();
@@ -564,59 +566,59 @@ function showShop(tab){if(!identity){showIdentity();return;}stopSpeak();shopTab=
  else if(shopTab==='unlock')h+=unlockHTML();else h+=cabinetHTML();
  app.innerHTML=h;window.scrollTo({top:0,behavior:"instant"});
 }
-function itemCard(item,action,extra){return '<div class="item"><div class="emo">'+item.emo+'</div><div class="nm">'+item.en+'</div><div class="nmzh">'+item.zh+(extra||'')+'</div>'+buyBtn(item,action)+'</div>';}
+function itemCard(item,action,extra){return '<div class="item"><div class="emo">'+item.emo+'</div><div class="nm">'+item.zh+'</div><div class="nmzh">'+item.en+(extra||'')+'</div>'+buyBtn(item,action)+'</div>';}
 function petHTML(){var wear=PETWEAR.filter(function(w){return w.id===S.petOutfit;})[0];
  var hearts='❤️'.repeat(S.petHearts)+'🤍'.repeat(Math.max(0,10-S.petHearts));
- var h='<div class="stage"><div class="pet" id="petEl">🐶'+(wear?'<span class="worn hat">'+wear.emo+'</span>':'')+'</div><h2>小狗 Puppy</h2><div class="hearts">'+hearts+'</div><p>餵小狗食嘢，佢會好開心！Feed your puppy!</p></div>';
- h+='<h2 class="settitle">🍽️ 食物 Food（買咗撳「餵佢食」）</h2><div class="shopgrid">';
+ var h='<div class="stage"><div class="pet" id="petEl">🐶'+(wear?'<span class="worn hat">'+wear.emo+'</span>':'')+'</div><h2>小狗 Puppy</h2><div class="hearts">'+hearts+'</div><p>餵小狗吃東西，牠會很開心！<br>Feed your puppy and make it happy!</p></div>';
+ h+='<h2 class="settitle">🍽️ 食物 Food（購買後按「餵牠吃」Buy food, then press Feed）</h2><div class="shopgrid">';
  FOODS.forEach(function(f){var n=S.food[f.id]||0;
-  h+='<div class="item"><div class="emo">'+f.emo+'</div><div class="nm">'+f.en+'</div><div class="nmzh">'+f.zh+' · 有 '+n+' 個</div>'
-   +(n>0?'<button class="buy owned" onclick="feed(\''+f.id+'\')">😋 餵佢食 Feed</button>':'')
+  h+='<div class="item"><div class="emo">'+f.emo+'</div><div class="nm">'+f.zh+'</div><div class="nmzh">'+f.en+' · 有 '+n+' 個 You have '+n+'</div>'
+   +(n>0?'<button class="buy owned" onclick="feed(\''+f.id+'\')">😋 餵牠吃 Feed</button>':'')
    +'<button class="buy" '+(S.points<f.price?'disabled':'')+' onclick="buyFood(\''+f.id+'\','+f.price+')">⭐'+f.price+' 買 Buy</button></div>';});
  h+='</div><h2 class="settitle">👒 打扮 Dress up</h2><div class="shopgrid">';
- PETWEAR.forEach(function(w){h+=itemCard(w,"wearPet('"+w.id+"')",S.petOutfit===w.id?' · 著緊 Wearing':'');});
+ PETWEAR.forEach(function(w){h+=itemCard(w,"wearPet('"+w.id+"')",S.petOutfit===w.id?' · 穿著中 Wearing':'');});
  return h+'</div>';
 }
-function buyFood(id,price){if(S.points<price)return;S.points-=price;S.food[id]=(S.food[id]||0)+1;save();shopMsg='🎉 買咗食物喇！撳「餵佢食」啦！';showShop('pet');}
+function buyFood(id,price){if(S.points<price)return;S.points-=price;S.food[id]=(S.food[id]||0)+1;save();shopMsg='🎉 已購買食物！請按「餵牠吃」。Food bought! Press Feed.';showShop('pet');}
 function feed(id){if(!S.food[id])return;S.food[id]--;S.petHearts=Math.min(10,S.petHearts+1);save();
- shopMsg='😋 小狗食得好開心！Yummy! ❤️+1';showShop('pet');
+ shopMsg='😋 小狗吃得很開心！Your puppy is happy! Yummy! ❤️+1';showShop('pet');
  var el=document.getElementById('petEl');if(el)el.classList.add('bounce');confetti();}
 function wearPet(id){S.petOutfit=S.petOutfit===id?null:id;save();showShop('pet');}
-function stickersHTML(){var h='<p class="sub">儲齊一套貼紙，就會得到 🏆 獎盃！Collect a full set to win a trophy!</p>';
+function stickersHTML(){var h='<p class="sub">集齊一套貼紙，便可得到 🏆 獎盃！<br>Collect a full set of stickers to win a trophy!</p>';
  STICKERS.forEach(function(s){var got=s.items.filter(function(i){return owned(i[0]);}).length;
   h+='<h2 class="settitle">'+s.set+'（'+got+' / '+s.items.length+'）'+(got===s.items.length?' 🏆':'')+'</h2><div class="shopgrid">';
   s.items.forEach(function(i){var item={id:i[0],emo:owned(i[0])?i[1]:'❓',en:i[2],zh:i[3],price:40};
-   h+='<div class="item" style="'+(owned(i[0])?'':'opacity:.75')+'"><div class="emo">'+item.emo+'</div><div class="nm">'+i[2]+'</div><div class="nmzh">'+i[3]+'</div>'
-    +(owned(i[0])?'<button class="buy owned" disabled>✔ 已收集</button>':'<button class="buy" '+(S.points<40?'disabled':'')+' onclick="buySticker(\''+i[0]+'\')">⭐40 買 Buy</button>')+'</div>';});
+   h+='<div class="item" style="'+(owned(i[0])?'':'opacity:.75')+'"><div class="emo">'+item.emo+'</div><div class="nm">'+i[3]+'</div><div class="nmzh">'+i[2]+'</div>'
+    +(owned(i[0])?'<button class="buy owned" disabled>✔ 已收集 Collected</button>':'<button class="buy" '+(S.points<40?'disabled':'')+' onclick="buySticker(\''+i[0]+'\')">⭐40 買 Buy</button>')+'</div>';});
   h+='</div>';});
  return h;
 }
 function buySticker(id){if(S.points<40||owned(id))return;S.points-=40;S.owned.push(id);save();confetti();shopMsg='🎉 新貼紙！New sticker!';showShop('stickers');}
 function avatarHTML(){var a=S.avatar;function worn(slot,cls){var it=AVATAR.filter(function(x){return x.id===a[slot];})[0];return it?'<span class="worn '+cls+'">'+it.emo+'</span>':'';}
- var h='<div class="stage"><div class="pet">😊'+worn('hat','hat')+worn('glasses','glasses')+worn('shirt','shirt')+'</div><h2>我嘅頭像 My avatar</h2><p>買咗之後撳一下就可以著上身！</p></div><div class="shopgrid">';
- AVATAR.forEach(function(it){h+=itemCard(it,"wearAvatar('"+it.slot+"','"+it.id+"')",a[it.slot]===it.id?' · 著緊 Wearing':'');});
+ var h='<div class="stage"><div class="pet">😊'+worn('hat','hat')+worn('glasses','glasses')+worn('shirt','shirt')+'</div><h2>我的頭像 My avatar</h2><p>購買後按一下，便可以穿上！<br>Buy an item, then tap it to wear it!</p></div><div class="shopgrid">';
+ AVATAR.forEach(function(it){h+=itemCard(it,"wearAvatar('"+it.slot+"','"+it.id+"')",a[it.slot]===it.id?' · 穿著中 Wearing':'');});
  return h+'</div>';
 }
 function wearAvatar(slot,id){S.avatar[slot]=S.avatar[slot]===id?null:id;save();showShop('avatar');}
-function mysteryHTML(){return '<div class="card mystery"><div class="box" id="mbox">🎁</div><div class="reveal" id="mreveal"></div><h2 style="font-size:34px">神秘盒 Mystery Box</h2><p style="font-size:22px;font-weight:800">⭐50 分抽一次！可能抽到貼紙、食物，<br>仲有機會抽到稀有嘅 🌟 金色獎品！</p><button class="checkbtn" '+(S.points<50?'disabled style="opacity:.5"':'')+' onclick="openMystery()">🎁 開神秘盒（⭐50）</button></div>';}
+function mysteryHTML(){return '<div class="card mystery"><div class="box" id="mbox">🎁</div><div class="reveal" id="mreveal"></div><h2 style="font-size:34px">神秘盒 Mystery Box</h2><p style="font-size:22px;font-weight:800">⭐50 分抽一次！可能抽到貼紙、食物，<br>還有機會抽到稀有的 🌟 金色獎品！<br>⭐50 points for one try! You may get a sticker, pet food,<br>or a rare 🌟 golden prize!</p><button class="checkbtn" '+(S.points<50?'disabled style="opacity:.5"':'')+' onclick="openMystery()">🎁 開神秘盒 Open the Mystery Box（⭐50）</button></div>';}
 function openMystery(){if(S.points<50)return;S.points-=50;save();
  var box=document.getElementById('mbox');box.classList.add('shake');
  var unowned=[];STICKERS.forEach(function(s){s.items.forEach(function(i){if(!owned(i[0]))unowned.push(i);});});
  var r=Math.random(),emo,msg;
- if(r<0.12){S.golden++;emo='🌟';msg='🌟 稀有金色獎品！Rare golden prize!（合共 '+S.golden+' 個）';}
- else if(r<0.75&&unowned.length){var i=unowned[Math.floor(Math.random()*unowned.length)];S.owned.push(i[0]);emo=i[1];msg='🎉 抽到貼紙：'+i[2]+' '+i[3]+'！';}
- else{var f=FOODS[Math.floor(Math.random()*FOODS.length)];S.food[f.id]=(S.food[f.id]||0)+1;emo=f.emo;msg='🎉 抽到寵物食物：'+f.en+' '+f.zh+'！去餵小狗啦！';}
+ if(r<0.12){S.golden++;emo='🌟';msg='🌟 稀有金色獎品！Rare golden prize!（合共 '+S.golden+' 個 · '+S.golden+' in total）';}
+ else if(r<0.75&&unowned.length){var i=unowned[Math.floor(Math.random()*unowned.length)];S.owned.push(i[0]);emo=i[1];msg='🎉 抽到貼紙：'+i[3]+' '+i[2]+'！You got a sticker!';}
+ else{var f=FOODS[Math.floor(Math.random()*FOODS.length)];S.food[f.id]=(S.food[f.id]||0)+1;emo=f.emo;msg='🎉 抽到寵物食物：'+f.zh+' '+f.en+'！快去餵小狗！You got pet food! Go and feed your puppy!';}
  save();renderPoints();
  setTimeout(function(){var rv=document.getElementById('mreveal');if(rv)rv.textContent=emo;
   shopMsg=msg;var m=document.querySelector('.msg');if(m){m.textContent=msg;m.classList.add('show');}
   confetti();},650);
 }
-function unlockHTML(){var h='<div class="shopgrid">';
+function unlockHTML(){var h='<p class="sub">解鎖新背景、歌曲和小遊戲！<br>Unlock new backgrounds, a song and a mini-game!</p><div class="shopgrid">';
  UNLOCKS.forEach(function(u){h+=itemCard(u,"applyUnlock('"+u.id+"')");});
  h+='</div><div id="unlockPlay"></div>';return h;
 }
 function applyUnlock(id){var u=UNLOCKS.filter(function(x){return x.id===id;})[0];
- if(u.bg){S.bg=S.bg===u.bg?null:u.bg;save();shopMsg=S.bg?'🎉 新背景用緊喇！':'背景已還原。';showShop('unlock');return;}
+ if(u.bg){S.bg=S.bg===u.bg?null:u.bg;save();shopMsg=S.bg?'🎉 正在使用新背景！New background on!':'背景已還原。Background restored.';showShop('unlock');return;}
  if(id==='song'){showShop('unlock');playSong();return;}
  if(id==='game'){showShop('unlock');startStarGame();}
 }
@@ -627,38 +629,38 @@ function playSong(){try{audioCtx=audioCtx||new (window.AudioContext||window.webk
   o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.18,audioCtx.currentTime+i*.32);
   g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+i*.32+.3);
   o.connect(g);g.connect(audioCtx.destination);o.start(audioCtx.currentTime+i*.32);o.stop(audioCtx.currentTime+i*.32+.32);});
- shopMsg='🎵 唱歌時間！跟住拍手啦！';var m=document.querySelector('.msg');if(m){m.textContent=shopMsg;m.classList.add('show');}
+ shopMsg='🎵 唱歌時間！請跟著拍手！Singing time! Clap along!';var m=document.querySelector('.msg');if(m){m.textContent=shopMsg;m.classList.add('show');}
 }catch(e){}}
 var starTimer=null;
 function startStarGame(){var box=document.getElementById('unlockPlay');if(!box)return;
  var score=0,time=20;
- box.innerHTML='<h2 class="settitle">⭐ 捉星星 Catch the stars! <span id="starInfo">20 秒 · 捉到 0 粒</span></h2><div class="star-game" id="starGame"><button class="star-target" id="starTarget">⭐</button></div>';
+ box.innerHTML='<h2 class="settitle">⭐ 抓星星 Catch the stars! <span id="starInfo">20 秒 seconds · 抓到 0 顆星星 stars caught</span></h2><div class="star-game" id="starGame"><button class="star-target" id="starTarget">⭐</button></div>';
  var target=document.getElementById('starTarget'),game=document.getElementById('starGame');
  function move(){target.style.left=(Math.random()*(game.clientWidth-84))+'px';target.style.top=(Math.random()*(game.clientHeight-84))+'px';}
- move();target.onclick=function(){score++;move();document.getElementById('starInfo').textContent=time+' 秒 · 捉到 '+score+' 粒';};
+ move();target.onclick=function(){score++;move();document.getElementById('starInfo').textContent=time+' 秒 seconds · 抓到 '+score+' 顆星星 stars caught';};
  clearInterval(starTimer);
  starTimer=setInterval(function(){time--;var info=document.getElementById('starInfo');
   if(!info){clearInterval(starTimer);return;}
-  info.textContent=time+' 秒 · 捉到 '+score+' 粒';
+  info.textContent=time+' 秒 seconds · 抓到 '+score+' 顆星星 stars caught';
   if(time<=0){clearInterval(starTimer);S.points+=score;save();confetti();
-   box.innerHTML='<div class="card finish"><div class="big">⭐</div><h2>捉到 '+score+' 粒星星！</h2><p>+⭐'+score+' 分</p><button class="tool green" onclick="startStarGame()">再玩 Play again</button></div>';}
+   box.innerHTML='<div class="card finish"><div class="big">⭐</div><h2>抓到 '+score+' 顆星星！<br>You caught '+score+' stars!</h2><p>+⭐'+score+' 分 points</p><button class="tool green" onclick="startStarGame()">再玩一次 Play again</button></div>';}
  },1000);
  box.scrollIntoView({block:'center',behavior:'smooth'});
 }
-function cabinetHTML(){var h='<div class="stage"><div class="pet">🏆</div><h2>我嘅獎品櫃 My prize cabinet</h2><p>⭐'+S.points+' 分 · 🌟 金色獎品 '+S.golden+' 個</p></div>';
+function cabinetHTML(){var h='<div class="stage"><div class="pet">🏆</div><h2>我的獎品櫃 My prize cabinet</h2><p>⭐'+S.points+' 分 points · 🌟 金色獎品 Golden prizes：'+S.golden+' 個</p></div>';
  var trophies=STICKERS.filter(function(s){return s.items.every(function(i){return owned(i[0]);});});
  h+='<h2 class="settitle">🏆 獎盃 Trophies（'+trophies.length+'）</h2>';
- h+=trophies.length?'<div class="shopgrid">'+trophies.map(function(s){return '<div class="item"><div class="emo">🏆</div><div class="nm">'+s.set+'</div><div class="nmzh">儲齊一套！</div></div>';}).join('')+'</div>':'<p class="sub">儲齊一套貼紙就有獎盃，加油！</p>';
+ h+=trophies.length?'<div class="shopgrid">'+trophies.map(function(s){return '<div class="item"><div class="emo">🏆</div><div class="nm">'+s.set+'</div><div class="nmzh">集齊一套！Full set collected!</div></div>';}).join('')+'</div>':'<p class="sub">集齊一套貼紙便可獲得獎盃，加油！<br>Collect a full set of stickers to win a trophy. Keep going!</p>';
  var all=[];PETWEAR.concat(AVATAR).concat(UNLOCKS).forEach(function(i){if(owned(i.id))all.push(i);});
  STICKERS.forEach(function(s){s.items.forEach(function(i){if(owned(i[0]))all.push({emo:i[1],en:i[2],zh:i[3]});});});
- h+='<h2 class="settitle">🎁 我嘅獎品 My prizes（'+all.length+'）</h2>';
- h+=all.length?'<div class="shopgrid">'+all.map(function(i){return '<div class="item"><div class="emo">'+i.emo+'</div><div class="nm">'+i.en+'</div><div class="nmzh">'+i.zh+'</div></div>';}).join('')+'</div>':'<p class="sub">未有獎品，快啲去答題儲分啦！</p>';
+ h+='<h2 class="settitle">🎁 我的獎品 My prizes（'+all.length+'）</h2>';
+ h+=all.length?'<div class="shopgrid">'+all.map(function(i){return '<div class="item"><div class="emo">'+i.emo+'</div><div class="nm">'+i.zh+'</div><div class="nmzh">'+i.en+'</div></div>';}).join('')+'</div>':'<p class="sub">尚未有獎品，快去回答問題，積累分數！<br>No prizes yet. Answer questions and earn points!</p>';
  var done=completedCount();
- h+='<p class="sub" style="margin-top:26px">📖 已完成文章：'+done+' 篇</p>';
+ h+='<p class="sub" style="margin-top:26px">📖 已完成文章 Texts finished：'+done+' 篇</p>';
  return h;
 }
 function askReset(){var m=document.getElementById('modal');
- document.getElementById('modalBox').innerHTML='<h2>⚠️ 重設遊戲？</h2><p>呢位學生嘅分數、獎品同進度會全部冇晒，唔可以還原。其他學生唔受影響。</p><div class="rowbtns"><button class="danger" onclick="doReset()">係，重設</button><button class="back" onclick="closeModal()">取消</button></div>';
+ document.getElementById('modalBox').innerHTML='<h2>⚠️ 重設遊戲？Reset the game?</h2><p>這位學生的分數、獎品和進度將全部刪除，不能還原。其他學生不受影響。<br>This student’s points, prizes and progress will all be deleted and cannot be brought back. Other students will not be affected.</p><div class="rowbtns"><button class="danger" onclick="doReset()">是，重設 Yes, reset</button><button class="back" onclick="closeModal()">取消 Cancel</button></div>';
  m.classList.add('show');}
 function closeModal(){document.getElementById('modal').classList.remove('show');}
 function doReset(){S={points:0,owned:[],food:{},petHearts:3,petOutfit:null,avatar:{hat:null,glasses:null,shirt:null},golden:0,bg:null,progress:{},mode:S.mode};
