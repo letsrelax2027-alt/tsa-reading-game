@@ -17,16 +17,34 @@ body[data-bg="space"]{background:linear-gradient(180deg,#1b2a6b,#3b4a9e 45%,#dbe
 body[data-bg="garden"]{background:linear-gradient(180deg,#d3f9d8,#f4fce3 60%,#fff9db)}
 button{font:inherit;cursor:pointer;border:0;min-height:52px}
 button:focus-visible{outline:4px solid #ff922b;outline-offset:2px}
-.top{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);border-bottom:4px solid var(--yellow);box-shadow:0 4px 18px rgba(23,48,79,.12)}
-.top-in{max-width:1180px;margin:auto;display:flex;align-items:center;gap:10px;padding:10px 14px;flex-wrap:wrap}
-.logo{font-size:26px;font-weight:900;letter-spacing:.2px;margin-right:auto}
-.logo small{display:block;font-size:15px;color:var(--muted);font-weight:700}
-.points{background:var(--yellow);border:3px solid #f0b429;border-radius:999px;padding:8px 18px;font-size:24px;font-weight:900;min-height:52px;display:flex;align-items:center}
-.mode{display:flex;background:var(--sky);border:3px solid var(--line);border-radius:999px;padding:4px}
-.mode button{border-radius:999px;padding:8px 16px;font-size:19px;font-weight:900;background:transparent;color:var(--muted)}
-.mode button.on{background:var(--blue);color:#fff;box-shadow:0 3px 0 var(--blue2)}
+.top{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.97);border-bottom:4px solid var(--yellow);box-shadow:0 4px 18px rgba(23,48,79,.12)}
+.top-in{max-width:1180px;margin:auto;display:flex;align-items:center;gap:10px;padding:7px 12px}
+.logo{font-size:23px;font-weight:900;letter-spacing:.2px;margin-right:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.logo span{color:var(--muted);font-size:18px}
+.menubtn{flex:0 0 auto;display:flex;align-items:center;gap:10px;min-height:60px;border-radius:999px;padding:10px 20px;font-size:23px;font-weight:900;color:#fff;background:var(--blue);box-shadow:0 4px 0 var(--blue2)}
+.menubtn:active{transform:translateY(3px);box-shadow:none}
+.menubtn .menu-points{background:var(--yellow);color:#6b4e00;border:3px solid #f0b429;border-radius:999px;padding:3px 14px;font-size:21px;line-height:1.25}
+.menu-panel{position:absolute;top:calc(100% + 6px);right:10px;left:10px;z-index:60;max-height:calc(100dvh - 96px);overflow-y:auto;-webkit-overflow-scrolling:touch}
+.menu-panel[hidden]{display:none}
+.menu-panel-in{max-width:760px;margin-left:auto;background:#fff;border:5px solid var(--yellow);border-radius:26px;box-shadow:0 18px 44px rgba(23,48,79,.30);padding:18px}
+.menu-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.points{background:var(--yellow);border:3px solid #f0b429;border-radius:999px;padding:10px 22px;font-size:28px;font-weight:900;min-height:60px;display:flex;align-items:center;margin-right:auto}
+.menu-close{min-height:60px;border-radius:999px;padding:10px 22px;font-size:22px;font-weight:900;background:#ffe3e3;border:4px solid var(--red);color:#c92a2a}
+.menu-label{font-size:21px;font-weight:900;color:var(--muted);margin:6px 2px 10px}
+.mode{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;background:var(--sky);border:3px solid var(--line);border-radius:22px;padding:10px}
+.mode button{min-height:68px;border-radius:16px;padding:10px 8px;font-size:21px;font-weight:900;background:#fff;color:var(--muted);border:3px solid var(--line);line-height:1.3}
+.mode button.on{background:var(--blue);color:#fff;border-color:var(--blue);box-shadow:0 4px 0 var(--blue2)}
+.menu-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.menu-actions button{min-height:74px;border-radius:20px;padding:12px 10px;font-size:23px;font-weight:900;color:#fff;line-height:1.3;box-shadow:0 5px 0 rgba(23,48,79,.25)}
+.menu-actions button small{display:block;font-size:17px;font-weight:800}
+.menu-actions .m-shop{background:var(--purple)}
+.menu-actions .m-pets{background:#e64980}
+.menu-actions .m-grass{background:#2f9e44}
+.menu-actions .m-board{background:#f08c00}
+.menu-actions .m-teacher{background:#0b7285}
+.menu-actions .m-home{background:var(--blue)}
 .shopbtn{background:var(--purple);color:#fff;border-radius:999px;padding:10px 20px;font-size:20px;font-weight:900;box-shadow:0 4px 0 #5630c9}
-.wrap{max-width:1180px;margin:auto;padding:22px 16px 70px}
+.wrap{max-width:1180px;margin:auto;padding:14px 16px 70px}
 h1{font-size:clamp(34px,6vw,54px);margin:8px 0 6px;line-height:1.15}
 .sub{font-size:22px;color:var(--muted);margin:0 0 22px;font-weight:700}
 .years{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px}
@@ -70,7 +88,7 @@ h1{font-size:clamp(34px,6vw,54px);margin:8px 0 6px;line-height:1.15}
 .qtools .zhbtn{font-size:20px;padding:12px 20px}
 .opt-zhbtn{flex:0 0 58px;align-self:center;height:58px;border-radius:50%;font-size:26px;line-height:1;padding:0}
 @keyframes pulse{50%{transform:scale(1.02)}}
-.qcard{position:sticky;top:96px}
+.qcard{position:sticky;top:86px}
 .qprog{font-size:19px;font-weight:900;color:var(--muted)}
 .dots{display:flex;gap:7px;margin:10px 0 16px;flex-wrap:wrap}
 .dot{width:20px;height:20px;border-radius:50%;background:#dbe9f5;border:3px solid var(--line)}
@@ -290,7 +308,8 @@ h1{font-size:clamp(34px,6vw,54px);margin:8px 0 6px;line-height:1.15}
  .record-table td::before{content:attr(data-label);font-weight:900;color:var(--muted);flex:0 0 42%}
  .record-table tr:nth-child(even) td{background:#fff}
 }
-@media(max-width:860px){.cols{grid-template-columns:1fr}.qcard{position:static}.line .en{font-size:25px}.logo{font-size:21px;width:100%}.logo small{font-size:14px}.mode button{padding:8px 10px;font-size:16px}.shopbtn{font-size:17px;padding:9px 14px}.points{font-size:18px;padding:7px 13px}.howto ol{font-size:20px}}
+@media(max-width:860px){.cols{grid-template-columns:1fr}.qcard{position:static}.line .en{font-size:25px}.howto ol{font-size:20px}}
+@media(max-width:560px){.top-in{padding:6px 8px;gap:8px}.logo{font-size:19px}.logo span{display:none}.menubtn{min-height:58px;padding:8px 14px;font-size:21px;gap:8px}.menubtn .menu-points{font-size:19px;padding:2px 11px}.menu-panel{right:6px;left:6px;max-height:calc(100dvh - 86px)}.menu-panel-in{padding:14px;border-radius:22px}.points{font-size:24px;padding:8px 16px}.menu-close{font-size:20px;padding:8px 16px}.mode{grid-template-columns:1fr}.mode button{min-height:62px;font-size:22px}.menu-actions{gap:10px}.menu-actions button{min-height:70px;font-size:21px;padding:10px 6px}}
 .actionbtn.grass{background:#2f9e44}
 .home-actions{grid-template-columns:repeat(4,1fr)}
 .grass-head{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
@@ -404,16 +423,34 @@ h1{font-size:clamp(34px,6vw,54px);margin:8px 0 6px;line-height:1.15}
 </style>
 </head>
 <body>
-<header class="top"><div class="top-in">
-  <div class="logo">📖 TSA Reading Game<small>小三英文閱讀遊戲 · Primary 3 English Reading Game</small></div>
-  <div class="mode" role="group" aria-label="模式 Mode">
-    <button id="modeSupport" onclick="setMode('support')">🌈 支援模式 Support</button>
-    <button id="modeExam" onclick="setMode('exam')">📝 考試模式 Exam</button>
-    <button id="modeCloze" onclick="setMode('cloze')">🧩 填充模式 Cloze</button>
+<header class="top">
+  <div class="top-in">
+    <div class="logo">📖 閱讀遊戲 <span>Reading Game</span></div>
+    <button class="menubtn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menuPanel" onclick="toggleMenu()">☰ 選單 Menu <span class="menu-points" id="menuPoints" aria-label="分數 Points">⭐ 0</span></button>
   </div>
-  <div class="points" id="points" aria-label="分數 Points">⭐ 0 分 Points</div>
-  <button class="shopbtn" onclick="showShop('monsters')">🎁 獎品店 Prize Shop</button>
-</div></header>
+  <div class="menu-panel" id="menuPanel" hidden>
+    <div class="menu-panel-in" role="group" aria-label="選單 Menu">
+      <div class="menu-head">
+        <div class="points" id="points" aria-label="分數 Points">⭐ 0 分 Points</div>
+        <button class="menu-close" type="button" onclick="closeMenu(true)" aria-label="關閉選單 Close menu">✕ 關閉 Close</button>
+      </div>
+      <div class="menu-label">模式 Mode</div>
+      <div class="mode" role="group" aria-label="模式 Mode">
+        <button id="modeSupport" type="button" onclick="setMode('support')">🌈 支援模式 Support</button>
+        <button id="modeExam" type="button" onclick="setMode('exam')">📝 考試模式 Exam</button>
+        <button id="modeCloze" type="button" onclick="setMode('cloze')">🧩 填充模式 Cloze</button>
+      </div>
+      <div class="menu-actions">
+        <button class="m-shop" type="button" onclick="showShop('monsters')">🎁 獎品店<small>Prize Shop</small></button>
+        <button class="m-pets" type="button" onclick="showShop('monsters')">👾 怪物寵物<small>Monster Pets</small></button>
+        <button class="m-grass" type="button" onclick="showGrassland()">🌿 大草地<small>Grassland</small></button>
+        <button class="m-board" type="button" onclick="showLeaderboard()">🏆 排名榜<small>Leaderboard</small></button>
+        <button class="m-teacher" type="button" onclick="showTeacherLogin()">👩‍🏫 教師後台<small>Teacher</small></button>
+        <button class="m-home" type="button" onclick="showHome()">🏠 主頁<small>Home</small></button>
+      </div>
+    </div>
+  </div>
+</header>
 <main class="wrap" id="app"></main>
 <div class="modal" id="modal"><div class="box" id="modalBox"></div></div>
 <script>
@@ -456,10 +493,28 @@ function loadProfile(){
 }
 function save(){if(identity){if(!profiles)profiles={};profiles[identityKey(identity)]=S;persistProfiles();}renderPoints();}
 function renderPoints(){document.getElementById('points').textContent='⭐ '+S.points+' 分 Points';
+ var mp=document.getElementById('menuPoints');if(mp)mp.textContent='⭐ '+S.points;
  document.getElementById('modeSupport').className=S.mode==='support'?'on':'';
  document.getElementById('modeExam').className=S.mode==='exam'?'on':'';
  document.getElementById('modeCloze').className=S.mode==='cloze'?'on':'';
  if(S.bg)document.body.setAttribute('data-bg',S.bg);else document.body.removeAttribute('data-bg');}
+
+/* ---------- Collapsible menu: score / mode / shop start hidden ---------- */
+var menuOpen=false;
+function setMenu(open,focusBtn){
+ menuOpen=!!open;
+ var panel=document.getElementById('menuPanel'),btn=document.getElementById('menuBtn');
+ if(panel)panel.hidden=!menuOpen;
+ if(btn){btn.setAttribute('aria-expanded',menuOpen?'true':'false');if(focusBtn)btn.focus();}
+}
+function toggleMenu(){setMenu(!menuOpen);}
+function closeMenu(focusBtn){if(menuOpen)setMenu(false,focusBtn);}
+document.addEventListener('click',function(e){
+ if(menuOpen&&!(e.target.closest&&e.target.closest('.top')))closeMenu();
+});
+document.addEventListener('keydown',function(e){
+ if(menuOpen&&(e.key==='Escape'||e.key==='Esc'))closeMenu(true);
+});
 function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 var app=document.getElementById('app');
 var cur=null; /* {year,ui,paper,text,ti,sources,key,displayTitle} */
@@ -720,7 +775,7 @@ function recordsErrorHTML(teacher){
   +'</div>';
 }
 function isMe(st){return identity&&st.cls===identity.cls&&st.num===identity.num;}
-function showLeaderboard(tab,force){
+function showLeaderboard(tab,force){closeMenu();
  if(!requireGate())return;
  if(!identity){showIdentity();return;}
  stopSpeak();cur=null;play=null;
@@ -779,7 +834,7 @@ function leaderboardHTML(students){
  }
  return h;
 }
-function showTeacherLogin(){
+function showTeacherLogin(){closeMenu();
  if(!requireGate())return;
  stopSpeak();cur=null;play=null;
  if(teacherUnlocked){showTeacherDashboard();return;}
@@ -1130,7 +1185,7 @@ function toggleExplanation(q,mode,btn,chosen,attempt){
 function listenExplain(btn){toggleExplanation(play.cloze?clozeQuestion(play.qi):cur.text.questions[play.qi],'support',btn,play.lastWrong,play.wrongAttempts);}
 function listenExplainExam(qi,btn){toggleExplanation(cur.text.questions[qi],'exam',btn,play.sel?play.sel[qi]:null,2);}
 function confetti(){var icons=['⭐','🎉','✨','🌟','🎊'];for(var i=0;i<26;i++){var d=document.createElement('div');d.className='confetti';d.textContent=icons[i%icons.length];d.style.left=(Math.random()*88)+'vw';d.style.animationDelay=(Math.random()*0.5)+'s';document.body.appendChild(d);setTimeout(function(el){return function(){el.remove();};}(d),3000);}}
-function setMode(m){if(!requireGate())return;S.mode=m;if(!identity)modeChosen=true;save();if(cur&&!cur.isCloze&&m!=='cloze')openUnique(cur.year,cur.ui);else if(cur)showYear(cur.year);else showHome();}
+function setMode(m){closeMenu();if(!requireGate())return;S.mode=m;if(!identity)modeChosen=true;save();if(cur&&!cur.isCloze&&m!=='cloze')openUnique(cur.year,cur.ui);else if(cur)showYear(cur.year);else showHome();}
 function textKey(y,p,t){return y+'-'+p+'-'+t.part+'-'+t.title;}
 function findYear(y){for(var i=0;i<DATA.length;i++)if(DATA[i].year===y)return DATA[i];}
 var uniqueCache={};
@@ -1182,7 +1237,7 @@ function completedCount(){
  DATA.forEach(function(d){uniqueTexts(d).forEach(function(item){if(progressFor(d.year,item))n++;});});
  return n;
 }
-function showHome(){if(!requireGate())return;stopSpeak();cur=null;play=null;
+function showHome(){closeMenu();if(!requireGate())return;stopSpeak();cur=null;play=null;
  if(!identity){showIdentity();return;}
  var h='<div class="studentbar"><span>👤 '+esc(studentLabel())+'</span><button class="switchbtn" onclick="showIdentity()">🔄 換學生 Switch student</button></div>'
   +mainMonsterHTML()
@@ -2163,7 +2218,7 @@ function petInfoHTML(m){
   +'（餵最喜歡的食物：❤️❤️❤️，升級進度雙倍！Favourite food: triple hearts and double level progress!）'
   +'<br>🍬 已餵食 '+feeds+' 次 Fed '+feeds+' time(s) · 再餵 '+(3-(feeds%3))+' 點升級 '+(3-(feeds%3))+' point(s) to level up';
 }
-function showGrassland(){
+function showGrassland(){closeMenu();
  if(!requireGate())return;if(!identity){showIdentity();return;}
  stopSpeak();cur=null;play=null;ensureState();
  var pets=grassOwnedPets();
@@ -2487,7 +2542,7 @@ function eatGrassFood(id,p){
 }
 
 var shopTab='monsters',shopMsg='';
-function showShop(tab){if(!requireGate())return;if(!identity){showIdentity();return;}stopSpeak();if(tab==='grassland'){showGrassland();return;}shopTab=tab||shopTab;
+function showShop(tab){closeMenu();if(!requireGate())return;if(!identity){showIdentity();return;}stopSpeak();if(tab==='grassland'){showGrassland();return;}shopTab=tab||shopTab;
  var tabs=[['grassland','🌿 大草地 Grassland'],['monsters','👾 怪物寵物 Monsters'],['pet','🐶 小狗 Puppy'],['stickers','📖 貼紙 Stickers'],['avatar','🧢 頭像 Avatar'],['mystery','🎁 神秘盒 Mystery Box'],['unlock','🔓 解鎖 Unlock'],['cabinet','🏆 獎品櫃 Prize Cabinet']];
  var h='<button class="back" onclick="showHome()">⬅ 返回閱讀 Back to reading</button><h1>🎁 獎品店 Prize Shop</h1><p class="sub">你有 ⭐'+S.points+' 分，請選擇你喜歡的獎品！<br>You have ⭐'+S.points+' points. Choose a prize you like!</p><div class="tabs">';
  tabs.forEach(function(t){h+='<button class="tab '+(shopTab===t[0]?'on':'')+'" onclick="showShop(\''+t[0]+'\')">'+t[1]+'</button>';});
