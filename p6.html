@@ -94,6 +94,13 @@ h1{font-size:clamp(34px,6vw,54px);margin:8px 0 6px;line-height:1.15}
 .feedback.show{display:block}
 .feedback.good{background:#d3f9d8;color:#0b5d33}
 .feedback.hint{background:#fff3bf;color:#7a5200}
+.explain{background:#fff;border:4px solid var(--green);border-radius:20px;padding:18px;margin-top:14px;color:var(--ink);text-align:left}
+.explain h3{margin:0 0 10px;font-size:27px;line-height:1.3}
+.explain .ex-zh{font-size:25px;font-weight:900;line-height:1.65;margin:0 0 10px}
+.explain .ex-en{font-size:22px;font-weight:700;line-height:1.55;margin:0;color:#33475f}
+.listen-again{display:block;width:100%;margin-top:16px;background:var(--green);color:#fff;border-radius:999px;padding:18px 20px;font-size:26px;font-weight:900;line-height:1.3;min-height:72px;box-shadow:0 5px 0 #157347}
+.listen-again:active{transform:translateY(3px);box-shadow:0 2px 0 #157347}
+.explain.exam-explain{font-family:"PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
 .next{width:100%;margin-top:16px;background:var(--green);color:#fff;border-radius:999px;padding:16px;font-size:25px;font-weight:900;box-shadow:0 5px 0 #157347;display:none}
 .next.show{display:block}
 .finish{text-align:center;padding:44px 22px}
@@ -826,7 +833,9 @@ function teacherHTML(students){
  return h+'</div>';
 }
 
-function stopSpeak(){if(window.speechSynthesis)speechSynthesis.cancel();document.querySelectorAll('.reading').forEach(function(el){el.classList.remove('reading');});}
+var explainBtn=null,explainToken=0;
+function resetExplainBtn(){if(explainBtn)explainBtn.textContent='🔊 聽解釋 Listen to Explanation';explainBtn=null;}
+function stopSpeak(){explainToken++;if(window.speechSynthesis)speechSynthesis.cancel();resetExplainBtn();document.querySelectorAll('.reading').forEach(function(el){el.classList.remove('reading');});}
 function cleanForSpeech(text){
  var t=String(text==null?'':text);
  // Fill-in blanks: read "blank" once, never "underscore underscore ..."
@@ -865,6 +874,53 @@ function speak(text,onend){
  if(onend)u.onend=onend;u.onerror=onend||null;
  speechSynthesis.speak(u);
 }
+function speakZh(text,onend){
+ if(!window.speechSynthesis){if(onend)onend();return;}
+ var t=String(text==null?'':text).replace(/_{2,}/g,' 空格 ');
+ var u=new SpeechSynthesisUtterance(cleanForSpeech(t));u.lang='zh-HK';u.rate=0.85;
+ var vs=speechSynthesis.getVoices(),pick=null,prefs=[/^yue/i,/^zh[-_]HK/i,/^zh[-_]TW/i,/^zh[-_]CN/i,/^zh/i];
+ for(var k=0;k<prefs.length&&!pick;k++)for(var i=0;i<vs.length;i++)if(prefs[k].test(vs[i].lang)){pick=vs[i];break;}
+ if(pick){u.voice=pick;u.lang=pick.lang;}
+ if(onend)u.onend=onend;u.onerror=onend||null;
+ speechSynthesis.speak(u);
+}
+/* Bilingual spoken explanation for a wrong answer: points to the evidence
+   sentence(s) and restates the question, without naming the correct option. */
+function explainParts(q,mode){
+ var ev=(q.evidence||[]).map(function(li){return cur.text.lines[li];}).filter(function(l){return !!l;});
+ function joinEv(parts,sep,endRe){var out='';parts.forEach(function(t){t=String(t||'').trim();if(!t)return;if(out)out+=endRe.test(out)?' ':sep;out+=t;});return out;}
+ var evZh=joinEv(ev.map(function(l){return l.zh;}),'；',/[。！？]$/),evEn=joinEv(ev.map(function(l){return l.en;}),'; ',/[.!?]$/);
+ var many=ev.length>1,pic=!!q.needs_picture,exam=mode==='exam';
+ var zh=(exam?'請按「查看答案位置」，看綠色的句子：「':'不要緊。請看綠色的句子：「')+evZh+'」。問題是：「'+(q.q_zh||q.q)+'」。答案就在這'+(many?'幾句':'一句')+'裏。'
+  +(pic?'也請看試卷裏的圖畫。':'')+(exam?'':'再試一次。');
+ var en=(exam?'Press Show me where and look at the green sentence'+(many?'s':'')+": '":"Don't worry. Look at the green sentence"+(many?'s':'')+": '")
+  +evEn+"'. The question is: '"+q.q+"'. The answer is in "+(many?'these sentences':'this sentence')+'.'
+  +(pic?' Also look at the picture in the paper.':'')+(exam?'':' Try again.');
+ return {zh:zh,en:en};
+}
+function explainHTML(q,mode,onclick){
+ var parts=explainParts(q,mode);
+ return '<div class="explain'+(mode==='exam'?' exam-explain':'')+'" role="note" aria-label="解釋 Explanation">'
+  +'<h3>👀 解釋 Explanation</h3>'
+  +'<p class="ex-zh">'+esc(parts.zh)+'</p>'
+  +'<p class="ex-en">'+esc(parts.en)+'</p>'
+  +'<button type="button" class="listen-again" onclick="'+onclick+'">🔊 聽解釋 Listen to Explanation</button></div>';
+}
+function playExplain(q,mode,btn){
+ var wasPlaying=!!btn&&explainBtn===btn;
+ stopSpeak();
+ if(wasPlaying)return;
+ var token=explainToken;
+ var parts=explainParts(q,mode);
+ explainBtn=btn||null;
+ if(explainBtn)explainBtn.textContent='⏹ 停止解釋 Stop';
+ speakZh(parts.zh,function(){
+  if(explainToken!==token)return;
+  speak(parts.en,function(){if(explainToken===token)resetExplainBtn();});
+ });
+}
+function listenExplain(btn){playExplain(cur.text.questions[play.qi],'support',btn);}
+function examListenExplain(qi,btn){playExplain(cur.text.questions[qi],'exam',btn);}
 function confetti(){var icons=['⭐','🎉','✨','🌟','🎊'];for(var i=0;i<26;i++){var d=document.createElement('div');d.className='confetti';d.textContent=icons[i%icons.length];d.style.left=(Math.random()*88)+'vw';d.style.animationDelay=(Math.random()*0.5)+'s';document.body.appendChild(d);setTimeout(function(el){return function(){el.remove();};}(d),3000);}}
 function setMode(m){if(!requireGate())return;S.mode=m;if(!identity)modeChosen=true;save();if(cur)openUnique(cur.year,cur.ui);else showHome();}
 function textKey(y,p,t){return y+'-'+p+'-'+t.part+'-'+t.title;}
@@ -929,7 +985,7 @@ function showHome(){if(!requireGate())return;stopSpeak();stopGrassland();cur=nul
   +'<button class="actionbtn teacherbtn" onclick="showTeacherLogin()">👩‍🏫 教師後台<small>Teacher</small></button>'
   +'</div>'
   +'<h1>選擇年份 Choose a year 👇</h1><p class="sub">六年級英文閱讀 Primary 6 English Reading · '+(S.mode==='exam'?'📝 考試模式 Exam Mode：試卷排版，提供翻譯和朗讀幫助 Exam paper layout, with translation and read-aloud help':'🌈 支援模式 Support Mode：提供朗讀和翻譯幫助 With read-aloud and translation help')+'</p>'
-   +'<section class="howto"><h2>🎮 遊戲簡介 How to play</h2><ol><li>選擇年份和文章。Choose a year and a text.</li><li>閱讀文章，回答問題。每一句、每一題和每個選項旁邊都有 🔊 朗讀和 🌐 翻譯按鈕，只翻譯你需要的地方；也可以按「全部翻譯」。Read the text and answer the questions. Every line, question and option has its own 🔊 Read Aloud and 🌐 Translation button, so you can translate only what you need, or press Show All.</li><li>答對問題，得到星星分數；到 🎁 獎品店 Prize Shop 購買 👾 怪物寵物，餵牠們吃東西便可升級。在 🌿 大草地，寵物會走來走去，你可以選擇把食物放在哪裏，也可以購買滑梯、山洞等物品。每隻寵物都有最喜歡的食物，餵最喜歡的食物，升級進度雙倍！Earn star points for correct answers, then buy 👾 monster pets in the Prize Shop and feed them to level up. On the 🌿 Grassland, pets walk around, you choose where to put their food, and you can buy a slide, a cave and more. Every pet has a favourite food: favourite food gives double progress!</li><li>按 🏆 排名榜 Leaderboard，看看同班和全級同學的成績和怪物寵物。Press 🏆 Leaderboard to see the scores and monster pets of your class and grade.</li></ol><p class="score-line">⭐ 第一次答對得 10 分 Correct first time: 10 points · 看過提示後答對得 5 分 Correct after a hint: 5 points</p></section><div class="years">';
+   +'<section class="howto"><h2>🎮 遊戲簡介 How to play</h2><ol><li>選擇年份和文章。Choose a year and a text.</li><li>閱讀文章，回答問題。每一句、每一題和每個選項旁邊都有 🔊 朗讀和 🌐 翻譯按鈕，只翻譯你需要的地方；也可以按「全部翻譯」。答錯時，答案出處的句子會變成綠色；按特大的「🔊 聽解釋」按鈕，便會先朗讀中文解釋，再朗讀英文解釋，再按一次可以停止。Read the text and answer the questions. Every line, question and option has its own 🔊 Read Aloud and 🌐 Translation button, so you can translate only what you need, or press Show All. If you answer wrongly, the sentence where the answer is found turns green. Press the big Listen to Explanation button to hear the explanation in Chinese first, then in English; press it again to stop.</li><li>答對問題，得到星星分數；到 🎁 獎品店 Prize Shop 購買 👾 怪物寵物，餵牠們吃東西便可升級。在 🌿 大草地，寵物會走來走去，你可以選擇把食物放在哪裏，也可以購買滑梯、山洞等物品。每隻寵物都有最喜歡的食物，餵最喜歡的食物，升級進度雙倍！Earn star points for correct answers, then buy 👾 monster pets in the Prize Shop and feed them to level up. On the 🌿 Grassland, pets walk around, you choose where to put their food, and you can buy a slide, a cave and more. Every pet has a favourite food: favourite food gives double progress!</li><li>按 🏆 排名榜 Leaderboard，看看同班和全級同學的成績和怪物寵物。Press 🏆 Leaderboard to see the scores and monster pets of your class and grade.</li></ol><p class="score-line">⭐ 第一次答對得 10 分 Correct first time: 10 points · 看過提示後答對得 5 分 Correct after a hint: 5 points</p></section><div class="years">';
  DATA.slice().reverse().forEach(function(d){var texts=uniqueTexts(d),q=0;texts.forEach(function(item){q+=item.text.questions.length;});
   h+='<button class="year" onclick="showYear('+d.year+')">'+d.year+'<small>'+texts.length+' 篇文章 texts · '+q+' 題 questions</small></button>';});
  h+='</div><div class="note">💡 同一年重複出現的文章只會顯示一次。Repeated texts in the same year are shown only once.<br>共有 2006 至 2026 年共 21 年的試卷。Papers from 2006 to 2026 (21 years) are included.</div>';
@@ -1010,9 +1066,8 @@ function answer(i){if(play.answered)return;supportStopRead();var q=cur.text.ques
  }else{play.hint=true;var b=document.getElementById('opt'+i);b.classList.add('wrong');b.disabled=true;
   document.querySelectorAll('.line.evidence').forEach(function(el){el.classList.remove('evidence');});
   var first=null;(q.evidence||[]).forEach(function(li){var el=document.getElementById('line'+li);if(el){el.classList.add('evidence');if(!first)first=el;}});
-  fb.className='feedback show hint';fb.innerHTML='👀 請看綠色的句子，再試一次！Look at the green sentence and try again!';
+  fb.className='feedback show hint';fb.innerHTML='👀 請看綠色的句子，再試一次！Look at the green sentence and try again!'+explainHTML(q,'support','listenExplain(this)');
   if(first)first.scrollIntoView({block:'center',behavior:'smooth'});
-  speak('Look here. Try again.');
  }}
 function nextQ(){supportStopRead();if(play.qi+1<cur.text.questions.length){play.qi++;renderQ();
   document.getElementById('qcard').scrollIntoView({block:'start',behavior:'smooth'});}
@@ -1058,7 +1113,7 @@ function examCheck(){examStopRead();var t=cur.text;var missing=t.questions.lengt
   q.options.forEach(function(_,j){var b=document.getElementById('eopt'+qi+'-'+j);b.disabled=true;
    if(j===q.answer)b.classList.add('correct');else if(j===sel)b.classList.add('wrong');});
   var r='<button class="reviewbtn" onclick="examEvidence('+qi+')">👀 查看答案位置 Show me where</button>';
-  document.getElementById('review'+qi).innerHTML=(sel===q.answer?'<div style="font-size:21px;font-weight:800;color:#0b5d33;margin-top:10px">✔ 答對 Correct</div>':'<div style="font-size:21px;font-weight:800;color:#c92a2a;margin-top:10px">✘ '+(sel==null?'未答 Not answered':'答錯 Wrong')+'，正確答案是 The correct answer is '+'ABCD'[q.answer]+'</div>')+r;
+  document.getElementById('review'+qi).innerHTML=(sel===q.answer?'<div style="font-size:21px;font-weight:800;color:#0b5d33;margin-top:10px">✔ 答對 Correct</div>':'<div style="font-size:21px;font-weight:800;color:#c92a2a;margin-top:10px">✘ '+(sel==null?'未答 Not answered':'答錯 Wrong')+'，正確答案是 The correct answer is '+'ABCD'[q.answer]+'</div>'+explainHTML(q,'exam','examListenExplain('+qi+',this)'))+r;
  });
  play.earned=correct*10;S.points+=play.earned;
  var stars=correct===t.questions.length?3:(correct>=Math.ceil(t.questions.length/2)?2:1);
