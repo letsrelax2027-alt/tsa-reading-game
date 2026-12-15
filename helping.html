@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Buddhist Lam Bing Yim Memorial School P.2 2B Chapter 1 Helping at home</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Nunito', -apple-system, BlinkMacSystemFont, sans-serif; background: linear-gradient(135deg, #fef9c3 0%, #e0f2fe 50%, #fae8ff 100%); min-height: 100vh; overflow-x: hidden; }
+    .font-fredoka { font-family: 'Fredoka', cursive, sans-serif; }
+    .btn-3d { transition: all 0.14s cubic-bezier(0.34, 1.56, 0.64, 1); box-shadow: 0 4px 0 rgba(15, 23, 42, 0.18); }
+    .btn-3d:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 rgba(15, 23, 42, 0.18); }
+    @keyframes popBounce { 0% { transform: scale(0.82); opacity: 0; } 70% { transform: scale(1.06); opacity: 1; } 100% { transform: scale(1); opacity: 1; } }
+    .animate-pop { animation: popBounce 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+    .pet-garden-stage { background: linear-gradient(180deg, #bae6fd 0%, #e0f2fe 52%, #86efac 52%, #4ade80 100%); position: relative; overflow: hidden; }
+  </style>
+</head>
+<body class="text-slate-800 select-none pb-12">
+  <div id="toastBox" class="fixed top-4 right-4 z-[9999] flex flex-col gap-2 pointer-events-none max-w-[92vw]"></div>
+
+  <div id="loginModal" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/65 backdrop-blur-sm p-3 overflow-y-auto">
+    <div class="bg-white rounded-3xl shadow-2xl max-w-md w-full p-5 md:p-6 border-4 border-amber-300 animate-pop my-auto">
+      <div class="text-center mb-4">
+        <div class="inline-flex items-center gap-2 bg-indigo-100 text-indigo-800 px-3 py-1 rounded-full text-xs font-extrabold mb-1.5"><span>🏫 Buddhist Lam Bing Yim Memorial School</span></div>
+        <h1 class="font-fredoka text-xl md:text-2xl font-bold text-indigo-900">P.2 2B Chapter 1 Helping at home</h1>
+        <p class="text-xs md:text-sm text-slate-600 font-bold mt-1">Enter your class, class number &amp; English name to start!<br/><span class="text-emerald-700">🛡️ Linked with 2A Pets, Coins, Score, Food &amp; Toys!</span></p>
+      </div>
+      <form id="loginForm" class="space-y-3">
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-extrabold text-slate-700 mb-1">Class *</label>
+            <select id="loginClass" required class="w-full rounded-2xl border-2 border-indigo-200 px-3 py-2.5 font-extrabold text-slate-800 bg-white text-sm md:text-base">
+              <option value="">Select Class...</option>
+              <option value="2A">2A</option><option value="2B">2B</option><option value="2C">2C</option><option value="2D">2D</option><option value="2S">2S</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-extrabold text-slate-700 mb-1">Class No. (1–40) *</label>
+            <input id="loginNo" type="number" min="1" max="40" required placeholder="e.g. 31" class="w-full rounded-2xl border-2 border-indigo-200 px-3 py-2.5 font-extrabold text-slate-800 text-base" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-extrabold text-slate-700 mb-1">English Name *</label>
+          <input id="loginName" type="text" required maxlength="25" placeholder="e.g. ming / Emily" class="w-full rounded-2xl border-2 border-indigo-200 px-3 py-2.5 font-extrabold text-slate-800 text-base" />
+        </div>
+        <button type="submit" id="startBtn" onclick="handleStudentLoginSubmit(event)" class="w-full py-3 rounded-2xl bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-fredoka font-bold text-lg btn-3d mt-1">🚀 Start P.2 2B Ch.1 Adventure</button>
+      </form>
+      <div class="mt-4 pt-3 border-t border-slate-200 grid grid-cols-2 gap-2.5">
+        <button type="button" onclick="openParentPortalFromLogin()" class="py-2.5 px-3 rounded-2xl bg-emerald-50 border-2 border-emerald-200 text-emerald-900 font-extrabold text-xs btn-3d">👨‍👩‍👧 Parent Portal</button>
+        <button type="button" onclick="openTeacherLoginModal()" class="py-2.5 px-3 rounded-2xl bg-slate-800 text-white font-extrabold text-xs btn-3d">👩‍🏫 Teacher Portal</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="appContainer" class="hidden max-w-4xl mx-auto px-2.5 md:px-4 pt-2 space-y-2">
+    <header class="bg-white/95 rounded-2xl shadow-md border-2 border-indigo-100 p-2 md:p-2.5 z-30">
+      <div class="flex flex-wrap items-center justify-between gap-1.5">
+        <div class="flex items-center gap-1.5 flex-wrap">
+          <span class="bg-indigo-600 text-white font-fredoka font-bold text-[11px] md:text-xs px-2.5 py-0.5 rounded-xl">📘 BLBYMS • P.2 2B Chapter 1 Helping at home</span>
+          <span id="headerStudentInfo" class="font-extrabold text-xs md:text-sm text-slate-800">2A (1) Student</span>
+          <span id="headerPetStrip" class="inline-flex items-center gap-1 text-sm"></span>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <div class="bg-amber-50 border border-amber-300 px-2 py-0.5 rounded-xl flex items-center gap-1 text-xs font-extrabold text-amber-900"><span>🏆</span><span id="headerScore">0</span></div>
+          <div class="bg-yellow-50 border border-yellow-400 px-2 py-0.5 rounded-xl flex items-center gap-1 text-xs font-extrabold text-yellow-900"><span>🪙</span><span id="headerCoins">0</span></div>
+          <button onclick="openPetShopModal()" class="px-2.5 py-0.5 rounded-xl bg-pink-500 text-white text-xs font-extrabold btn-3d">🐾 Shop</button>
+          <button onclick="toggleMobileHeaderDrawer()" class="px-2.5 py-0.5 rounded-xl bg-slate-100 text-slate-800 text-xs font-extrabold border border-slate-300">⚙️ More</button>
+        </div>
+      </div>
+      <div id="headerDrawer" class="hidden mt-1.5 pt-1.5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-1 bg-sky-50 p-1 rounded-xl border border-sky-200">
+          <span class="text-[11px] font-extrabold text-sky-900 px-1.5">🔊 Speed:</span>
+          <button onclick="setSpeechRate(0.5)" id="rateBtn-0.5" class="rate-btn px-2 py-1 rounded-lg text-[11px] font-extrabold">🐌 0.5x</button>
+          <button onclick="setSpeechRate(0.75)" id="rateBtn-0.75" class="rate-btn px-2 py-1 rounded-lg text-[11px] font-extrabold">🐢 0.75x</button>
+          <button onclick="setSpeechRate(1.0)" id="rateBtn-1" class="rate-btn px-2 py-1 rounded-lg text-[11px] font-extrabold">🐇 1.0x</button>
+        </div>
+        <div class="flex items-center gap-1.5 flex-wrap">
+          <button onclick="refreshLeaderboardFromCloud()" class="px-2.5 py-1 rounded-xl bg-sky-100 text-sky-900 text-xs font-extrabold">☁️ Sync</button>
+          <button onclick="openParentPortal()" class="px-2.5 py-1 rounded-xl bg-emerald-100 text-emerald-900 text-xs font-extrabold">👨‍👩‍👧 Parent</button>
+          <button onclick="openTeacherLoginModal()" class="px-2.5 py-1 rounded-xl bg-slate-800 text-white text-xs font-extrabold">👩‍🏫 Teacher</button>
+          <button onclick="switchUser()" class="px-2.5 py-1 rounded-xl bg-slate-200 text-slate-800 text-xs font-extrabold">🚪 Switch</button>
+        </div>
+      </div>
+      <div id="stageCompletionBanner" class="mt-1.5 pt-1 border-t border-slate-100 flex flex-wrap items-center justify-between gap-1 text-[11px]"></div>
+      <nav id="stageNavTabs" class="grid grid-cols-4 md:grid-cols-8 gap-1 pt-1"></nav>
+    </header>
+
+    <main id="stageArena" class="bg-white/95 rounded-3xl shadow-xl border-2 border-indigo-100 p-4 md:p-6 min-h-[340px]"></main>
+
+    <section class="bg-white/95 rounded-3xl shadow-lg border-2 border-amber-200 p-4 space-y-3">
+      <div class="flex items-center justify-between"><h2 class="font-fredoka text-lg font-bold text-amber-900">🏅 Live Leaderboard</h2><button onclick="refreshLeaderboardFromCloud()" class="px-3 py-1 rounded-xl bg-sky-100 text-sky-900 font-extrabold text-xs">🔄 Refresh</button></div>
+      <div id="leaderboardList" class="space-y-2 max-h-60 overflow-y-auto"></div>
+    </section>
+  </div>
+
+  <!-- PET SHOP & PORTALS -->
+  <div id="petShopModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-900/65 p-3"><div class="bg-white rounded-3xl max-w-xl w-full p-5 border-4 border-pink-300 max-h-[85vh] flex flex-col"><div class="flex justify-between pb-2 border-b"><h3 class="font-fredoka text-xl font-bold text-pink-900">🐾 Pet Shop (Coins: <span id="shopCoinsDisplay">0</span> 🪙)</h3><button onclick="closeModal('petShopModal')" class="w-8 h-8 rounded-full bg-slate-100 font-black">✕</button></div><div id="shopBody" class="overflow-y-auto flex-1 py-3"></div></div></div>
+  <div id="parentPortalModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-900/65 p-3"><div class="bg-white rounded-3xl max-w-xl w-full p-5 border-4 border-emerald-300 max-h-[85vh] flex flex-col"><div class="flex justify-between pb-2 border-b"><h3 class="font-fredoka text-xl font-bold text-emerald-900">👨‍👩‍👧 Parent Portal</h3><button onclick="closeModal('parentPortalModal')" class="w-8 h-8 rounded-full bg-slate-100 font-black">✕</button></div><div id="parentPortalBody" class="overflow-y-auto flex-1 py-3 space-y-3"></div></div></div>
+  <div id="teacherLoginModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-900/65 p-4"><div class="bg-white rounded-3xl max-w-sm w-full p-5 border-4 border-slate-700 space-y-3"><div class="flex justify-between"><h3 class="font-fredoka text-lg font-bold">👩‍🏫 Teacher Portal</h3><button onclick="closeModal('teacherLoginModal')" class="w-8 h-8 rounded-full bg-slate-100 font-black">✕</button></div><input id="teacherPwdInput" type="password" placeholder="Enter password..." class="w-full rounded-2xl border-2 px-3 py-2 text-center font-extrabold" /><button onclick="verifyTeacherPassword()" class="w-full py-2.5 rounded-2xl bg-slate-800 text-white font-fredoka font-bold">🔓 Enter</button></div></div>
+  <div id="teacherDashboardModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-900/70 p-3"><div class="bg-white rounded-3xl max-w-3xl w-full p-5 border-4 border-slate-700 max-h-[88vh] flex flex-col"><div class="flex justify-between pb-2 border-b"><h3 class="font-fredoka text-xl font-bold">👩‍🏫 Teacher Dashboard (2B Ch.1)</h3><div class="flex gap-2"><button onclick="exportTeacherCSV()" class="px-3 py-1 rounded-xl bg-emerald-600 text-white text-xs font-extrabold">📥 CSV</button><button onclick="closeModal('teacherDashboardModal')" class="w-8 h-8 rounded-full bg-slate-100 font-black">✕</button></div></div><div class="py-2"><select id="teacherClassFilter" onchange="renderTeacherDashboard()" class="rounded-xl border px-3 py-1 text-xs font-extrabold"><option value="ALL">All Classes (2A–2S)</option><option value="2A">2A</option><option value="2B">2B</option><option value="2C">2C</option><option value="2D">2D</option><option value="2S">2S</option></select></div><div id="teacherDashboardBody" class="overflow-y-auto flex-1 space-y-2"></div></div></div>
+
+  <script>
+    const CHAPTER_ID = '2B_Ch1';
+    const TOTAL_STAGES = 8;
+    const TEACHER_SECRET_CODE = '654321';
+    const GOOGLE_SHEET_API_URL = 'https://script.google.com/macros/s/AKfycby_g02ju5JUOSPQOv-MRtWHPJwgaWykqsuCbLcdIzcuEZWH_d2UpaPqBG4obdrjFJccew/exec';
+    const STORAGE_SHARED_PREFIX = 'english_leap_2a_shared_profile_';
+    const STORAGE_CHAPTER_PREFIX = `english_leap_${CHAPTER_ID}_progress_`;
+    const STORAGE_ROSTER_KEY = 'english_leap_2a_global_roster_v3';
+    const STORAGE_ACTIVE_SESSION_KEY = 'english_leap_2b_ch1_session_v1';
+
+    const STAGE_META = [
+      { icon: '🔤', label: '0. Vocab (20)' }, { icon: '🔊', label: '1. Read (24)' },
+      { icon: '🧩', label: '2. Order (20)' }, { icon: '📖', label: '3. Reading (23)' },
+      { icon: '🔍', label: '4. Proof (15)' }, { icon: '✏️', label: '5. Grammar (20)' },
+      { icon: '⏳', label: '6. Tenses (20)' }, { icon: '❓', label: '7. Q-Words (15)' }
+    ];
+
+    const state = {
+      studentId: '', className: '', classNo: '', studentName: '', coins: 0, score: 0, petExp: 0,
+      ownedPets: [], activeSquad: [], petNames: {}, chapterScoresMap: {}, currentStage: 0,
+      stageIndex: [0, 0, 0, 0, 0, 0, 0, 0], stageCompleted: [0, 0, 0, 0, 0, 0, 0, 0],
+      stageSolvedMap: { 0: [], 1: [], 2: [], 3: [], 4: [], 5: [], 6: [], 7: [] },
+      attemptLogs: [], speechRate: 0.75, showRefPassage: false, showCurrentQuestionZh: false,
+      longQUserDraft: '', longQGuideRevealed: false, longQFeedbackHtml: ''
+    };
+    const qRuntime = { answeredCorrectly: false, shuffledOptions: [], spellingPool: [], spellingInput: [], unscramblePool: [], unscrambleBuilt: [], proofStep: 1, proofPickedWord: '' };
+
+    const PET_CATALOG = [
+      { id: 'dog', name: 'Puppy', emoji: '🐶', cost: 40 }, { id: 'cat', name: 'Kitten', emoji: '🐱', cost: 40 },
+      { id: 'bunny', name: 'Bunny', emoji: '🐰', cost: 40 }, { id: 'panda', name: 'Giant Panda', emoji: '🐼', cost: 50 },
+      { id: 'koala', name: 'Koala', emoji: '🐨', cost: 50 }, { id: 'unicorn', name: 'Unicorn', emoji: '🦄', cost: 95 }
+    ];
+
+    const STAGE0_VOCAB = [
+      { word: 'sweep', zh: '掃地', emoji: '🧹', prompt: '1/20 • Spell: Harry helps to ___ the floor every day.' },
+      { word: 'wash', zh: '洗（碗碟）', emoji: '🍽️', prompt: '2/20 • Spell: Nancy helps to ___ the dishes after dinner.' },
+      { word: 'water', zh: '澆水', emoji: '🪴', prompt: '3/20 • Spell: I ___ the plants on the balcony every morning.' },
+      { word: 'tidy', zh: '整理', emoji: '🧸', prompt: '4/20 • Spell: Please ___ your bedroom before bedtime.' },
+      { word: 'fold', zh: '摺疊', emoji: '👕', prompt: '5/20 • Spell: Mum asks me to ___ the clothes neatly.' },
+      { word: 'feed', zh: '餵飼', emoji: '🐶', prompt: '6/20 • Spell: Leo helps to ___ the dog every evening.' },
+      { word: 'set', zh: '擺放（餐具）', emoji: '🍴', prompt: '7/20 • Spell: We ___ the table before dinner.' },
+      { word: 'clear', zh: '收拾（餐桌）', emoji: '🧽', prompt: '8/20 • Spell: Let’s ___ the table after eating.' },
+      { word: 'helpful', zh: '樂於助人的', emoji: '🌟', prompt: '9/20 • Spell: A child who helps at home is ___ .' },
+      { word: 'honest', zh: '誠實的', emoji: '💖', prompt: '10/20 • Spell: Snow White is kind and ___ .' },
+      { word: 'polite', zh: '有禮貌的', emoji: '🙇', prompt: '11/20 • Spell: Always say "please" and "thank you". Be ___ .' },
+      { word: 'kind', zh: '善良的', emoji: '🤗', prompt: '12/20 • Spell: A ___ pupil shares toys with friends.' },
+      { word: 'tidy', zh: '整潔的', emoji: '✨', prompt: '13/20 • Spell: Keep your desk clean and ___ .' },
+      { word: 'dishes', zh: '碗碟', emoji: '🥣', prompt: '14/20 • Spell: Wash the dirty ___ in the kitchen.' },
+      { word: 'floor', zh: '地板', emoji: '🧹', prompt: '15/20 • Spell: Sweep the ___ with a broom.' },
+      { word: 'plants', zh: '植物', emoji: '🌿', prompt: '16/20 • Spell: Water the green ___ every morning.' },
+      { word: 'clothes', zh: '衣服', emoji: '👗', prompt: '17/20 • Spell: Fold the clean ___ and put them away.' },
+      { word: 'table', zh: '餐桌', emoji: '🪑', prompt: '18/20 • Spell: Set the ___ for dinner.' },
+      { word: 'rubbish', zh: '垃圾', emoji: '🗑️', prompt: '19/20 • Spell: Throw the ___ into the bin.' },
+      { word: 'home', zh: '家', emoji: '🏡', prompt: '20/20 • Spell: We all love helping at ___ .' }
+    ];
+
+    const STAGE1_READ_ALOUD = Array.from({ length: 24 }, (_, i) => {
+      const samples = [
+        { title: `${i + 1}/24 • Text 1 (River School)`, text: 'At River School, the pupils are helpful and polite. They help their teachers and classmates every day.', intonationHtml: 'At <span class="bg-amber-200 px-1 rounded">River School</span> <span class="text-rose-600">↗</span>, <span class="text-slate-400">|</span> the pupils are <span class="bg-rose-200 px-1 rounded">helpful and polite</span> <span class="text-sky-700">↘</span>. <span class="text-slate-400">|</span> They help their <span class="bg-amber-200 px-1 rounded">teachers and classmates</span> every day <span class="text-sky-700">↘</span>.', zh: '在河畔學校，學生們既樂於助人又有禮貌，每天幫助老師和同學。' },
+        { title: `${i + 1}/24 • Text 2 (Snow White)`, text: 'Snow White is kind and hard-working. She sweeps the floor, washes the dishes and tidies the house.', intonationHtml: '<span class="bg-amber-200 px-1 rounded">Snow White</span> is <span class="bg-rose-200 px-1 rounded">kind and hard-working</span> <span class="text-sky-700">↘</span>. <span class="text-slate-400">|</span> She <span class="bg-amber-200 px-1 rounded">sweeps the floor</span> <span class="text-rose-600">↗</span>, <span class="bg-amber-200 px-1 rounded">washes the dishes</span> <span class="text-rose-600">↗</span> and <span class="bg-rose-200 px-1 rounded">tidies the house</span> <span class="text-sky-700">↘</span>.', zh: '白雪公主善良又勤勞，她掃地、洗碗和整理房子。' },
+        { title: `${i + 1}/24 • Text 3 (Nancy & Harry)`, text: 'How do you help at home, Nancy? I water the plants and set the table every evening.', intonationHtml: '<span class="bg-amber-200 px-1 rounded">How</span> do you help at home, Nancy <span class="text-sky-700">↘?</span> <span class="text-slate-400">|</span> I <span class="bg-amber-200 px-1 rounded">water the plants</span> and <span class="bg-rose-200 px-1 rounded">set the table</span> every evening <span class="text-sky-700">↘</span>.', zh: 'Nancy，你在家怎樣幫忙？我每天傍晚澆花和擺放餐具。' }
+      ];
+      return samples[i % 3];
+    });
+
+    const STAGE2_UNSCRAMBLE = Array.from({ length: 20 }, (_, i) => {
+      const bank = [
+        { prompt: `${i + 1}/20 • Rearrange:`, zh: '你在家怎樣幫忙？', words: ['How', 'do you', 'help at home', '?'], answer: 'How do you help at home ?' },
+        { prompt: `${i + 1}/20 • Rearrange:`, zh: '我每天掃地和洗碗。', words: ['I', 'sweep the floor', 'and wash the dishes', '.'], answer: 'I sweep the floor and wash the dishes .' },
+        { prompt: `${i + 1}/20 • Rearrange:`, zh: 'Harry 每天早上澆花。', words: ['Harry', 'waters', 'the plants', 'every morning', '.'], answer: 'Harry waters the plants every morning .' },
+        { prompt: `${i + 1}/20 • Rearrange:`, zh: '她摺疊衣服和整理房間。', words: ['She', 'folds the clothes', 'and tidies her room', '.'], answer: 'She folds the clothes and tidies her room .' }
+      ];
+      return bank[i % 4];
+    });
+
+    const REFERENCE_PASSAGES = [
+      { id: 'p1', title: 'Text 1: Good Pupils at River School', lines: [{ no: 'L01', en: 'At River School, the pupils are helpful and polite. Jack tidies the classroom and cleans the board.', zh: '在河畔學校，學生樂於助人又有禮貌。Jack 整理課室和擦黑板。' }] },
+      { id: 'p2', title: 'Text 2: Snow White – The Musical', lines: [{ no: 'L02', en: 'Snow White is kind and hard-working. She sweeps the floor, washes the dishes and cooks dinner for the seven dwarfs.', zh: '白雪公主善良又勤勞。她掃地、洗碗並為七個小矮人煮晚飯。' }] },
+      { id: 'p3', title: 'Text 3: Nancy and Harry at Home', lines: [{ no: 'L03', en: 'Nancy waters the plants and sets the table every day. Her brother Harry feeds the dog and folds the clothes.', zh: 'Nancy 每天澆花和擺放餐具。她的哥哥 Harry 餵狗和摺衣服。' }] }
+    ];
+
+    const STAGE3_READING = [
+      ...Array.from({ length: 20 }, (_, i) => {
+        const mc = [
+          { question: `${i + 1}/23. How does Jack help at River School?`, zhQ: 'Jack 在學校怎樣幫忙？', options: ['He tidies the classroom and cleans the board', 'He feeds the dog', 'He cooks dinner', 'He waters the plants'], answer: 'He tidies the classroom and cleans the board', explain: 'Line 01: Jack tidies the classroom and cleans the board.' },
+          { question: `${i + 1}/23. What housework does Snow White do?`, zhQ: '白雪公主做什麼家務？', options: ['Sweeps the floor and washes the dishes', 'Walks the dog', 'Plays computer games', 'Watches TV'], answer: 'Sweeps the floor and washes the dishes', explain: 'Line 02: She sweeps the floor, washes the dishes...' },
+          { question: `${i + 1}/23. How does Nancy help at home?`, zhQ: 'Nancy 在家做什麼家務？', options: ['Waters the plants and sets the table', 'Sweeps the floor', 'Cleans the board', 'Cooks dinner'], answer: 'Waters the plants and sets the table', explain: 'Line 03: Nancy waters the plants and sets the table every day.' },
+          { question: `${i + 1}/23. How does Harry help at home?`, zhQ: 'Harry 在家做什麼家務？', options: ['Feeds the dog and folds the clothes', 'Sets the table', 'Washes the dishes', 'Waters the plants'], answer: 'Feeds the dog and folds the clothes', explain: 'Line 03: Her brother Harry feeds the dog and folds the clothes.' }
+        ];
+        return mc[i % 4];
+      }),
+      {
+        type: 'long', passageTag: '🏫 Text 1: River School (1/3)',
+        question: '21/23 (Long Question). How does Jack help at River School?',
+        zhQ: '長問答：Jack 在河畔學校怎樣幫忙？',
+        modelAnswer: 'Jack tidies the classroom and cleans the board at River School.',
+        howToAnswerEn: 'Check Line 01 ("tidies the classroom and cleans the board"). Keep "-s" on "tidies" and "cleans".',
+        howToAnswerZh: '【三步教點答】① 第 1 行搵到 tidies the classroom and cleans the board。② 寫成完整句子：Jack tidies the classroom and cleans the board.'
+      },
+      {
+        type: 'long', passageTag: '👑 Text 2: Snow White (2/3)',
+        question: '22/23 (Long Question). What does Snow White do for the seven dwarfs?',
+        zhQ: '長問答：白雪公主為七個小矮人做什麼？',
+        modelAnswer: 'Snow White sweeps the floor, washes the dishes and cooks dinner for the seven dwarfs.',
+        howToAnswerEn: 'Check Line 02 ("sweeps the floor, washes the dishes and cooks dinner").',
+        howToAnswerZh: '【三步教點答】① 第 2 行搵到 sweeps the floor, washes the dishes and cooks dinner。② 寫成完整句子就滿分！'
+      },
+      {
+        type: 'long', passageTag: '🏡 Text 3: Nancy & Harry (3/3)',
+        question: '23/23 (Long Question). How do Nancy and Harry help at home?',
+        zhQ: '長問答：Nancy 和 Harry 在家怎樣幫忙？',
+        modelAnswer: 'Nancy waters the plants and sets the table, and Harry feeds the dog and folds the clothes.',
+        howToAnswerEn: 'Check Line 03 for Nancy’s and Harry’s chores.',
+        howToAnswerZh: '【三步教點答】① 第 3 行搵到 Nancy 澆花同擺餐具，Harry 餵狗同摺衫。② 寫成完整句子！'
+      }
+    ];
+
+    const STAGE4_PROOFREADING = Array.from({ length: 15 }, (_, i) => {
+      const bank = [
+        { sentence: `${i + 1}/15. Nancy water the plants every day.`, wrongWord: 'water', correctWord: 'waters', choices: ['waters', 'watering', 'watered'], hint: 'Nancy = She -> waters!', explain: 'Correct: Nancy waters the plants every day.' },
+        { sentence: `${i + 1}/15. Harry feed the dog every evening.`, wrongWord: 'feed', correctWord: 'feeds', choices: ['feeds', 'feeding', 'fed'], hint: 'Harry = He -> feeds!', explain: 'Correct: Harry feeds the dog every evening.' },
+        { sentence: `${i + 1}/15. How does you help at home?`, wrongWord: 'does', correctWord: 'do', choices: ['do', 'is', 'are'], hint: 'Use "do" with "you"!', explain: 'Correct: How do you help at home?' }
+      ];
+      return bank[i % 3];
+    });
+
+    const STAGE5_GRAMMAR = Array.from({ length: 20 }, (_, i) => {
+      const bank = [
+        { prompt: `${i + 1}/20. Nancy ______ the plants every morning.`, zh: 'Nancy 是單數，動詞加 s → waters。', options: ['waters', 'water', 'watering', 'are water'], answer: 'waters', explain: 'Nancy waters the plants.' },
+        { prompt: `${i + 1}/20. How ______ you help at home?`, zh: '主語是 you，助動詞用 do。', options: ['do', 'does', 'is', 'are'], answer: 'do', explain: 'How do you help at home?' },
+        { prompt: `${i + 1}/20. Snow White ______ the dishes every day.`, zh: 'wash 以 sh 結尾，第三人稱單數加 es → washes。', options: ['washes', 'wash', 'washs', 'washing'], answer: 'washes', explain: 'Snow White washes the dishes.' },
+        { prompt: `${i + 1}/20. Jack ______ the classroom after school.`, zh: 'tidy 去 y 加 ies → tidies。', options: ['tidies', 'tidy', 'tidys', 'tidying'], answer: 'tidies', explain: 'Jack tidies the classroom.' }
+      ];
+      return bank[i % 4];
+    });
+
+    const STAGE6_TENSES = Array.from({ length: 20 }, (_, i) => {
+      const bank = [
+        { story: `${i + 1}/20. <span class="bg-amber-200 px-1 rounded font-black">Look!</span> Nancy ______ (water) the plants <span class="bg-amber-200 px-1 rounded font-black">now</span>.`, zh: 'Look! 和 now 用現在進行式 is watering。', options: ['is watering', 'waters', 'water', 'are watering'], answer: 'is watering', explain: 'Look! + now → is watering.' },
+        { story: `${i + 1}/20. <span class="bg-amber-200 px-1 rounded font-black">Every day</span>, Harry ______ (feed) the cute dog.`, zh: 'Every day 表示習慣，Harry 是單數 → feeds。', options: ['feeds', 'is feeding', 'feed', 'are feeding'], answer: 'feeds', explain: 'Every day → feeds.' }
+      ];
+      return bank[i % 2];
+    });
+
+    const STAGE7_QUESTION_WORDS = Array.from({ length: 15 }, (_, i) => {
+      const bank = [
+        { prompt: `${i + 1}/15. ______ do you help at home? — I sweep the floor.`, zh: '詢問方式用 How。', options: ['How', 'Where', 'Who', 'When'], answer: 'How', explain: 'How do you help at home?' },
+        { prompt: `${i + 1}/15. ______ feeds the dog every day? — Harry.`, zh: '詢問人物用 Who。', options: ['Who', 'What', 'Where', 'How'], answer: 'Who', explain: 'Who feeds the dog?' },
+        { prompt: `${i + 1}/15. ______ does Nancy do at home? — She sets the table.`, zh: '詢問做什麼用 What。', options: ['What', 'Where', 'Who', 'When'], answer: 'What', explain: 'What does Nancy do?' }
+      ];
+      return bank[i % 3];
+    });
+
+    // =========================================================================
+    // RUNTIME, AUDIO, LOGIN & RENDERING
+    // =========================================================================
+    window.onload = async function () {
+      document.getElementById('loginForm')?.addEventListener('submit', handleStudentLoginSubmit);
+      if ('speechSynthesis' in window) window.speechSynthesis.getVoices();
+      const saved = localStorage.getItem(STORAGE_ACTIVE_SESSION_KEY);
+      if (saved) {
+        try {
+          const s = JSON.parse(saved);
+          if (s?.className && s?.classNo && s?.studentName) { await performLoginWithCredentials(s.className, s.classNo, s.studentName); return; }
+        } catch (e) {}
+      }
+      await syncFromGoogleSheet(true);
+    };
+
+    function getGlobalRoster() { try { return JSON.parse(localStorage.getItem(STORAGE_ROSTER_KEY) || '{}') || {}; } catch (e) { return {}; } }
+    function saveGlobalRoster(r) { try { localStorage.setItem(STORAGE_ROSTER_KEY, JSON.stringify(r || {})); } catch (e) {} }
+    function normalizeClassLabel(cls) {
+      const c = String(cls || '').trim().toUpperCase();
+      if (c.startsWith('2A')) return '2A'; if (c.startsWith('2B')) return '2B'; if (c.startsWith('2C')) return '2C'; if (c.startsWith('2D')) return '2D'; if (c.startsWith('2S')) return '2S';
+      return String(cls || '').trim();
+    }
+    function normalizeStageArray(arr) { const b = [0, 0, 0, 0, 0, 0, 0, 0]; if (Array.isArray(arr)) for (let i = 0; i < 8; i++) b[i] = Number(arr[i] || 0); return b; }
+
+    async function handleStudentLoginSubmit(e) {
+      if (e?.preventDefault) e.preventDefault();
+      if (e?.stopPropagation) e.stopPropagation();
+      const cls = normalizeClassLabel(document.getElementById('loginClass').value);
+      const no = document.getElementById('loginNo').value.trim();
+      const name = document.getElementById('loginName').value.trim();
+      if (!cls || !no || !name) { showToast('⚠️ Enter Class, No. & Name!'); return; }
+      await performLoginWithCredentials(cls, no, name);
+    }
+
+    async function performLoginWithCredentials(cls, no, name) {
+      const btn = document.getElementById('startBtn');
+      if (btn) { btn.disabled = true; btn.textContent = '☁️ Loading...'; }
+      try { await Promise.race([syncFromGoogleSheet(true), new Promise(r => setTimeout(r, 2000))]); } catch (e) {}
+      if (btn) { btn.disabled = false; btn.textContent = '🚀 Start P.2 2B Ch.1 Adventure'; }
+
+      const studentId = `${cls}_${no}_${name.toLowerCase().replace(/\s+/g, '_')}`;
+      state.studentId = studentId; state.className = cls; state.classNo = no; state.studentName = name;
+      try { localStorage.setItem(STORAGE_ACTIVE_SESSION_KEY, JSON.stringify({ className: cls, classNo: no, studentName: name })); } catch (e) {}
+
+      const roster = getGlobalRoster();
+      const ex = roster[studentId];
+      if (ex) {
+        state.coins = Number(ex.coins || 0); state.score = Number(ex.totalScore || 0);
+        state.ownedPets = Array.isArray(ex.ownedPets) ? [...ex.ownedPets] : [];
+        state.chapterScoresMap = { ...(ex.chapterScoresMap || {}) };
+      }
+      let localCh = {};
+      try { localCh = JSON.parse(localStorage.getItem(STORAGE_CHAPTER_PREFIX + studentId) || '{}'); } catch (e) {}
+      state.stageCompleted = normalizeStageArray(localCh.stageCompleted);
+      state.stageIndex = normalizeStageArray(localCh.stageIndex);
+      state.currentStage = Number(localCh.currentStage || 0);
+      state.stageSolvedMap = localCh.stageSolvedMap || { 0: [], 1: [], 2: [], 3: [], 4: [], 5: [], 6: [], 7: [] };
+      state.attemptLogs = localCh.attemptLogs || [];
+
+      saveProgress(true);
+      document.getElementById('loginModal').classList.add('hidden');
+      document.getElementById('appContainer').classList.remove('hidden');
+      initQuestionRuntime();
+      updateAllUI();
+      showToast(`🎉 Welcome ${name}!`);
+    }
+
+    // MOBILE-FIRST INSTANT SINGLE-PLAYBACK VOICE ENGINE
+    let currentAiAudioEl = null, audioPlaybackToken = 0;
+    function stopAllEnglishAudio() {
+      audioPlaybackToken++;
+      if (currentAiAudioEl) { try { currentAiAudioEl.pause(); } catch (e) {} currentAiAudioEl = null; }
+      if ('speechSynthesis' in window) { try { window.speechSynthesis.cancel(); } catch (e) {} }
+    }
+    function playAudioStreamOnce(text, lang = 'en-GB', rate = 0.85, onDone = null) {
+      try {
+        const enc = encodeURIComponent(text);
+        const url = lang.startsWith('zh') ? `https://translate.google.com/translate_tts?ie=UTF-8&q=${enc}&tl=zh-HK&client=tw-ob` : `https://dict.youdao.com/dictvoice?audio=${enc}&type=1`;
+        const audio = new Audio(); audio.referrerPolicy = 'no-referrer'; audio.src = url;
+        currentAiAudioEl = audio; audio.playbackRate = Math.max(0.65, Math.min(1.15, rate));
+        audio.onended = () => { if (onDone) onDone(); };
+        audio.onerror = () => { if (onDone) onDone(); };
+        audio.play().catch(() => { if (onDone) onDone(); });
+      } catch (e) { if (onDone) onDone(); }
+    }
+    function speakEnglish(text, overrideRate = null, statusBadgeId = 'aiVoiceStatusBadge') {
+      const clean = String(text || '').replace(/<[^>]*>/g, ' ').replace(/^\d+\/\d+\s*(\([^)]+\))?\.\s*/i, '').replace(/_{2,}/g, ' blank ').replace(/\s+/g, ' ').trim();
+      if (!clean) return;
+      const rate = overrideRate !== null ? Number(overrideRate) : Number(state.speechRate || 0.85);
+      const statusEl = document.getElementById(statusBadgeId);
+      stopAllEnglishAudio();
+      const myToken = audioPlaybackToken;
+      if (statusEl) statusEl.textContent = '🇬🇧 Speaking...';
+      const chunks = clean.split(/(?<=[.!?])\s+/).map(s => s.trim()).filter(Boolean);
+      const fallbackQueue = (idx) => {
+        if (myToken !== audioPlaybackToken || idx >= chunks.length) { if (statusEl) statusEl.textContent = '✅ Finished'; return; }
+        playAudioStreamOnce(chunks[idx], 'en-GB', rate, () => setTimeout(() => fallbackQueue(idx + 1), 120));
+      };
+      if ('speechSynthesis' in window) {
+        let anyStarted = false;
+        const speakChunk = (idx) => {
+          if (myToken !== audioPlaybackToken || idx >= chunks.length) { if (statusEl) statusEl.textContent = '✅ Finished'; return; }
+          try {
+            if (window.speechSynthesis.resume) window.speechSynthesis.resume();
+            const u = new SpeechSynthesisUtterance(chunks[idx]); u.lang = 'en-GB'; u.rate = rate;
+            u.onstart = () => { anyStarted = true; if (statusEl) statusEl.textContent = '🇬🇧 Speaking...'; };
+            u.onend = () => { if (myToken === audioPlaybackToken) setTimeout(() => speakChunk(idx + 1), 120); };
+            u.onerror = () => { if (!anyStarted && myToken === audioPlaybackToken) fallbackQueue(idx); };
+            window.speechSynthesis.speak(u);
+          } catch (e) { if (!anyStarted && myToken === audioPlaybackToken) fallbackQueue(idx); }
+        };
+        speakChunk(0);
+        setTimeout(() => { if (!anyStarted && myToken === audioPlaybackToken) { try { window.speechSynthesis.cancel(); } catch (e) {} fallbackQueue(0); } }, 3000);
+      } else fallbackQueue(0);
+    }
+    function speakCantonese(text) {
+      const clean = String(text || '').replace(/<[^>]*>/g, ' ').trim();
+      if (!clean) return;
+      stopAllEnglishAudio();
+      if ('speechSynthesis' in window) {
+        let started = false;
+        try {
+          if (window.speechSynthesis.resume) window.speechSynthesis.resume();
+          const u = new SpeechSynthesisUtterance(clean); u.lang = 'zh-HK'; u.rate = 0.92;
+          u.onstart = () => { started = true; };
+          window.speechSynthesis.speak(u);
+          setTimeout(() => { if (!started) { try { window.speechSynthesis.cancel(); } catch (e) {} playAudioStreamOnce(clean, 'zh-HK', 0.95); } }, 3000);
+          return;
+        } catch (e) {}
+      }
+      playAudioStreamOnce(clean, 'zh-HK', 0.95);
+    }
+    function escapeForJsAttr(s) { return String(s || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/"/g, '&quot;'); }
+
+    function getStageTotalCount(s) { return [20, 24, 20, 23, 15, 20, 20, 15][s] || 20; }
+    function saveProgress(pushCloud = false) {
+      if (!state.studentId) return;
+      const doneSum = state.stageCompleted.reduce((a, b) => a + Number(b || 0), 0);
+      state.chapterScoresMap[CHAPTER_ID] = doneSum * 15;
+      const mapTotal = Object.entries(state.chapterScoresMap).filter(([k]) => !k.endsWith('_meta')).reduce((s, [, v]) => s + Number(v || 0), 0);
+      state.score = Math.max(state.score, mapTotal);
+      try { localStorage.setItem(STORAGE_CHAPTER_PREFIX + state.studentId, JSON.stringify({ currentStage: state.currentStage, stageIndex: state.stageIndex, stageCompleted: state.stageCompleted, stageSolvedMap: state.stageSolvedMap, attemptLogs: state.attemptLogs.slice(-60) })); } catch (e) {}
+      const roster = getGlobalRoster();
+      roster[state.studentId] = { studentId: state.studentId, className: state.className, classNo: state.classNo, studentName: state.studentName, coins: state.coins, totalScore: state.score, ownedPets: state.ownedPets, chapterScoresMap: state.chapterScoresMap, attemptLogs: state.attemptLogs.slice(-60) };
+      saveGlobalRoster(roster);
+      if (pushCloud && GOOGLE_SHEET_API_URL) {
+        fetch(GOOGLE_SHEET_API_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'upsert', chapter: CHAPTER_ID, ...roster[state.studentId], ownedPets: JSON.stringify(state.ownedPets), chapterScoresMap: JSON.stringify(state.chapterScoresMap) }) }).catch(() => {});
+      }
+    }
+    async function syncFromGoogleSheet(silent = false) {
+      if (!GOOGLE_SHEET_API_URL) return;
+      try {
+        const res = await fetch(`${GOOGLE_SHEET_API_URL}?t=${Date.now()}`);
+        const json = await res.json();
+        const rows = Array.isArray(json) ? json : (json.data || json.records || []);
+        const roster = getGlobalRoster();
+        rows.forEach(r => {
+          const cls = normalizeClassLabel(r.className || r.class || '');
+          const no = String(r.classNo || r.no || '').trim();
+          const name = String(r.studentName || r.name || '').trim();
+          if (cls && no && name) {
+            const id = `${cls}_${no}_${name.toLowerCase().replace(/\s+/g, '_')}`;
+            roster[id] = { studentId: id, className: cls, classNo: no, studentName: name, coins: Number(r.coins || 0), totalScore: Number(r.totalScore || r.score || 0), ownedPets: typeof r.ownedPets === 'string' ? JSON.parse(r.ownedPets || '[]') : (r.ownedPets || []) };
+          }
+        });
+        saveGlobalRoster(roster);
+        if (!silent) showToast('☁️ Synced!');
+      } catch (e) {}
+    }
+    async function refreshLeaderboardFromCloud() { await syncFromGoogleSheet(false); renderLeaderboard(); }
+
+    function updateAllUI() {
+      document.getElementById('headerStudentInfo').textContent = `${state.className} (${state.classNo}) ${state.studentName}`;
+      document.getElementById('headerScore').textContent = state.score;
+      document.getElementById('headerCoins').textContent = state.coins;
+      renderStageTabs(); renderCurrentStage(); renderLeaderboard();
+    }
+    function renderStageTabs() {
+      let done = 0; for (let i = 0; i < 8; i++) if ((state.stageCompleted[i] || 0) >= getStageTotalCount(i)) done++;
+      document.getElementById('stageCompletionBanner').innerHTML = `<span class="font-extrabold text-indigo-900">🏁 2B Ch.1 Progress: ${done}/8 Stages</span>`;
+      document.getElementById('stageNavTabs').innerHTML = STAGE_META.map((m, i) => {
+        const act = state.currentStage === i, d = state.stageCompleted[i] || 0, tot = getStageTotalCount(i);
+        return `<button onclick="selectStage(${i})" class="px-1.5 py-1.5 rounded-xl text-[11px] font-extrabold flex flex-col items-center ${act ? 'bg-indigo-600 text-white' : (d >= tot ? 'bg-emerald-50 text-emerald-900 border border-emerald-400' : 'bg-slate-100 text-slate-700')}"><div>${m.icon} ${m.label.replace(/^\d+\.\s*/, '')}</div><span class="text-[9px]">${d}/${tot}</span></button>`;
+      }).join('');
+    }
+    function selectStage(i) { state.currentStage = i; initQuestionRuntime(); renderStageTabs(); renderCurrentStage(); }
+    function jumpToQuestion(s, q) { state.stageIndex[s] = Number(q); initQuestionRuntime(); renderCurrentStage(); }
+    function nextQuestion(s) { state.stageIndex[s] = (state.stageIndex[s] + 1) % getStageTotalCount(s); initQuestionRuntime(); renderStageTabs(); renderCurrentStage(); }
+    function shuffleArray(a) { const c = [...a]; for (let i = c.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [c[i], c[j]] = [c[j], c[i]]; } return c; }
+    function initQuestionRuntime() {
+      const s = state.currentStage, q = state.stageIndex[s] || 0;
+      qRuntime.answeredCorrectly = false; qRuntime.proofStep = 1; qRuntime.proofPickedWord = '';
+      state.showCurrentQuestionZh = false; state.longQUserDraft = ''; state.longQGuideRevealed = false; state.longQFeedbackHtml = '';
+      if (s === 0) {
+        const w = STAGE0_VOCAB[q].word.split('');
+        qRuntime.spellingPool = shuffleArray([...w, 'e', 'a']).map((ch, idx) => ({ id: idx, ch, used: false }));
+        qRuntime.spellingInput = [];
+      } else if (s === 2) {
+        qRuntime.unscramblePool = shuffleArray(STAGE2_UNSCRAMBLE[q].words).map((w, idx) => ({ id: idx, w, used: false }));
+        qRuntime.unscrambleBuilt = [];
+      } else if (s === 3 && STAGE3_READING[q].options) qRuntime.shuffledOptions = shuffleArray(STAGE3_READING[q].options);
+      else if (s === 5) qRuntime.shuffledOptions = shuffleArray(STAGE5_GRAMMAR[q].options);
+      else if (s === 6) qRuntime.shuffledOptions = shuffleArray(STAGE6_TENSES[q].options);
+      else if (s === 7) qRuntime.shuffledOptions = shuffleArray(STAGE7_QUESTION_WORDS[q].options);
+    }
+
+    function renderStageHeaderBar(sIdx, qIdx, total, title) {
+      return `<div class="mb-4 space-y-2"><div class="flex justify-between items-center"><span class="bg-indigo-100 text-indigo-800 text-[11px] font-extrabold px-3 py-1 rounded-full">${title}</span><button onclick="state.showCurrentQuestionZh=!state.showCurrentQuestionZh;renderCurrentStage();" class="px-2.5 py-1 rounded-xl bg-amber-100 text-amber-950 text-xs font-extrabold">🇨🇳 中文解釋</button></div><div class="font-fredoka font-bold text-indigo-900">Q${qIdx + 1} / ${total}</div></div>`;
+    }
+
+    function rewardCorrectAnswer(sIdx, qIdx, explain, zh = '') {
+      const tot = getStageTotalCount(sIdx);
+      if (!state.stageSolvedMap[sIdx].includes(qIdx)) state.stageSolvedMap[sIdx].push(qIdx);
+      state.stageCompleted[sIdx] = Math.min(tot, Math.max(state.stageCompleted[sIdx], state.stageSolvedMap[sIdx].length, qIdx + 1));
+      if (!qRuntime.answeredCorrectly) { qRuntime.answeredCorrectly = true; state.coins += 5; saveProgress(true); updateAllUI(); }
+      document.getElementById('feedbackBox').innerHTML = `<div class="p-4 rounded-2xl bg-emerald-50 border-2 border-emerald-400 space-y-2"><div class="font-fredoka font-bold text-emerald-700">🎉 Excellent! (+15 pts • +5 🪙)</div><p class="text-xs font-bold">${explain}</p>${state.showCurrentQuestionZh && zh ? `<p class="text-xs font-extrabold text-emerald-900">🇨🇳 ${zh}</p>` : ''}<button onclick="nextQuestion(${sIdx})" class="px-5 py-2 rounded-2xl bg-emerald-600 text-white font-fredoka font-bold text-sm">Next ➡️</button></div>`;
+    }
+
+    function renderCurrentStage() {
+      const s = state.currentStage, q = state.stageIndex[s] || 0, arena = document.getElementById('stageArena');
+      if (s === 0) {
+        const it = STAGE0_VOCAB[q];
+        arena.innerHTML = `${renderStageHeaderBar(0, q, 20, 'STAGE 0: VOCAB & SPELLING')}<div class="bg-purple-50 p-4 rounded-3xl text-center space-y-2"><div class="text-5xl">${it.emoji}</div><button onclick="speakEnglish('${it.word}')" class="px-4 py-2 rounded-2xl bg-purple-600 text-white font-extrabold text-sm">🔊 Listen Word</button><h3 class="font-bold text-lg">${it.prompt}</h3>${state.showCurrentQuestionZh ? `<p class="text-xs font-extrabold text-purple-900">🇨🇳 ${it.zh}</p>` : ''}</div><div class="mt-4 flex flex-col items-center space-y-3"><div class="flex gap-1.5">${it.word.split('').map((_, idx) => `<button onclick="qRuntime.spellingInput[${idx}]&&(qRuntime.spellingInput[${idx}].used=false,qRuntime.spellingInput.splice(${idx},1),renderCurrentStage())" class="w-10 h-12 rounded-2xl border-2 font-fredoka font-bold text-xl ${qRuntime.spellingInput[idx] ? 'bg-indigo-600 text-white' : 'bg-white border-dashed border-indigo-400'}">${qRuntime.spellingInput[idx]?.ch || '_'}</button>`).join('')}</div><div class="flex flex-wrap gap-1.5 justify-center">${qRuntime.spellingPool.map(t => `<button onclick="if(!t.used&&qRuntime.spellingInput.length<${it.word.length}){t.used=true;qRuntime.spellingInput.push(t);renderCurrentStage();}" ${t.used ? 'disabled' : ''} class="w-10 h-10 rounded-2xl font-fredoka font-bold ${t.used ? 'opacity-30' : 'bg-amber-100 border-2 border-amber-300'}">${t.ch}</button>`).join('')}</div><button onclick="qRuntime.spellingInput.map(t=>t.ch).join('').toLowerCase()==='${it.word}'?rewardCorrectAnswer(0,${q},'Correct: ${it.word}','${it.zh}'):showToast('💪 Try again!')" class="px-5 py-2 rounded-2xl bg-emerald-600 text-white font-fredoka font-bold">✅ Check</button></div><div id="feedbackBox" class="mt-4"></div>`;
+      } else if (s === 1) {
+        const it = STAGE1_READ_ALOUD[q];
+        arena.innerHTML = `${renderStageHeaderBar(1, q, 24, 'STAGE 1: READ ALOUD FULL-PARAGRAPH GUIDE')}<div class="bg-indigo-50 p-4 rounded-3xl space-y-3"><div class="flex justify-between items-center"><span class="font-extrabold text-xs bg-indigo-600 text-white px-3 py-1 rounded-xl">${it.title}</span><div class="flex gap-1.5"><button onclick="speakEnglish('${escapeForJsAttr(it.text)}',0.65)" class="px-3 py-1.5 rounded-xl bg-amber-500 text-white text-xs font-extrabold">🐌 Slow</button><button onclick="speakEnglish('${escapeForJsAttr(it.text)}',0.85)" class="px-3 py-1.5 rounded-xl bg-purple-600 text-white text-xs font-extrabold">🔊 Model</button><button onclick="speakEnglish('${escapeForJsAttr(it.text)}',1.05)" class="px-3 py-1.5 rounded-xl bg-indigo-600 text-white text-xs font-extrabold">🐇 Fluent</button></div></div><div class="bg-white p-3.5 rounded-2xl font-bold text-lg">${it.text}</div><div class="bg-amber-50 p-3.5 rounded-2xl border-2 border-amber-300 space-y-1"><div class="text-xs font-black text-amber-950">🎼 Full-Paragraph Intonation & Stress Guide:</div><p class="font-bold text-base leading-loose bg-white p-2 rounded-xl">${it.intonationHtml}</p></div>${state.showCurrentQuestionZh ? `<div class="p-2 bg-amber-50 rounded-xl text-xs font-extrabold flex justify-between"><span>🇨🇳 ${it.zh}</span><button onclick="speakCantonese('${escapeForJsAttr(it.zh)}')" class="px-2 py-0.5 bg-amber-500 text-white rounded">🔊 聽中文</button></div>` : ''}</div><div class="mt-4 text-center"><button onclick="rewardCorrectAnswer(1,${q},'Great reading practice!','${escapeForJsAttr(it.zh)}')" class="px-6 py-3 rounded-2xl bg-emerald-600 text-white font-fredoka font-bold">✅ Complete Reading Practice</button></div><div id="feedbackBox" class="mt-4"></div>`;
+      } else if (s === 2) {
+        const it = STAGE2_UNSCRAMBLE[q];
+        arena.innerHTML = `${renderStageHeaderBar(2, q, 20, 'STAGE 2: SENTENCE ORDER')}<div class="bg-amber-50 p-4 rounded-3xl space-y-2"><div class="flex justify-between"><h3 class="font-bold">${it.prompt}</h3><button onclick="speakEnglish('${escapeForJsAttr(it.answer)}')" class="px-3 py-1 bg-sky-100 rounded-xl text-xs font-extrabold">🔊 Listen</button></div>${state.showCurrentQuestionZh ? `<p class="text-xs font-extrabold text-amber-900">🇨🇳 ${it.zh}</p>` : ''}</div><div class="mt-4 space-y-3"><div class="min-h-[52px] p-3 rounded-2xl bg-indigo-50 border-2 border-dashed border-indigo-300 flex flex-wrap gap-2">${qRuntime.unscrambleBuilt.map((t, i) => `<button onclick="t.used=false;qRuntime.unscrambleBuilt.splice(${i},1);renderCurrentStage();" class="px-3 py-1.5 rounded-xl bg-indigo-600 text-white font-fredoka font-bold">${t.w}</button>`).join('')}</div><div class="flex flex-wrap gap-2 justify-center">${qRuntime.unscramblePool.map(t => `<button onclick="if(!t.used){t.used=true;qRuntime.unscrambleBuilt.push(t);renderCurrentStage();}" ${t.used ? 'disabled' : ''} class="px-3.5 py-2 rounded-2xl font-fredoka font-bold ${t.used ? 'opacity-30' : 'bg-amber-100 border-2 border-amber-300'}">${t.w}</button>`).join('')}</div><div class="text-center"><button onclick="qRuntime.unscrambleBuilt.map(t=>t.w).join(' ')==='${escapeForJsAttr(it.answer)}'?rewardCorrectAnswer(2,${q},'${escapeForJsAttr(it.answer)}','${escapeForJsAttr(it.zh)}'):showToast('💪 Check order!')" class="px-5 py-2 rounded-2xl bg-emerald-600 text-white font-fredoka font-bold">✅ Check</button></div></div><div id="feedbackBox" class="mt-4"></div>`;
+      } else if (s === 3) {
+        const it = STAGE3_READING[q];
+        const isLong = it.type === 'long';
+        arena.innerHTML = `${renderStageHeaderBar(3, q, 23, 'STAGE 3: READING & LONG QUESTIONS')}<div class="bg-sky-50 p-3 rounded-2xl border border-sky-200 space-y-2"><button onclick="state.showRefPassage=!state.showRefPassage;renderCurrentStage();" class="w-full py-2 rounded-xl bg-sky-600 text-white font-fredoka font-bold text-xs">📜 ${state.showRefPassage ? 'Hide Passages' : 'Open Passages'}</button>${state.showRefPassage ? REFERENCE_PASSAGES.map(p => `<div class="bg-white p-2.5 rounded-xl text-xs"><b>${p.title}</b><p>${p.lines[0].en}</p></div>`).join('') : ''}</div><div class="mt-3 bg-white border-2 border-indigo-100 p-4 rounded-3xl space-y-2"><div class="flex justify-between"><h3 class="font-bold text-lg">${it.question}</h3><button onclick="speakEnglish('${escapeForJsAttr(it.question)}')" class="px-2.5 py-1 bg-indigo-100 rounded-xl text-xs font-extrabold">🔊</button></div>${state.showCurrentQuestionZh ? `<p class="text-xs font-extrabold text-amber-900">🇨🇳 ${it.zhQ}</p>` : ''}</div>${isLong ? `<div class="mt-4 bg-indigo-50 p-4 rounded-3xl space-y-3"><textarea rows="2" oninput="state.longQUserDraft=this.value" placeholder="Type full sentence..." class="w-full rounded-2xl border-2 p-3 text-sm font-bold">${state.longQUserDraft}</textarea><div class="flex gap-2 justify-center"><button onclick="check2BCh1LongQ(${q})" class="px-5 py-2 rounded-2xl bg-emerald-600 text-white font-fredoka font-bold text-sm">✅ 提交並檢查我的答案</button><button onclick="state.longQGuideRevealed=true;renderCurrentStage();rewardCorrectAnswer(3,${q},'Model: ${escapeForJsAttr(it.modelAnswer)}','${escapeForJsAttr(it.howToAnswerZh)}');" class="px-4 py-2 rounded-2xl bg-indigo-600 text-white font-fredoka font-bold text-xs">💡 查看參考答案</button></div>${state.longQFeedbackHtml}${state.longQGuideRevealed ? `<div class="p-3 bg-white rounded-2xl border-2 border-emerald-400 text-xs space-y-1"><div class="font-black text-emerald-700">✅ Model Answer: ${it.modelAnswer}</div><div class="font-bold text-amber-900">${it.howToAnswerZh}</div></div>` : ''}</div>` : `<div class="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-2">${qRuntime.shuffledOptions.map(opt => `<button onclick="opt==='${escapeForJsAttr(it.answer)}'?rewardCorrectAnswer(3,${q},'${escapeForJsAttr(it.explain)}','${escapeForJsAttr(it.zhQ)}'):showToast('💪 Try again!')" class="p-3.5 rounded-2xl border-2 font-bold text-left bg-white hover:bg-indigo-50 border-indigo-200">${opt}</button>`).join('')}</div>`}<div id="feedbackBox" class="mt-4"></div>`;
+      } else {
+        const bank = s === 4 ? STAGE4_PROOFREADING : (s === 5 ? STAGE5_GRAMMAR : (s === 6 ? STAGE6_TENSES : STAGE7_QUESTION_WORDS));
+        const it = bank[q];
+        if (s === 4) {
+          arena.innerHTML = `${renderStageHeaderBar(4, q, 15, 'STAGE 4: PROOFREADING')}<div class="bg-rose-50 p-4 rounded-3xl text-center space-y-3"><p class="text-xs font-extrabold text-rose-800">Tap the wrong word:</p><div class="flex flex-wrap justify-center gap-2">${it.sentence.split(' ').map(tok => { const c = tok.replace(/[^a-zA-Z]/g, ''); return `<button onclick="if('${c.toLowerCase()}'==='${it.wrongWord.toLowerCase()}'){qRuntime.proofStep=2;renderCurrentStage();}else showToast('💪 Try another word!');" class="px-3 py-2 rounded-2xl bg-white border font-fredoka font-bold text-lg">${tok}</button>`; }).join('')}</div>${qRuntime.proofStep === 2 ? `<div class="pt-2 flex justify-center gap-2">${it.choices.map(ch => `<button onclick="'${ch}'==='${it.correctWord}'?rewardCorrectAnswer(4,${q},'${escapeForJsAttr(it.explain)}','${escapeForJsAttr(it.hint)}'):showToast('💪 Try again!')" class="px-4 py-2 rounded-2xl bg-indigo-600 text-white font-fredoka font-bold">${ch}</button>`).join('')}</div>` : ''}</div><div id="feedbackBox" class="mt-4"></div>`;
+        } else {
+          const text = it.prompt || it.story;
+          arena.innerHTML = `${renderStageHeaderBar(s, q, bank.length, `STAGE ${s}`)}<div class="bg-emerald-50 p-5 rounded-3xl space-y-2"><div class="font-fredoka font-bold text-xl">${text}</div>${state.showCurrentQuestionZh ? `<p class="text-xs font-extrabold text-emerald-900">🇨🇳 ${it.zh}</p>` : ''}</div><div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3">${qRuntime.shuffledOptions.map(opt => `<button onclick="'${escapeForJsAttr(opt)}'==='${escapeForJsAttr(it.answer)}'?rewardCorrectAnswer(${s},${q},'${escapeForJsAttr(it.explain)}','${escapeForJsAttr(it.zh)}'):showToast('💪 Try again!')" class="p-3.5 rounded-2xl border-2 font-fredoka font-bold text-lg bg-white hover:bg-emerald-50">${opt}</button>`).join('')}</div><div id="feedbackBox" class="mt-4"></div>`;
+        }
+      }
+    }
+
+    function check2BCh1LongQ(qIdx) {
+      const it = STAGE3_READING[qIdx], raw = (state.longQUserDraft || '').trim();
+      if (!raw) { showToast('✍️ Type your sentence first!'); return; }
+      const issues = [];
+      if (!/^[A-Z]/.test(raw)) issues.push('句首第一個字母要用大楷（Capital letter）');
+      if (!/[.!?]$/.test(raw)) issues.push('句尾要加上句號（.）');
+      if (raw.split(/\s+/).length < 4) issues.push('請用「主語 + 動詞」寫成完整句子');
+      if (issues.length === 0) {
+        state.longQGuideRevealed = true;
+        state.longQFeedbackHtml = '<div class="p-3 rounded-2xl bg-emerald-50 border-2 border-emerald-400 text-xs font-extrabold text-emerald-800">🌟 句首大楷、句尾句號及完整句結構都正確！</div>';
+        renderCurrentStage();
+        rewardCorrectAnswer(3, qIdx, `Model Answer: ${it.modelAnswer}`, it.howToAnswerZh);
+      } else {
+        const msg = issues.join('；');
+        state.longQFeedbackHtml = `<div class="p-3.5 rounded-2xl bg-rose-50 border-2 border-rose-300 text-xs space-y-2"><div class="flex justify-between items-center"><b class="text-rose-800">🔍 需要修改的地方：</b><button onclick="speakCantonese('${escapeForJsAttr(msg)}')" class="px-2.5 py-1 rounded-xl bg-amber-500 text-white font-extrabold">🔊 聽中文批改提示</button></div><div class="font-bold text-rose-900">❌ ${msg}</div></div>`;
+        renderCurrentStage();
+      }
+    }
+
+    function toggleMobileHeaderDrawer() { document.getElementById('headerDrawer').classList.toggle('hidden'); }
+    function setSpeechRate(r) { state.speechRate = r; showToast(`🔊 Speed: ${r}x`); }
+    function openPetShopModal() { document.getElementById('shopCoinsDisplay').textContent = state.coins; document.getElementById('shopBody').innerHTML = `<div class="grid grid-cols-2 gap-2">${PET_CATALOG.map(p => `<div class="p-3 border rounded-2xl text-center"><div class="text-4xl">${p.emoji}</div><div class="font-bold text-xs">${p.name}</div><button onclick="if(state.coins>=${p.cost}){state.coins-=${p.cost};state.ownedPets.push('${p.id}');saveProgress(true);updateAllUI();showToast('🎉 Adopted ${p.name}!');}else showToast('🪙 Need ${p.cost} coins!');" class="mt-1 px-3 py-1 bg-pink-500 text-white rounded-xl text-xs font-extrabold">🪙 ${p.cost}</button></div>`).join('')}</div>`; document.getElementById('petShopModal').classList.remove('hidden'); }
+    function renderLeaderboard() {
+      const list = Object.values(getGlobalRoster()).sort((a, b) => (b.totalScore || 0) - (a.totalScore || 0));
+      document.getElementById('leaderboardList').innerHTML = list.map((s, i) => `<div class="p-2.5 rounded-2xl border flex justify-between text-xs font-extrabold"><span>${i + 1}. ${normalizeClassLabel(s.className)} (${s.classNo}) ${s.studentName}</span><span class="text-indigo-700">${s.totalScore || 0} pts • 🪙 ${s.coins || 0}</span></div>`).join('') || '<div class="text-xs text-slate-400 text-center py-3">No records yet!</div>';
+    }
+    function openParentPortalFromLogin() { openParentPortal(); }
+    function openParentPortal() { document.getElementById('parentPortalBody').innerHTML = `<div class="p-3 bg-emerald-50 rounded-2xl text-xs font-extrabold">👦 ${state.className || 'Student'} (${state.classNo}) ${state.studentName} • 🏆 ${state.score} pts</div>`; document.getElementById('parentPortalModal').classList.remove('hidden'); }
+    function openTeacherLoginModal() { document.getElementById('teacherLoginModal').classList.remove('hidden'); }
+    function verifyTeacherPassword() { if (document.getElementById('teacherPwdInput').value === TEACHER_SECRET_CODE) { closeModal('teacherLoginModal'); renderTeacherDashboard(); document.getElementById('teacherDashboardModal').classList.remove('hidden'); } else showToast('❌ Wrong password'); }
+    function renderTeacherDashboard() {
+      const f = document.getElementById('teacherClassFilter').value;
+      let list = Object.values(getGlobalRoster());
+      if (f !== 'ALL') list = list.filter(s => normalizeClassLabel(s.className) === f);
+      document.getElementById('teacherDashboardBody').innerHTML = list.map(s => `<div class="p-2.5 bg-slate-50 rounded-xl border flex justify-between text-xs font-extrabold"><span>${normalizeClassLabel(s.className)} (${s.classNo}) ${s.studentName} — ${s.totalScore || 0} pts</span><button onclick="const r=getGlobalRoster();r['${s.studentId}'].coins+=5;saveGlobalRoster(r);renderTeacherDashboard();showToast('🪙 +5!');" class="px-2 py-1 bg-amber-500 text-white rounded-lg">🪙 +5</button></div>`).join('');
+    }
+    function exportTeacherCSV() {
+      let csv = '\uFEFFClass,No,Name,Score,Coins\n';
+      Object.values(getGlobalRoster()).forEach(s => { csv += `"${normalizeClassLabel(s.className)}","${s.classNo}","${s.studentName}",${s.totalScore || 0},${s.coins || 0}\n`; });
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' })); a.download = 'BLBYMS_P2_2B_Ch1_Report.csv'; a.click();
+    }
+    function closeModal(id) { document.getElementById(id)?.classList.add('hidden'); }
+    function switchUser() { saveProgress(true); localStorage.removeItem(STORAGE_ACTIVE_SESSION_KEY); document.getElementById('appContainer').classList.add('hidden'); document.getElementById('loginModal').classList.remove('hidden'); }
+    function showToast(m) { const b = document.getElementById('toastBox'); if (!b) return; const e = document.createElement('div'); e.className = 'bg-slate-900 text-white px-4 py-2 rounded-2xl text-xs font-extrabold animate-pop'; e.textContent = m; b.appendChild(e); setTimeout(() => e.remove(), 2500); }
+  </script>
+</body>
+</html>
