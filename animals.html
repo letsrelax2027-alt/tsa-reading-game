@@ -1,0 +1,2070 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Buddhist Lam Bing Yim Memorial School P.2 Chapter 6 Caring for animals</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Nunito', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: linear-gradient(135deg, #fef9c3 0%, #e0f2fe 50%, #fae8ff 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    .font-fredoka { font-family: 'Fredoka', cursive, sans-serif; }
+    .btn-3d {
+      transition: all 0.14s cubic-bezier(0.34, 1.56, 0.64, 1);
+      box-shadow: 0 4px 0 rgba(15, 23, 42, 0.18);
+    }
+    .btn-3d:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 rgba(15, 23, 42, 0.18);
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-6px) rotate(2deg); }
+    }
+    .animate-float { animation: floatSlow 3s ease-in-out infinite; }
+    @keyframes popBounce {
+      0% { transform: scale(0.82); opacity: 0; }
+      70% { transform: scale(1.06); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop { animation: popBounce 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+    @keyframes petJumpJoy {
+      0%, 100% { transform: translateY(0) scale(1); }
+      40% { transform: translateY(-16px) scale(1.12); }
+      70% { transform: translateY(-4px) scale(1.03); }
+    }
+    .animate-pet-jump { animation: petJumpJoy 0.55s ease-in-out infinite; }
+    @keyframes heartRise {
+      0% { transform: translateY(0) scale(0.7); opacity: 1; }
+      100% { transform: translateY(-28px) scale(1.25); opacity: 0; }
+    }
+    .animate-heart-rise { animation: heartRise 1.1s ease-out forwards; }
+    .pet-garden-stage {
+      background: linear-gradient(180deg, #bae6fd 0%, #e0f2fe 52%, #86efac 52%, #4ade80 100%);
+      position: relative;
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body class="text-slate-800 select-none pb-12">
+
+  <div id="toastBox" class="fixed top-4 right-4 z-[9999] flex flex-col gap-2 pointer-events-none max-w-[92vw]"></div>
+
+  <!-- LOGIN MODAL -->
+  <div id="loginModal" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/65 backdrop-blur-sm p-3 overflow-y-auto">
+    <div class="bg-white rounded-3xl shadow-2xl max-w-md w-full p-5 md:p-6 border-4 border-amber-300 animate-pop my-auto">
+      <div class="text-center mb-4">
+        <div class="inline-flex items-center gap-2 bg-indigo-100 text-indigo-800 px-3 py-1 rounded-full text-xs font-extrabold mb-1.5">
+          <span>🏫 Buddhist Lam Bing Yim Memorial School</span>
+        </div>
+        <h1 class="font-fredoka text-xl md:text-2xl font-bold text-indigo-900">P.2 Chapter 6 Caring for animals</h1>
+        <p class="text-xs md:text-sm text-slate-600 font-bold mt-1">
+          Enter your class, class number &amp; English name to start!<br/>
+          <span class="text-emerald-700">🛡️ Linked with Ch.5 Pets, Coins, Score, Food &amp; Toys!</span>
+        </p>
+      </div>
+
+      <form id="loginForm" class="space-y-3">
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-extrabold text-slate-700 mb-1">Class *</label>
+            <select id="loginClass" required class="w-full rounded-2xl border-2 border-indigo-200 px-3 py-2.5 font-extrabold text-slate-800 bg-white focus:border-indigo-500 focus:outline-none text-sm md:text-base">
+              <option value="">Select Class...</option>
+              <option value="2A">2A</option>
+              <option value="2B">2B</option>
+              <option value="2C">2C</option>
+              <option value="2D">2D</option>
+              <option value="2S">2S</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-extrabold text-slate-700 mb-1">Class No. (1–40) *</label>
+            <input id="loginNo" type="number" min="1" max="40" required placeholder="e.g. 31"
+              class="w-full rounded-2xl border-2 border-indigo-200 px-3 py-2.5 font-extrabold text-slate-800 focus:border-indigo-500 focus:outline-none text-base" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-extrabold text-slate-700 mb-1">English Name *</label>
+          <input id="loginName" type="text" required maxlength="25" placeholder="e.g. ming / Emily"
+            class="w-full rounded-2xl border-2 border-indigo-200 px-3 py-2.5 font-extrabold text-slate-800 focus:border-indigo-500 focus:outline-none text-base" />
+        </div>
+
+        <button type="submit" id="startBtn" onclick="handleStudentLoginSubmit(event)"
+          class="w-full py-3 rounded-2xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white font-fredoka font-bold text-lg btn-3d mt-1">
+          🐾 Start P.2 Ch.6 Adventure
+        </button>
+      </form>
+
+      <div class="mt-4 pt-3 border-t border-slate-200 grid grid-cols-2 gap-2.5">
+        <button type="button" onclick="openParentPortalFromLogin()"
+          class="py-2.5 px-3 rounded-2xl bg-emerald-50 hover:bg-emerald-100 border-2 border-emerald-200 text-emerald-900 font-extrabold text-xs btn-3d flex items-center justify-center gap-1.5">
+          <span>👨‍👩‍👧</span><span>Parent Portal</span>
+        </button>
+        <button type="button" onclick="openTeacherLoginModal()"
+          class="py-2.5 px-3 rounded-2xl bg-slate-800 hover:bg-slate-900 text-white font-extrabold text-xs btn-3d flex items-center justify-center gap-1.5">
+          <span>👩‍🏫</span><span>Teacher Portal</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN APPLICATION -->
+  <div id="appContainer" class="hidden max-w-4xl mx-auto px-2.5 md:px-4 pt-2 space-y-2">
+
+    <!-- COMPACT TOP HEADER BAR -->
+    <header class="bg-white/95 backdrop-blur-md rounded-2xl shadow-md border-2 border-indigo-100 p-2 md:p-2.5 z-30">
+      <div class="flex flex-wrap items-center justify-between gap-1.5">
+        <div class="flex items-center gap-1.5 flex-wrap">
+          <span class="bg-indigo-600 text-white font-fredoka font-bold text-[11px] md:text-xs px-2.5 py-0.5 rounded-xl shadow-sm">
+            📘 BLBYMS • P.2 Chapter 6 Caring for animals
+          </span>
+          <span id="headerStudentInfo" class="font-extrabold text-xs md:text-sm text-slate-800">2A (1) Student</span>
+          <span id="headerPetStrip" class="inline-flex items-center gap-1 text-sm"></span>
+        </div>
+
+        <div class="flex items-center gap-1.5">
+          <div class="bg-amber-50 border border-amber-300 px-2 py-0.5 rounded-xl flex items-center gap-1 text-xs font-extrabold text-amber-900">
+            <span>🏆</span><span id="headerScore">0</span>
+          </div>
+          <div class="bg-yellow-50 border border-yellow-400 px-2 py-0.5 rounded-xl flex items-center gap-1 text-xs font-extrabold text-yellow-900">
+            <span>🪙</span><span id="headerCoins">0</span>
+          </div>
+          <button onclick="openPetShopModal()" class="px-2.5 py-0.5 rounded-xl bg-pink-500 hover:bg-pink-600 text-white text-xs font-extrabold btn-3d">
+            🐾 Shop
+          </button>
+          <button id="toggleMoreMenuBtn" onclick="toggleMobileHeaderDrawer()" class="px-2.5 py-0.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-extrabold border border-slate-300">
+            ⚙️ More
+          </button>
+        </div>
+      </div>
+
+      <div id="headerDrawer" class="hidden mt-1.5 pt-1.5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-1 bg-sky-50 p-1 rounded-xl border border-sky-200">
+          <span class="text-[11px] font-extrabold text-sky-900 px-1.5">🔊 Speed:</span>
+          <button onclick="setSpeechRate(0.5)" id="rateBtn-0.5" class="rate-btn px-2 py-1 rounded-lg text-[11px] font-extrabold transition">🐌 Slow (0.5x)</button>
+          <button onclick="setSpeechRate(0.75)" id="rateBtn-0.75" class="rate-btn px-2 py-1 rounded-lg text-[11px] font-extrabold transition">🐢 Med (0.75x)</button>
+          <button onclick="setSpeechRate(1.0)" id="rateBtn-1" class="rate-btn px-2 py-1 rounded-lg text-[11px] font-extrabold transition">🐇 Fast (1.0x)</button>
+        </div>
+
+        <div class="flex items-center gap-1.5 flex-wrap">
+          <span id="cloudSyncBadge" class="text-[10px] font-extrabold bg-emerald-100 text-emerald-800 px-2 py-1 rounded-lg">☁️ Cloud Saved</span>
+          <button onclick="refreshLeaderboardFromCloud()" class="px-2.5 py-1 rounded-xl bg-sky-100 hover:bg-sky-200 text-sky-900 text-xs font-extrabold">☁️ Sync</button>
+          <button onclick="openParentPortal()" class="px-2.5 py-1 rounded-xl bg-emerald-100 hover:bg-emerald-200 text-emerald-900 text-xs font-extrabold">👨‍👩‍👧 Parent</button>
+          <button onclick="openTeacherLoginModal()" class="px-2.5 py-1 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-extrabold">👩‍🏫 Teacher</button>
+          <button onclick="restartCurrentChapter()" class="px-2.5 py-1 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs font-extrabold">🔄 Restart</button>
+          <button onclick="switchUser()" class="px-2.5 py-1 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-extrabold">🚪 Switch</button>
+        </div>
+      </div>
+
+      <div id="stageCompletionBanner" class="mt-1.5 pt-1 border-t border-slate-100 flex flex-wrap items-center justify-between gap-1 text-[11px]"></div>
+      <nav id="stageNavTabs" class="grid grid-cols-4 md:grid-cols-8 gap-1 pt-1"></nav>
+    </header>
+
+    <!-- COZY PET HOME -->
+    <section class="bg-gradient-to-r from-purple-50 via-pink-50 to-amber-50 rounded-2xl md:rounded-3xl p-2.5 md:p-3.5 border-2 border-pink-200 shadow-sm space-y-2">
+      <div class="flex flex-wrap items-center justify-between gap-1.5">
+        <div class="flex items-center gap-1.5 flex-wrap">
+          <span class="text-base">🏡</span>
+          <h2 class="font-fredoka font-bold text-sm md:text-base text-purple-900">Cozy Pet Home</h2>
+          <span id="squadMiniEmojis" class="inline-flex items-center gap-0.5 text-base"></span>
+          <span id="squadSummaryBadge" class="text-[11px] font-extrabold bg-purple-200 text-purple-800 px-2 py-0.5 rounded-full">0 Owned • Lv.1</span>
+        </div>
+        <div class="flex items-center gap-1.5 flex-wrap">
+          <button id="toggleGardenGrassBtn" onclick="togglePetGardenVisibility()" class="px-2.5 py-1 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold btn-3d flex items-center gap-1">
+            <span>🌿</span><span>Show Grass</span>
+          </button>
+          <button onclick="petAndHugAll()" class="px-2.5 py-1 rounded-xl bg-pink-500 hover:bg-pink-600 text-white text-xs font-extrabold btn-3d flex items-center gap-1">
+            <span>✋</span><span>Hug (+❤️)</span>
+          </button>
+          <button id="gardenPondRestBtn" onclick="triggerPondRestAction()" class="hidden px-2 py-1 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white text-xs font-extrabold btn-3d">🏞️ Pond</button>
+          <button id="gardenTreeClimbBtn" onclick="triggerTreeClimbAction()" class="hidden px-2 py-1 rounded-xl bg-lime-600 hover:bg-lime-700 text-white text-xs font-extrabold btn-3d">🌳 Tree</button>
+          <button id="gardenKoalaTreeBtn" onclick="triggerKoalaTreeAction()" class="hidden px-2 py-1 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-extrabold btn-3d">🌲 Koala</button>
+          <button id="gardenPlayBallBtn" onclick="triggerPlayBallAction()" class="hidden px-2 py-1 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-extrabold btn-3d">⚽ Ball</button>
+          <button id="gardenSleepBedBtn" onclick="triggerSleepBedAction()" class="hidden px-2 py-1 rounded-xl bg-indigo-500 hover:bg-indigo-600 text-white text-xs font-extrabold btn-3d">🛏️ Bed</button>
+        </div>
+      </div>
+
+      <div id="petGardenCollapsiblePanel" class="hidden space-y-2 pt-1">
+        <div id="gardenMoveToolbar" class="hidden flex flex-wrap items-center justify-between gap-1.5 bg-sky-50/95 px-2.5 py-1.5 rounded-xl border border-sky-200">
+          <span class="text-[11px] font-extrabold text-sky-900">🖐️ Tap or drag items in the garden to move them!</span>
+          <button type="button" onclick="resetGardenItemPositions()" class="px-2 py-0.5 rounded-lg bg-white hover:bg-sky-100 border border-sky-300 text-sky-800 text-[10px] font-extrabold">🔄 Reset</button>
+        </div>
+
+        <div id="gardenFoodBagBar" class="hidden flex flex-wrap items-center justify-between gap-1.5 bg-white/95 px-2.5 py-1.5 rounded-xl border border-amber-200">
+          <div class="flex items-center gap-1 flex-wrap">
+            <span class="text-[11px] font-extrabold text-amber-900">🎒 Food Bag:</span>
+            <div id="foodBagButtons" class="flex items-center gap-1 flex-wrap"></div>
+          </div>
+        </div>
+
+        <div id="cozyPetGarden"
+          onclick="handleGardenGroundClick(event)"
+          ondragover="event.preventDefault()"
+          ondrop="handleGardenGardenDrop(event)"
+          class="pet-garden-stage h-40 md:h-48 rounded-2xl border-2 border-emerald-300 shadow-inner cursor-pointer">
+          <div class="absolute top-1.5 left-3 text-base opacity-80 pointer-events-none">☁️</div>
+          <div class="absolute top-2 right-10 text-base opacity-80 pointer-events-none">☀️</div>
+          <div class="absolute bottom-11 left-3 text-2xl pointer-events-none">🏠</div>
+          <div id="gardenFurnitureLayer" class="absolute inset-0 z-10 pointer-events-none"></div>
+          <div id="gardenPetsLayer" class="absolute inset-0 z-20 pointer-events-none"></div>
+        </div>
+
+        <div id="mainPetSquadArena" class="flex flex-wrap items-center gap-2"></div>
+      </div>
+    </section>
+
+    <!-- STAGE QUESTION ARENA -->
+    <main id="stageArena" class="bg-white/95 rounded-3xl shadow-xl border-2 border-indigo-100 p-4 md:p-6 min-h-[340px]"></main>
+
+    <!-- LIVE LEADERBOARD -->
+    <section class="bg-white/95 rounded-3xl shadow-lg border-2 border-amber-200 p-4 md:p-5 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="font-fredoka text-lg md:text-xl font-bold text-amber-900 flex items-center gap-2">
+            <span>🏅</span><span>Live Leaderboard</span>
+          </h2>
+          <p class="text-xs text-slate-500 font-bold">Tap a classmate to visit their pets!</p>
+        </div>
+        <button onclick="refreshLeaderboardFromCloud()" class="px-3 py-1.5 rounded-xl bg-sky-100 hover:bg-sky-200 text-sky-900 font-extrabold text-xs btn-3d">🔄 Refresh</button>
+      </div>
+
+      <div class="flex gap-1.5 bg-amber-50 p-1 rounded-2xl border border-amber-200">
+        <button onclick="setLeaderboardFilter('all')" id="lbTab-all" class="flex-1 py-1.5 rounded-xl text-xs font-extrabold transition">🏫 Form 2</button>
+        <button onclick="setLeaderboardFilter('class')" id="lbTab-class" class="flex-1 py-1.5 rounded-xl text-xs font-extrabold transition">🎓 My Class</button>
+        <button onclick="setLeaderboardFilter('pets')" id="lbTab-pets" class="flex-1 py-1.5 rounded-xl text-xs font-extrabold transition">🐾 Pets</button>
+      </div>
+
+      <div id="leaderboardList" class="space-y-2 max-h-80 overflow-y-auto pr-1"></div>
+    </section>
+  </div>
+
+  <!-- MODALS -->
+  <div id="petShopModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-900/65 backdrop-blur-sm p-3 overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-2xl w-full p-4 md:p-6 border-4 border-pink-300 shadow-2xl my-auto max-h-[90vh] flex flex-col">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+        <div>
+          <h3 class="font-fredoka text-xl md:text-2xl font-bold text-pink-900">🐾 Pet Shop</h3>
+          <p class="text-xs font-bold text-slate-500">Your Coins: <span id="shopCoinsDisplay" class="text-amber-700 font-black text-sm">0</span> 🪙</p>
+        </div>
+        <button onclick="closeModal('petShopModal')" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 font-black text-slate-600">✕</button>
+      </div>
+      <div class="flex gap-2 my-3">
+        <button onclick="switchShopTab('pets')" id="shopTab-pets" class="flex-1 py-2 rounded-2xl font-extrabold text-xs md:text-sm bg-pink-600 text-white">🐶 Adopt Pets (31)</button>
+        <button onclick="switchShopTab('supplies')" id="shopTab-supplies" class="flex-1 py-2 rounded-2xl font-extrabold text-xs md:text-sm bg-slate-100 text-slate-700">🍌 Food, Pond &amp; Trees (25)</button>
+      </div>
+      <div id="shopBody" class="overflow-y-auto flex-1 pr-1 space-y-3"></div>
+    </div>
+  </div>
+
+  <div id="renamePetModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-900/65 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-5 border-4 border-purple-300 shadow-2xl space-y-3">
+      <div class="flex items-center justify-between">
+        <h3 class="font-fredoka text-lg font-bold text-purple-900">✏️ Rename Pet</h3>
+        <button onclick="closeModal('renamePetModal')" class="w-8 h-8 rounded-full bg-slate-100 font-black">✕</button>
+      </div>
+      <div class="text-center">
+        <div id="renamePetEmoji" class="text-5xl mb-1">🐶</div>
+        <p id="renamePetSpecies" class="text-xs font-bold text-slate-500"></p>
+      </div>
+      <input id="renamePetInput" type="text" maxlength="12" placeholder="Enter new name..." class="w-full rounded-2xl border-2 border-purple-200 px-3 py-2 font-extrabold text-center text-base focus:border-purple-500 focus:outline-none" />
+      <div class="flex flex-wrap gap-1.5 justify-center">
+        <button type="button" onclick="setSuggestedPetName('Mochi')" class="px-2.5 py-1 rounded-xl bg-amber-100 text-amber-900 text-xs font-extrabold">Mochi</button>
+        <button type="button" onclick="setSuggestedPetName('Lucky')" class="px-2.5 py-1 rounded-xl bg-emerald-100 text-emerald-900 text-xs font-extrabold">Lucky</button>
+        <button type="button" onclick="setSuggestedPetName('Cookie')" class="px-2.5 py-1 rounded-xl bg-sky-100 text-sky-900 text-xs font-extrabold">Cookie</button>
+        <button type="button" onclick="setSuggestedPetName('Coco')" class="px-2.5 py-1 rounded-xl bg-pink-100 text-pink-900 text-xs font-extrabold">Coco</button>
+      </div>
+      <button onclick="confirmRenamePet()" class="w-full py-2.5 rounded-2xl bg-purple-600 hover:bg-purple-700 text-white font-fredoka font-bold btn-3d">💾 Save Name</button>
+    </div>
+  </div>
+
+  <div id="inspectModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-900/65 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-5 border-4 border-amber-300 shadow-2xl space-y-3">
+      <div class="flex items-center justify-between">
+        <h3 id="inspectTitle" class="font-fredoka text-lg font-bold text-indigo-900">Classmate Pets</h3>
+        <button onclick="closeModal('inspectModal')" class="w-8 h-8 rounded-full bg-slate-100 font-black">✕</button>
+      </div>
+      <div id="inspectBody" class="space-y-3"></div>
+    </div>
+  </div>
+
+  <div id="parentPortalModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-900/65 backdrop-blur-sm p-3 overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-2xl w-full p-4 md:p-6 border-4 border-emerald-300 shadow-2xl my-auto max-h-[90vh] flex flex-col">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+        <div>
+          <h3 class="font-fredoka text-xl font-bold text-emerald-900">👨‍👩‍👧 Parent Portal 家長後台學習報告</h3>
+          <p class="text-xs font-bold text-slate-500">Review completed stages, accuracy &amp; mistakes</p>
+        </div>
+        <button onclick="closeModal('parentPortalModal')" class="w-9 h-9 rounded-full bg-slate-100 font-black">✕</button>
+      </div>
+      <div id="parentPortalBody" class="overflow-y-auto flex-1 py-3 space-y-4"></div>
+    </div>
+  </div>
+
+  <div id="teacherLoginModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-900/65 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-5 border-4 border-slate-700 shadow-2xl space-y-3">
+      <div class="flex items-center justify-between">
+        <h3 class="font-fredoka text-lg font-bold text-slate-900">👩‍🏫 Teacher Portal</h3>
+        <button onclick="closeModal('teacherLoginModal')" class="w-8 h-8 rounded-full bg-slate-100 font-black">✕</button>
+      </div>
+      <input id="teacherPwdInput" type="password" inputmode="numeric" placeholder="Enter password..." class="w-full rounded-2xl border-2 border-slate-300 px-3 py-2.5 font-extrabold text-center text-lg tracking-widest focus:border-slate-800 focus:outline-none" />
+      <button onclick="verifyTeacherPassword()" class="w-full py-2.5 rounded-2xl bg-slate-800 hover:bg-slate-900 text-white font-fredoka font-bold btn-3d">🔓 Enter Dashboard</button>
+    </div>
+  </div>
+
+  <div id="teacherDashboardModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-900/70 backdrop-blur-sm p-2 md:p-4 overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-4xl w-full p-4 md:p-6 border-4 border-slate-700 shadow-2xl my-auto max-h-[92vh] flex flex-col">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-200">
+        <div>
+          <h3 class="font-fredoka text-xl font-bold text-slate-900">👩‍🏫 Teacher Dashboard (2A Ch.6)</h3>
+          <p class="text-xs font-bold text-slate-500">Track completed stages, accuracy, export CSV &amp; award coins</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="exportTeacherCSV()" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold btn-3d">📥 Export CSV</button>
+          <button onclick="closeModal('teacherDashboardModal')" class="w-9 h-9 rounded-full bg-slate-100 font-black">✕</button>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 py-3 border-b border-slate-100">
+        <select id="teacherClassFilter" onchange="renderTeacherDashboard()" class="rounded-xl border-2 border-slate-200 px-3 py-1.5 text-xs font-extrabold bg-white">
+          <option value="ALL">All Classes (2A–2S)</option>
+          <option value="2A">2A</option>
+          <option value="2B">2B</option>
+          <option value="2C">2C</option>
+          <option value="2D">2D</option>
+          <option value="2S">2S</option>
+        </select>
+        <input id="teacherSearchInput" oninput="renderTeacherDashboard()" type="text" placeholder="Search name or class no..." class="flex-1 min-w-[160px] rounded-xl border-2 border-slate-200 px-3 py-1.5 text-xs font-extrabold" />
+      </div>
+
+      <div id="teacherDashboardBody" class="overflow-y-auto flex-1 py-3 space-y-3"></div>
+    </div>
+  </div>
+
+  <script>
+    const CHAPTER_ID = '2A_Ch6';
+    const CHAPTER_TITLE = 'Buddhist Lam Bing Yim Memorial School P.2 Chapter 6 Caring for animals';
+    const TOTAL_STAGES = 8;
+    const TEACHER_SECRET_CODE = '654321';
+    const GOOGLE_SHEET_API_URL = 'https://script.google.com/macros/s/AKfycby_g02ju5JUOSPQOv-MRtWHPJwgaWykqsuCbLcdIzcuEZWH_d2UpaPqBG4obdrjFJccew/exec';
+
+    const STORAGE_SHARED_PREFIX = 'english_leap_2a_shared_profile_';
+    const STORAGE_CHAPTER_PREFIX = `english_leap_${CHAPTER_ID}_progress_`;
+    const STORAGE_ROSTER_KEY = 'english_leap_2a_global_roster_v3';
+    const STORAGE_ACTIVE_SESSION_KEY = 'english_leap_ch6_active_session_v1';
+
+    const STAGE_META = [
+      { icon: '🔤', label: '0. Vocab (20)' },
+      { icon: '🔊', label: '1. Read (24)' },
+      { icon: '🧩', label: '2. Order (20)' },
+      { icon: '📖', label: '3. Reading (43)' },
+      { icon: '🔍', label: '4. Proof (20)' },
+      { icon: '✏️', label: '5. Grammar (20)' },
+      { icon: '⏳', label: '6. Tenses (20)' },
+      { icon: '❓', label: '7. Q-Words (20)' }
+    ];
+
+    const state = {
+      studentId: '', className: '', classNo: '', studentName: '',
+      coins: 0, score: 0, petExp: 0, petLove: 0,
+      ownedPets: [], activeSquad: [], petNames: {}, foodBag: {}, items: [], itemPositions: {},
+      chapterScoresMap: {}, currentStage: 0,
+      stageIndex: [0, 0, 0, 0, 0, 0, 0, 0],
+      stageCompleted: [0, 0, 0, 0, 0, 0, 0, 0],
+      stageSolvedMap: { 0: [], 1: [], 2: [], 3: [], 4: [], 5: [], 6: [], 7: [] },
+      attemptLogs: [], speechRate: 0.75,
+      showPetGarden: false, showVocabHint: false, showRefPassage: false,
+      revealedLineTranslations: {}, showCurrentQuestionZh: false,
+      longQUserDraft: '', longQGuideRevealed: false, longQFeedbackHtml: '',
+      selectedFoodToPlace: null, selectedGardenItemToMove: null,
+      renamingPetId: null, shopTab: 'pets', lbFilter: 'all'
+    };
+
+    const qRuntime = {
+      answeredCorrectly: false, wrongChoice: null, shuffledOptions: [],
+      spellingPool: [], spellingInput: [], unscramblePool: [], unscrambleBuilt: [],
+      proofStep: 1, proofPickedWord: ''
+    };
+
+    const DEFAULT_ITEM_POSITIONS = {
+      pond: { x: 46, y: 74 }, tree: { x: 18, y: 46 }, eucalyptus: { x: 83, y: 46 },
+      castle: { x: 88, y: 42 }, crown: { x: 50, y: 14 }, sunlamp: { x: 28, y: 16 },
+      wheel: { x: 30, y: 66 }, ladder: { x: 64, y: 64 }, pool: { x: 34, y: 80 },
+      yarn: { x: 58, y: 82 }, bed: { x: 84, y: 76 }, ball: { x: 52, y: 78 }
+    };
+
+    const gardenSim = { petPositions: {}, droppedFoods: [] };
+
+    const PET_CATALOG = [
+      { id: 'dog', name: 'Puppy', emoji: '🐶', cost: 40, favFood: 'meat', favLabel: '🥩 Meat' },
+      { id: 'cat', name: 'Kitten', emoji: '🐱', cost: 40, favFood: 'fish', favLabel: '🐟 Fish' },
+      { id: 'bunny', name: 'Bunny', emoji: '🐰', cost: 40, favFood: 'carrot', favLabel: '🥕 Carrot' },
+      { id: 'hamster', name: 'Hamster', emoji: '🐹', cost: 45, favFood: 'cheese', favLabel: '🧀 Cheese' },
+      { id: 'panda', name: 'Giant Panda', emoji: '🐼', cost: 50, favFood: 'bamboo', favLabel: '🎋 Bamboo' },
+      { id: 'koala', name: 'Koala', emoji: '🐨', cost: 50, favFood: 'leaf', favLabel: '🌿 Leaf' },
+      { id: 'monkey', name: 'Monkey', emoji: '🐵', cost: 55, favFood: 'banana', favLabel: '🍌 Banana' },
+      { id: 'fox', name: 'Red Fox', emoji: '🦊', cost: 55, favFood: 'meat', favLabel: '🥩 Meat' },
+      { id: 'bear', name: 'Brown Bear', emoji: '🐻', cost: 55, favFood: 'nectar', favLabel: '🍯 Honey' },
+      { id: 'penguin', name: 'Penguin', emoji: '🐧', cost: 60, favFood: 'fish', favLabel: '🐟 Fish' },
+      { id: 'duck', name: 'Duckling', emoji: '🐤', cost: 45, favFood: 'corn', favLabel: '🌽 Corn' },
+      { id: 'chick', name: 'Chick', emoji: '🐔', cost: 45, favFood: 'bug', favLabel: '🐛 Bug' },
+      { id: 'mouse', name: 'Mouse', emoji: '🐭', cost: 40, favFood: 'cheese', favLabel: '🧀 Cheese' },
+      { id: 'frog', name: 'Tree Frog', emoji: '🐸', cost: 50, favFood: 'bug', favLabel: '🐛 Bug' },
+      { id: 'lion', name: 'Lion Cub', emoji: '🦁', cost: 70, favFood: 'meat', favLabel: '🥩 Meat' },
+      { id: 'tiger', name: 'Tiger Cub', emoji: '🐯', cost: 70, favFood: 'meat', favLabel: '🥩 Meat' },
+      { id: 'cow', name: 'Calf', emoji: '🐮', cost: 55, favFood: 'leaf', favLabel: '🌿 Leaf' },
+      { id: 'piglet', name: 'Piglet', emoji: '🐷', cost: 50, favFood: 'corn', favLabel: '🌽 Corn' },
+      { id: 'kangaroo', name: 'Kangaroo', emoji: '🦘', cost: 65, favFood: 'carrot', favLabel: '🥕 Carrot' },
+      { id: 'redpanda', name: 'Red Panda', emoji: '🦝', cost: 65, favFood: 'bamboo', favLabel: '🎋 Bamboo' },
+      { id: 'turtle', name: 'Sea Turtle', emoji: '🐢', cost: 60, favFood: 'seaweed', favLabel: '🥬 Seaweed' },
+      { id: 'octopus', name: 'Octopus', emoji: '🐙', cost: 65, favFood: 'seaweed', favLabel: '🥬 Seaweed' },
+      { id: 'crab', name: 'Crab', emoji: '🦀', cost: 55, favFood: 'seaweed', favLabel: '🥬 Seaweed' },
+      { id: 'jellyfish', name: 'Jellyfish', emoji: '🪼', cost: 65, favFood: 'seaweed', favLabel: '🥬 Seaweed' },
+      { id: 'crocodile', name: 'Crocodile', emoji: '🐊', cost: 75, favFood: 'meat', favLabel: '🥩 Meat' },
+      { id: 'snake', name: 'Python', emoji: '🐍', cost: 60, favFood: 'cheese', favLabel: '🧀 Cheese' },
+      { id: 'spider', name: 'Spider', emoji: '🕷️', cost: 55, favFood: 'bug', favLabel: '🐛 Bug' },
+      { id: 'bat', name: 'Fruit Bat', emoji: '🦇', cost: 60, favFood: 'banana', favLabel: '🍌 Banana' },
+      { id: 'unicorn', name: 'Unicorn', emoji: '🦄', cost: 95, favFood: 'nectar', favLabel: '🍯 Nectar' },
+      { id: 'dragon', name: 'Dragon', emoji: '🐉', cost: 100, favFood: 'meat', favLabel: '🥩 Meat' },
+      { id: 'trex', name: 'T-Rex', emoji: '🦖', cost: 95, favFood: 'meat', favLabel: '🥩 Meat' }
+    ];
+
+    const PET_SUPPLIES = [
+      { id: 'banana', category: 'food', name: 'Sweet Banana', emoji: '🍌', cost: 10, exp: 20, love: 3, desc: 'Favourite treat for Monkey!' },
+      { id: 'cheese', category: 'food', name: 'Yummy Cheese', emoji: '🧀', cost: 10, exp: 18, love: 3, desc: 'Favourite treat for Mouse!' },
+      { id: 'bug', category: 'food', name: 'Little Bug', emoji: '🐛', cost: 10, exp: 18, love: 3, desc: 'Favourite snack for Frog!' },
+      { id: 'bamboo', category: 'food', name: 'Bamboo Leaves', emoji: '🎋', cost: 12, exp: 22, love: 3, desc: 'Fresh bamboo for Panda!' },
+      { id: 'leaf', category: 'food', name: 'Eucalyptus Leaf', emoji: '🌿', cost: 10, exp: 18, love: 3, desc: 'Fresh leaves for Koala!' },
+      { id: 'cookie', category: 'food', name: 'Crunchy Cookie', emoji: '🍪', cost: 8, exp: 15, love: 2, desc: 'Loved by all pets!' },
+      { id: 'milk', category: 'food', name: 'Warm Milk', emoji: '🥛', cost: 8, exp: 15, love: 2, desc: 'Loved by Puppy and Kitten!' },
+      { id: 'fish', category: 'food', name: 'Dried Fish', emoji: '🐟', cost: 10, exp: 18, love: 3, desc: 'Tasty fish for Kitten!' },
+      { id: 'carrot', category: 'food', name: 'Sweet Carrot', emoji: '🥕', cost: 10, exp: 18, love: 3, desc: 'Crunchy carrot for Bunny!' },
+      { id: 'meat', category: 'food', name: 'Juicy Meat', emoji: '🥩', cost: 14, exp: 24, love: 3, desc: 'Favourite meal for Lion & Puppy!' },
+      { id: 'nectar', category: 'food', name: 'Sweet Honey', emoji: '🍯', cost: 14, exp: 24, love: 3, desc: 'Sweet honey for Bear & Unicorn!' },
+      { id: 'corn', category: 'food', name: 'Golden Corn', emoji: '🌽', cost: 10, exp: 18, love: 3, desc: 'Sweet corn for Duckling!' },
+      { id: 'seaweed', category: 'food', name: 'Ocean Seaweed', emoji: '🥬', cost: 12, exp: 20, love: 3, desc: 'Seaweed for Turtle!' },
+      { id: 'pond', category: 'toy', name: 'Tranquil Pond', emoji: '🏞️', cost: 26, exp: 35, love: 4, desc: 'Pets walk to the pond!' },
+      { id: 'tree', category: 'toy', name: 'Climbing Tree', emoji: '🌳', cost: 25, exp: 35, love: 4, desc: 'Monkey climbs up!' },
+      { id: 'eucalyptus', category: 'toy', name: 'Koala Tree', emoji: '🌲', cost: 25, exp: 35, love: 4, desc: 'Koala climbs up!' },
+      { id: 'ball', category: 'toy', name: 'Movable Football', emoji: '⚽', cost: 18, exp: 25, love: 3, desc: 'Kick the ball!' },
+      { id: 'bed', category: 'toy', name: 'Cozy Pet Bed', emoji: '🛏️', cost: 22, exp: 30, love: 3, desc: 'Pets take a nap!' },
+      { id: 'wheel', category: 'toy', name: 'Spin Wheel', emoji: '🎡', cost: 20, exp: 28, love: 3, desc: 'Fun spinning wheel!' },
+      { id: 'yarn', category: 'toy', name: 'Yarn Ball', emoji: '🧶', cost: 16, exp: 22, love: 3, desc: 'Soft yarn ball!' },
+      { id: 'ladder', category: 'toy', name: 'Climb Ladder', emoji: '🪜', cost: 24, exp: 32, love: 3, desc: 'Rainbow climbing ladder!' },
+      { id: 'pool', category: 'toy', name: 'Mini Pool', emoji: '🏊', cost: 28, exp: 38, love: 4, desc: 'Cool swimming pool!' },
+      { id: 'sunlamp', category: 'toy', name: 'Warm Sun Lamp', emoji: '☀️', cost: 22, exp: 30, love: 3, desc: 'Warm sunshine lamp!' },
+      { id: 'crown', category: 'toy', name: 'Royal Crown', emoji: '👑', cost: 35, exp: 50, love: 5, desc: 'Floating royal crown!' },
+      { id: 'castle', category: 'toy', name: 'Magic Castle', emoji: '🏰', cost: 45, exp: 65, love: 6, desc: 'Dream castle!' }
+    ];
+
+    // =========================================================================
+    // STAGE 0: VOCABULARY & SPELLING (20 QUESTIONS — CARING FOR ANIMALS)
+    // =========================================================================
+    const STAGE0_VOCAB = [
+      { type: 'spelling', word: 'feed', zh: '餵飼', emoji: '🥣', syllables: ['feed'], prompt: '1/20 • Listen and spell: Every morning, Polly helps to ___ her cute dog.', tip: 'f-e-e-d (4 letters)' },
+      { type: 'spelling', word: 'brush', zh: '刷毛', emoji: '🪮', syllables: ['brush'], prompt: '2/20 • Listen and spell: We ___ our dog’s fur to keep it clean and soft.', tip: 'b-r-u-s-h (5 letters)' },
+      { type: 'spelling', word: 'walk', zh: '遛狗／散步', emoji: '🐕', syllables: ['walk'], prompt: '3/20 • Listen and spell: Dad and Ben ___ their dog in the park every evening.', tip: 'w-a-l-k (4 letters)' },
+      { type: 'spelling', word: 'cage', zh: '籠子', emoji: '🐹', syllables: ['cage'], prompt: '4/20 • Listen and spell: Tim cleans his hamster’s ___ every Sunday.', tip: 'c-a-g-e (4 letters)' },
+      { type: 'spelling', word: 'puppy', zh: '小狗', emoji: '🐶', syllables: ['pup', 'py'], prompt: '5/20 • Listen and spell: A baby dog is called a ___ .', tip: 'p-u-p-p-y (5 letters)' },
+      { type: 'spelling', word: 'kitten', zh: '小貓', emoji: '🐱', syllables: ['kit', 'ten'], prompt: '6/20 • Listen and spell: A baby cat is called a ___ .', tip: 'k-i-t-t-e-n (6 letters)' },
+      { type: 'spelling', word: 'rabbit', zh: '兔子', emoji: '🐰', syllables: ['rab', 'bit'], prompt: '7/20 • Listen and spell: A ___ has long ears and likes eating carrots.', tip: 'r-a-b-b-i-t (6 letters)' },
+      { type: 'spelling', word: 'hamster', zh: '倉鼠', emoji: '🐹', syllables: ['ham', 'ster'], prompt: '8/20 • Listen and spell: A small furry pet that runs on a wheel is a ___ .', tip: 'h-a-m-s-t-e-r (7 letters)' },
+      { type: 'spelling', word: 'turtle', zh: '烏龜', emoji: '🐢', syllables: ['tur', 'tle'], prompt: '9/20 • Listen and spell: A ___ has a hard shell on its back and walks slowly.', tip: 't-u-r-t-l-e (6 letters)' },
+      { type: 'spelling', word: 'parrot', zh: '鸚鵡', emoji: '🦜', syllables: ['par', 'rot'], prompt: '10/20 • Listen and spell: A colourful bird that can talk is a ___ .', tip: 'p-a-r-r-o-t (6 letters)' },
+      { type: 'spelling', word: 'goldfish', zh: '金魚', emoji: '🐠', syllables: ['gold', 'fish'], prompt: '11/20 • Listen and spell: Lily keeps two orange ___ in a clean fish tank.', tip: 'g-o-l-d-f-i-s-h (8 letters)' },
+      { type: 'spelling', word: 'water', zh: '水', emoji: '💧', syllables: ['wa', 'ter'], prompt: '12/20 • Listen and spell: Pets need fresh ___ to drink every day.', tip: 'w-a-t-e-r (5 letters)' },
+      { type: 'spelling', word: 'clean', zh: '清潔', emoji: '🧼', syllables: ['clean'], prompt: '13/20 • Listen and spell: We must keep our pet’s home ___ and tidy.', tip: 'c-l-e-a-n (5 letters)' },
+      { type: 'spelling', word: 'bath', zh: '洗澡', emoji: '🛁', syllables: ['bath'], prompt: '14/20 • Listen and spell: Mum gives our muddy dog a warm ___ .', tip: 'b-a-t-h (4 letters)' },
+      { type: 'spelling', word: 'vet', zh: '獸醫', emoji: '🩺', syllables: ['vet'], prompt: '15/20 • Listen and spell: When a pet is sick, we take it to see a ___ .', tip: 'v-e-t (3 letters)' },
+      { type: 'spelling', word: 'collar', zh: '項圈', emoji: '📿', syllables: ['col', 'lar'], prompt: '16/20 • Listen and spell: Our dog wears a blue ___ with a name tag.', tip: 'c-o-l-l-a-r (6 letters)' },
+      { type: 'spelling', word: 'bowl', zh: '碗', emoji: '🥣', syllables: ['bowl'], prompt: '17/20 • Listen and spell: Put the dog food into the red ___ .', tip: 'b-o-w-l (4 letters)' },
+      { type: 'spelling', word: 'basket', zh: '籃子／寵物床', emoji: '🧺', syllables: ['bas', 'ket'], prompt: '18/20 • Listen and spell: The sleepy kitten curls up in its warm ___ .', tip: 'b-a-s-k-e-t (6 letters)' },
+      { type: 'spelling', word: 'gentle', zh: '溫柔的', emoji: '🤗', syllables: ['gen', 'tle'], prompt: '19/20 • Listen and spell: Be ___ when you hold a little hamster.', tip: 'g-e-n-t-l-e (6 letters)' },
+      { type: 'spelling', word: 'carrot', zh: '紅蘿蔔', emoji: '🥕', syllables: ['car', 'rot'], prompt: '20/20 • Listen and spell: Amy gives her white rabbit a crunchy orange ___ .', tip: 'c-a-r-r-o-t (6 letters)' }
+    ];
+
+    // =========================================================================
+    // STAGE 1: READ ALOUD MODEL GUIDANCE (24 SEGMENTS • FULL-PARAGRAPH GUIDE)
+    // =========================================================================
+    const STAGE1_READ_ALOUD = [
+      {
+        passageIdx: 0, title: '1/24 • Passage 1 (Caring for Pets - Line 1)', zh: '許多孩子家裡都養了可愛的寵物。',
+        text: 'Many children keep cute pets at home.',
+        intonationHtml: '<span class="bg-amber-200 text-amber-950 font-black px-1.5 rounded">Many children</span> keep <span class="bg-rose-200 text-rose-950 font-black px-1.5 rounded">cute pets</span> at home <span class="text-sky-700 font-black">↘</span>.',
+        tip: 'Stress "Many children" and "cute pets" clearly.'
+      },
+      {
+        passageIdx: 0, title: '2/24 • Passage 1 (Caring for Pets - Line 2)', zh: '我們必須每天好好照顧我們的寵物。',
+        text: 'We must take good care of our pets every day.',
+        intonationHtml: 'We must <span class="bg-rose-200 text-rose-950 font-black px-1.5 rounded">take good care</span> of our pets <span class="bg-amber-200 text-amber-950 font-black px-1.5 rounded">every day</span> <span class="text-sky-700 font-black">↘</span>.',
+        tip: 'Emphasize "take good care" and "every day".'
+      },
+      {
+        passageIdx: 0, title: '3/24 • Passage 1 (Caring for Pets - Line 3)', zh: 'Polly 有一隻小狗。她每天早上餵牠和給牠新鮮的水。',
+        text: 'Polly has a puppy. She feeds it and gives it fresh water every morning.',
+        intonationHtml: 'Polly has a <span class="bg-amber-200 text-amber-950 font-black px-1.5 rounded">puppy</span> <span class="text-sky-700 font-black">↘</span>. <span class="text-slate-400 font-black">|</span> She <span class="bg-amber-200 text-amber-950 font-black px-1.5 rounded">feeds it</span> and gives it <span class="bg-rose-200 text-rose-950 font-black px-1.5 rounded">fresh water</span> every morning <span class="text-sky-700 font-black">↘</span>.',
+        tip: 'Pronounce the final "-s" in "feeds" and "gives" clearly.'
+      },
+      {
+        passageIdx: 0, title: '4/24 • Passage 1 (Caring for Pets - Line 4)', zh: '放學後，她帶小狗去公園散步和玩球。',
+        text: 'After school, she walks her puppy in the park and plays ball with it.',
+        intonationHtml: 'After school <span class="text-rose-600 font-black">↗</span>, <span class="text-slate-400 font-black">|</span> she <span class="bg-amber-200 text-amber-950 font-black px-1.5 rounded">walks her puppy</span> in the park <span class="text-slate-400 font-black">|</span> and <span class="bg-rose-200 text-rose-950 font-black px-1.5 rounded">plays ball</span> with it <span class="text-sky-700 font-black">↘</span>.',
+        tip: 'Rise slightly on "After school ↗" and pause briefly.'
+      },
+      {
+        passageIdx: 0, title: '5/24 • Passage 1 (Caring for Pets - Line 5)', zh: 'Tim 有一隻小倉鼠。他每星期清潔倉鼠籠。',
+        text: 'Tim has a little hamster. He cleans its cage every week.',
+        intonationHtml: 'Tim has a <span class="bg-amber-200 text-amber-950 font-black px-1.5 rounded">little hamster</span> <span class="text-sky-700 font-black">↘</span>. <span class="text-slate-400 font-black">|</span> He <span class="bg-rose-200 text-rose-950 font-black px-1.5 rounded">cleans its cage</span> every week <span class="text-sky-700 font-black">↘</span>.',
+        tip: 'Stress "cleans its cage".'
+      },
+      {
+        passageIdx: 0, title: '6/24 • Passage 1 (Caring for Pets - Line 6)', zh: 'Amy 有一隻白兔。她每天幫兔子梳毛。',
+        text: 'Amy has a white rabbit. She brushes its fur every day.',
+        intonationHtml: 'Amy has a <span class="bg-amber-200 text-amber-950 font-black px-1.5 rounded">white rabbit</span> <span class="text-sky-700 font-black">↘</span>. <span class="text-slate-400 font-black">|</span> She <span class="bg-rose-200 text-rose-950 font-black px-1.5 rounded">brushes its fur</span> every day <span class="text-sky-700 font-black">↘</span>.',
+        tip: 'Pronounce "brushes" (/ˈbrʌʃɪz/) with two clear syllables.'
+      },
+      {
+        passageIdx: 0, title: '7/24 • Passage 1 (Caring for Pets - Line 7)', zh: '不要餵寵物吃朱古力或糖果！這對牠們有害。',
+        text: 'Do not feed pets chocolate or sweets! It is bad for them.',
+        intonationHtml: '<span class="bg-rose-200 text-rose-950 font-black px-1.5 rounded">Do NOT</span> feed pets <span class="bg-amber-200 text-amber-950 font-black px-1.5 rounded">chocolate or sweets</span> <span class="text-rose-600 font-black">↗!</span> <span class="text-slate-400 font-black">|</span> It is <span class="bg-rose-200 text-rose-950 font-black px-1.5 rounded">BAD</span> for them <span class="text-sky-700 font-black">↘</span>.',
+        tip: 'Use a firm warning tone on "Do NOT" and "BAD".'
+      },
+      {
+        passageIdx: 0, title: '8/24 • Passage 1 (Caring for Pets - Line 8)', zh: '當寵物生病時，我們要帶牠去看獸醫。',
+        text: 'When a pet is sick, we take it to see a vet.',
+        intonationHtml: 'When a pet is <span class="bg-amber-200 text-amber-950 font-black px-1.5 rounded">sick</span> <span class="text-rose-600 font-black">↗</span>, <span class="text-slate-400 font-black">|</span> we take it to <span class="bg-rose-200 text-rose-950 font-black px-1.5 rounded">see a vet</span> <span class="text-sky-700 font-black">↘</span>.',
+        tip: 'Stress "sick ↗" and "see a vet ↘".'
+      },
+      {
+        passageIdx: 1, title: '9/24 • Passage 2 (Lucky the Stray Dog - Line 1)', zh: '有一天，Ben 在公園裡發現一隻又餓又髒的小狗。',
+        text: 'One day, Ben finds a hungry and dirty puppy in the park.',
+        intonationHtml: '<span class="bg-amber-200 text-amber-950 font-black px-1.5 rounded">One day</span> <span class="text-rose-600 font-black">↗</span>, <span class="text-slate-400 font-black">|</span> Ben finds a <span class="bg-rose-200 text-rose-950 font-black px-1.5 rounded">hungry and dirty puppy</span> in the park <span class="text-sky-700 font-black">↘</span>.',
+        tip: 'Use a warm storytelling tone on "One day ↗".'
+      },
+      {
+        passageIdx: 1, title: '10/24 • Passage 2 (Lucky the Stray Dog - Line 2)', zh: 'Ben 和媽媽把小狗帶回家，給牠洗了一個溫水澡。',
+        text: 'Ben and Mum take the puppy home and give it a warm bath.',
+        intonationHtml: 'Ben and Mum <span class="bg-amber-200 text-amber-950 font-black px-1.5 rounded">take the puppy home</span> <span class="text-slate-400 font-black">|</span> and give it a <span class="bg-rose-200 text-rose-950 font-black px-1.5 rounded">warm bath</span> <span class="text-sky-700 font-black">↘</span>.',
+        tip: 'Stress "warm bath" at the end.'
+      },
+      {
+        passageIdx: 1, title: '11/24 • Passage 2 (Lucky the Stray Dog - Line 3)', zh: '他們給牠食物和牛奶，小狗非常開心。',
+        text: 'They give it some food and milk. The puppy is very happy.',
+        intonationHtml: 'They give it some <span class="bg-amber-200 text-amber-950 font-black px-1.5 rounded">food and milk</span> <span class="text-sky-700 font-black">↘</span>. <span class="text-slate-400 font-black">|</span> The puppy is <span class="bg-rose-200 text-rose-950 font-black px-1.5 rounded">VERY happy</span> <span class="text-sky-700 font-black">↘</span>.',
+        tip: 'Sound cheerful on "VERY happy".'
+      },
+      {
+        passageIdx: 1, title: '12/24 • Passage 2 (Lucky the Stray Dog - Line 4)', zh: 'Ben 替小狗取名為 Lucky，還幫牠買了一個藍色項圈。',
+        text: 'Ben names the puppy Lucky and buys it a blue collar.',
+        intonationHtml: 'Ben names the puppy <span class="bg-rose-200 text-rose-950 font-black px-1.5 rounded">Lucky</span> <span class="text-slate-400 font-black">|</span> and buys it a <span class="bg-amber-200 text-amber-950 font-black px-1.5 rounded">blue collar</span> <span class="text-sky-700 font-black">↘</span>.',
+        tip: 'Emphasize "Lucky" and "blue collar".'
+      },
+      {
+        passageIdx: 1, title: '13/24 • Passage 2 (Lucky the Stray Dog - Line 5)', zh: '現在 Lucky 每天都開心地搖尾巴！',
+        text: 'Now Lucky wags its tail happily every day!',
+        intonationHtml: '<span class="bg-amber-200 text-amber-950 font-black px-1.5 rounded">Now</span> Lucky <span class="bg-rose-200 text-rose-950 font-black px-1.5 rounded">wags its tail happily</span> every day <span class="text-rose-600 font-black">↗!</span>',
+        tip: 'End with an excited, happy tone!'
+      },
+      {
+        passageIdx: 2, title: '14/24 • Passage 3 (At the Pet Shop - Line 1)', zh: '星期六，Lily 和爸爸一起去寵物店。',
+        text: 'On Saturday, Lily goes to a pet shop with her dad.',
+        intonationHtml: '<span class="bg-amber-200 text-amber-950 font-black px-1.5 rounded">On Saturday</span> <span class="text-rose-600 font-black">↗</span>, <span class="text-slate-400 font-black">|</span> Lily goes to a <span class="bg-amber-200 text-amber-950 font-black px-1.5 rounded">pet shop</span> with her dad <span class="text-sky-700 font-black">↘</span>.',
+        tip: 'Pause slightly after "On Saturday ↗".'
+      },
+      {
+        passageIdx: 2, title: '15/24 • Passage 3 (At the Pet Shop - Line 2)', zh: '店裡有很多動物：小貓、兔子、烏龜和鸚鵡。',
+        text: 'There are many animals in the shop: kittens, rabbits, turtles and parrots.',
+        intonationHtml: 'There are <span class="bg-amber-200 text-amber-950 font-black px-1.5 rounded">many animals</span> in the shop: <span class="text-slate-400 font-black">|</span> <span class="bg-amber-200 text-amber-950 font-black px-1.5 rounded">kittens</span> <span class="text-rose-600 font-black">↗</span>, <span class="bg-amber-200 text-amber-950 font-black px-1.5 rounded">rabbits</span> <span class="text-rose-600 font-black">↗</span>, <span class="bg-amber-200 text-amber-950 font-black px-1.5 rounded">turtles</span> <span class="text-rose-600 font-black">↗</span> and <span class="bg-rose-200 text-rose-950 font-black px-1.5 rounded">parrots</span> <span class="text-sky-700 font-black">↘</span>.',
+        tip: 'Use rising intonation on each item in the list, and fall on the last item "parrots ↘".'
+      },
+      {
+        passageIdx: 2, title: '16/24 • Passage 3 (At the Pet Shop - Line 3)', zh: 'Lily 喜歡兩條橙色的金魚，爸爸買了一個大魚缸。',
+        text: 'Lily likes two orange goldfish. Dad buys a big fish tank.',
+        intonationHtml: 'Lily likes <span class="bg-rose-200 text-rose-950 font-black px-1.5 rounded">two orange goldfish</span> <span class="text-sky-700 font-black">↘</span>. <span class="text-slate-400 font-black">|</span> Dad buys a <span class="bg-amber-200 text-amber-950 font-black px-1.5 rounded">big fish tank</span> <span class="text-sky-700 font-black">↘</span>.',
+        tip: 'Stress "two orange goldfish" and "big fish tank".'
+      },
+      {
+        passageIdx: 2, title: '17/24 • Passage 3 (At the Pet Shop - Line 4)', zh: '店員說：「每天餵牠們一點魚糧，每星期換水。」',
+        text: 'The shopkeeper says, Feed them a little fish food every day and change the water every week.',
+        intonationHtml: 'The shopkeeper says, <span class="text-slate-400 font-black">|</span> <span class="bg-amber-200 text-amber-950 font-black px-1.5 rounded">Feed them</span> a little fish food every day <span class="text-rose-600 font-black">↗</span> <span class="text-slate-400 font-black">|</span> and <span class="bg-rose-200 text-rose-950 font-black px-1.5 rounded">change the water</span> every week <span class="text-sky-700 font-black">↘</span>.',
+        tip: 'Read the shopkeeper’s instructions clearly and helpfully.'
+      },
+      {
+        passageIdx: 2, title: '18/24 • Passage 3 (At the Pet Shop - Line 5)', zh: 'Lily 每天放學後都開心地看著金魚游泳。',
+        text: 'Lily watches her goldfish swim happily after school every day.',
+        intonationHtml: 'Lily watches her goldfish <span class="bg-rose-200 text-rose-950 font-black px-1.5 rounded">swim happily</span> after school every day <span class="text-sky-700 font-black">↘</span>.',
+        tip: 'Stress "swim happily" smoothly.'
+      },
+      {
+        passageIdx: 0, title: '19/24 • Q&A Practice 1 (What does Polly do?)', zh: 'Polly 每天早上做什麼？她餵她的小狗。',
+        text: 'What does Polly do every morning? She feeds her puppy.',
+        intonationHtml: '<span class="bg-amber-200 text-amber-950 font-black px-1.5 rounded">What</span> does Polly do every morning <span class="text-sky-700 font-black">↘?</span> <span class="text-slate-400 font-black">|</span> She <span class="bg-rose-200 text-rose-950 font-black px-1.5 rounded">feeds her puppy</span> <span class="text-sky-700 font-black">↘</span>.',
+        tip: 'Wh-questions fall at the end: "morning ↘?".'
+      },
+      {
+        passageIdx: 0, title: '20/24 • Q&A Practice 2 (How do you care for a rabbit?)', zh: '你怎樣照顧一隻兔子？我餵牠吃紅蘿蔔和幫牠梳毛。',
+        text: 'How do you care for a rabbit? I feed it carrots and brush its fur.',
+        intonationHtml: '<span class="bg-amber-200 text-amber-950 font-black px-1.5 rounded">How</span> do you care for a rabbit <span class="text-sky-700 font-black">↘?</span> <span class="text-slate-400 font-black">|</span> I <span class="bg-amber-200 text-amber-950 font-black px-1.5 rounded">feed it carrots</span> and <span class="bg-rose-200 text-rose-950 font-black px-1.5 rounded">brush its fur</span> <span class="text-sky-700 font-black">↘</span>.',
+        tip: 'Stress "feed it carrots" and "brush its fur".'
+      },
+      {
+        passageIdx: 1, title: '21/24 • Q&A Practice 3 (Does Tim clean the cage?)', zh: 'Tim 每星期清潔籠子嗎？是的，他有。',
+        text: 'Does Tim clean the cage every week? Yes, he does.',
+        intonationHtml: '<span class="bg-amber-200 text-amber-950 font-black px-1.5 rounded">Does</span> Tim clean the cage every week <span class="text-rose-600 font-black">↗?</span> <span class="text-slate-400 font-black">|</span> <span class="bg-rose-200 text-rose-950 font-black px-1.5 rounded">Yes</span>, he does <span class="text-sky-700 font-black">↘</span>.',
+        tip: 'Yes/No questions rise at the end: "every week ↗?".'
+      },
+      {
+        passageIdx: 1, title: '22/24 • Q&A Practice 4 (Pet Rules)', zh: '保持籠子清潔！不要給寵物吃糖果！',
+        text: 'Keep the cage clean! Do not give pets sweets!',
+        intonationHtml: '<span class="bg-amber-200 text-amber-950 font-black px-1.5 rounded">Keep</span> the cage <span class="bg-rose-200 text-rose-950 font-black px-1.5 rounded">CLEAN</span> <span class="text-rose-600 font-black">↗!</span> <span class="text-slate-400 font-black">|</span> <span class="bg-rose-200 text-rose-950 font-black px-1.5 rounded">Do NOT</span> give pets sweets <span class="text-rose-600 font-black">↗!</span>',
+        tip: 'Read rules clearly with strong emphasis!'
+      },
+      {
+        passageIdx: 2, title: '23/24 • Daily Care Practice 1', zh: '我有一隻小貓。我每天餵牠吃魚和陪牠玩。',
+        text: 'I have a kitten. I feed it fish and play with it every day.',
+        intonationHtml: 'I have a <span class="bg-amber-200 text-amber-950 font-black px-1.5 rounded">kitten</span> <span class="text-sky-700 font-black">↘</span>. <span class="text-slate-400 font-black">|</span> I <span class="bg-amber-200 text-amber-950 font-black px-1.5 rounded">feed it fish</span> and <span class="bg-rose-200 text-rose-950 font-black px-1.5 rounded">play with it</span> every day <span class="text-sky-700 font-black">↘</span>.',
+        tip: 'Read smoothly and warmly.'
+      },
+      {
+        passageIdx: 2, title: '24/24 • Daily Care Practice 2', zh: '我們愛我們的寵物，牠們是我們的好朋友！',
+        text: 'We love our pets. They are our good friends!',
+        intonationHtml: 'We <span class="bg-rose-200 text-rose-950 font-black px-1.5 rounded">love</span> our pets <span class="text-sky-700 font-black">↘</span>. <span class="text-slate-400 font-black">|</span> They are our <span class="bg-rose-200 text-rose-950 font-black px-1.5 rounded">good friends</span> <span class="text-rose-600 font-black">↗!</span>',
+        tip: 'Finish with a bright, cheerful voice!'
+      }
+    ];
+
+    // =========================================================================
+    // STAGE 2: UNSCRAMBLE SENTENCES (20 QUESTIONS)
+    // =========================================================================
+    const STAGE2_UNSCRAMBLE = [
+      { prompt: '1/20 • Rearrange the words:', zh: 'Polly 有一隻可愛的小狗。', words: ['Polly', 'has', 'a cute puppy', '.'], answer: 'Polly has a cute puppy .' },
+      { prompt: '2/20 • Rearrange the words:', zh: '她每天早上餵她的小狗。', words: ['She', 'feeds', 'her puppy', 'every morning', '.'], answer: 'She feeds her puppy every morning .' },
+      { prompt: '3/20 • Rearrange the words:', zh: '我們必須每天給寵物新鮮的水。', words: ['We', 'must give', 'our pets', 'fresh water', '.'], answer: 'We must give our pets fresh water .' },
+      { prompt: '4/20 • Rearrange the words:', zh: 'Tim 每星期清潔倉鼠籠。', words: ['Tim', 'cleans', 'his hamster cage', 'every week', '.'], answer: 'Tim cleans his hamster cage every week .' },
+      { prompt: '5/20 • Rearrange the words:', zh: 'Amy 每天幫她的白兔梳毛。', words: ['Amy', 'brushes', 'her white rabbit', 'every day', '.'], answer: 'Amy brushes her white rabbit every day .' },
+      { prompt: '6/20 • Rearrange the words:', zh: '不要餵寵物吃朱古力或糖果！', words: ['Do not', 'feed pets', 'chocolate', 'or sweets', '!'], answer: 'Do not feed pets chocolate or sweets !' },
+      { prompt: '7/20 • Rearrange the words:', zh: '當寵物生病時，帶牠去看獸醫。', words: ['When', 'a pet is sick,', 'take it', 'to see a vet', '.'], answer: 'When a pet is sick, take it to see a vet .' },
+      { prompt: '8/20 • Rearrange the words:', zh: '你怎樣照顧你的小狗？', words: ['How', 'do you', 'care for', 'your puppy', '?'], answer: 'How do you care for your puppy ?' },
+      { prompt: '9/20 • Rearrange the words:', zh: '我每天傍晚帶小狗去公園散步。', words: ['I', 'walk', 'my puppy', 'in the park', '.'], answer: 'I walk my puppy in the park .' },
+      { prompt: '10/20 • Rearrange the words:', zh: 'Polly 每天早上做什麼？', words: ['What', 'does', 'Polly', 'do every morning', '?'], answer: 'What does Polly do every morning ?' },
+      { prompt: '11/20 • Rearrange the words:', zh: 'Ben 在公園發現一隻飢餓的小狗。', words: ['Ben', 'finds', 'a hungry puppy', 'in the park', '.'], answer: 'Ben finds a hungry puppy in the park .' },
+      { prompt: '12/20 • Rearrange the words:', zh: '媽媽給小狗洗了一個溫水澡。', words: ['Mum', 'gives', 'the puppy', 'a warm bath', '.'], answer: 'Mum gives the puppy a warm bath .' },
+      { prompt: '13/20 • Rearrange the words:', zh: 'Ben 替小狗取名為 Lucky。', words: ['Ben', 'names', 'the puppy', 'Lucky', '.'], answer: 'Ben names the puppy Lucky .' },
+      { prompt: '14/20 • Rearrange the words:', zh: 'Lucky 每天都開心地搖尾巴！', words: ['Lucky', 'wags', 'its tail happily', 'every day', '!'], answer: 'Lucky wags its tail happily every day !' },
+      { prompt: '15/20 • Rearrange the words:', zh: '星期六 Lily 和爸爸去寵物店。', words: ['Lily', 'goes to', 'a pet shop', 'with her dad', '.'], answer: 'Lily goes to a pet shop with her dad .' },
+      { prompt: '16/20 • Rearrange the words:', zh: '爸爸買了一個大魚缸。', words: ['Dad', 'buys', 'a big', 'fish tank', '.'], answer: 'Dad buys a big fish tank .' },
+      { prompt: '17/20 • Rearrange the words:', zh: '每天餵牠們一點魚糧。', words: ['Feed', 'them', 'a little fish food', 'every day', '.'], answer: 'Feed them a little fish food every day .' },
+      { prompt: '18/20 • Rearrange the words:', zh: '每星期為金魚換水。', words: ['Change', 'the water', 'for the goldfish', 'every week', '.'], answer: 'Change the water for the goldfish every week .' },
+      { prompt: '19/20 • Rearrange the words:', zh: '抱小倉鼠時要溫柔。', words: ['Be', 'gentle', 'when you hold', 'a hamster', '.'], answer: 'Be gentle when you hold a hamster .' },
+      { prompt: '20/20 • Rearrange the words:', zh: '寵物是我們的好朋友！', words: ['Pets', 'are', 'our', 'good friends', '!'], answer: 'Pets are our good friends !' }
+    ];
+
+    // =========================================================================
+    // REFERENCE PASSAGES & STAGE 3: READING + T/F + SMART LONG Q (43 Qs)
+    // =========================================================================
+    const REFERENCE_PASSAGES = [
+      {
+        id: 'p1', title: 'Article 1: Caring for our pets (Lines 01–07)',
+        lines: [
+          { no: 'L01', en: 'Many children keep cute pets at home. We must take good care of our pets every day.', zh: '許多孩子家裡都養了可愛的寵物。我們必須每天好好照顧我們的寵物。' },
+          { no: 'L02', en: 'Polly has a puppy. She feeds it and gives it fresh water every morning.', zh: 'Polly 有一隻小狗。她每天早上餵牠和給牠新鮮的水。' },
+          { no: 'L03', en: 'After school, she walks her puppy in the park and plays ball with it.', zh: '放學後，她帶小狗去公園散步和玩球。' },
+          { no: 'L04', en: 'Tim has a little hamster. He cleans its cage every week.', zh: 'Tim 有一隻小倉鼠。他每星期清潔倉鼠籠。' },
+          { no: 'L05', en: 'Amy has a white rabbit. She brushes its fur every day.', zh: 'Amy 有一隻白兔。她每天幫兔子梳毛。' },
+          { no: 'L06', en: 'Do not feed pets chocolate or sweets! It is bad for them.', zh: '不要餵寵物吃朱古力或糖果！這對牠們有害。' },
+          { no: 'L07', en: 'When a pet is sick, we take it to see a vet.', zh: '當寵物生病時，我們要帶牠去看獸醫。' }
+        ]
+      },
+      {
+        id: 'p2', title: 'Text 1: Lucky the puppy (Lines 08–12)',
+        lines: [
+          { no: 'L08', en: 'One day, Ben finds a hungry and dirty puppy in the park.', zh: '有一天，Ben 在公園裡發現一隻又餓又髒的小狗。' },
+          { no: 'L09', en: 'Ben and Mum take the puppy home and give it a warm bath.', zh: 'Ben 和媽媽把小狗帶回家，給牠洗了一個溫水澡。' },
+          { no: 'L10', en: 'They give it some food and milk. The puppy is very happy.', zh: '他們給牠食物和牛奶，小狗非常開心。' },
+          { no: 'L11', en: 'Ben names the puppy Lucky and buys it a blue collar.', zh: 'Ben 替小狗取名為 Lucky，還幫牠買了一個藍色項圈。' },
+          { no: 'L12', en: 'Now Lucky wags its tail happily every day!', zh: '現在 Lucky 每天都開心地搖尾巴！' }
+        ]
+      },
+      {
+        id: 'p3', title: 'Text 2: At the pet shop (Lines 13–17)',
+        lines: [
+          { no: 'L13', en: 'On Saturday, Lily goes to a pet shop with her dad.', zh: '星期六，Lily 和爸爸一起去寵物店。' },
+          { no: 'L14', en: 'There are many animals in the shop: kittens, rabbits, turtles and parrots.', zh: '店裡有很多動物：小貓、兔子、烏龜和鸚鵡。' },
+          { no: 'L15', en: 'Lily likes two orange goldfish. Dad buys a big fish tank.', zh: 'Lily 喜歡兩條橙色的金魚，爸爸買了一個大魚缸。' },
+          { no: 'L16', en: 'The shopkeeper says, "Feed them a little fish food every day and change the water every week."', zh: '店員說：「每天餵牠們一點魚糧，每星期換水。」' },
+          { no: 'L17', en: 'Lily watches her goldfish swim happily after school every day.', zh: 'Lily 每天放學後都開心地看著金魚游泳。' }
+        ]
+      }
+    ];
+
+    const STAGE3_READING = [
+      { question: '1/43. What pet does Polly have?', zhQ: 'Polly 養了什麼寵物？', options: ['A puppy', 'A hamster', 'A white rabbit', 'Two goldfish'], answer: 'A puppy', explain: 'Line 02: Polly has a puppy.' },
+      { question: '2/43. When does Polly walk her puppy in the park?', zhQ: 'Polly 什麼時候帶小狗去公園散步？', options: ['After school', 'Every Sunday', 'At night', 'Before breakfast'], answer: 'After school', explain: 'Line 03: After school, she walks her puppy in the park.' },
+      { question: '3/43. How often does Tim clean his hamster’s cage?', zhQ: 'Tim 多久清潔一次倉鼠籠？', options: ['Every week', 'Every day', 'Every month', 'Every year'], answer: 'Every week', explain: 'Line 04: Tim has a little hamster. He cleans its cage every week.' },
+      { question: '4/43. What does Amy do for her white rabbit every day?', zhQ: 'Amy 每天為她的白兔做什麼？', options: ['She brushes its fur', 'She gives it a bath', 'She walks it in the park', 'She takes it to a vet'], answer: 'She brushes its fur', explain: 'Line 05: Amy has a white rabbit. She brushes its fur every day.' },
+      { question: '5/43. What food should we NOT feed pets?', zhQ: '我們不應該餵寵物吃什麼食物？', options: ['Chocolate or sweets', 'Fresh water', 'Carrots', 'Fish food'], answer: 'Chocolate or sweets', explain: 'Line 06: Do not feed pets chocolate or sweets! It is bad for them.' },
+      { question: '6/43. Who do we take a sick pet to see?', zhQ: '當寵物生病時，我們要帶牠去看誰？', options: ['A vet', 'A shopkeeper', 'A postman', 'A bus driver'], answer: 'A vet', explain: 'Line 07: When a pet is sick, we take it to see a vet.' },
+      { question: '7/43. Where does Ben find the hungry puppy?', zhQ: 'Ben 在哪裡發現飢餓的小狗？', options: ['In the park', 'At a pet shop', 'On a beach', 'At school'], answer: 'In the park', explain: 'Line 08: One day, Ben finds a hungry and dirty puppy in the park.' },
+      { question: '8/43. What do Ben and Mum give the puppy first at home?', zhQ: '回到家後，Ben 和媽媽先給小狗什麼？', options: ['A warm bath', 'A blue collar', 'A fish tank', 'A carrot'], answer: 'A warm bath', explain: 'Line 09: Ben and Mum take the puppy home and give it a warm bath.' },
+      { question: '9/43. What does Ben name the puppy?', zhQ: 'Ben 替小狗取了什麼名字？', options: ['Lucky', 'Mochi', 'Cookie', 'Coco'], answer: 'Lucky', explain: 'Line 11: Ben names the puppy Lucky.' },
+      { question: '10/43. What colour is Lucky’s new collar?', zhQ: 'Lucky 的新項圈是什麼顏色的？', options: ['Blue', 'Red', 'Yellow', 'Green'], answer: 'Blue', explain: 'Line 11: Ben names the puppy Lucky and buys it a blue collar.' },
+      { question: '11/43. How does Lucky show it is happy now?', zhQ: 'Lucky 現在怎樣表現牠很開心？', options: ['It wags its tail happily', 'It barks loudly', 'It climbs a tree', 'It sleeps all day'], answer: 'It wags its tail happily', explain: 'Line 12: Now Lucky wags its tail happily every day!' },
+      { question: '12/43. Who goes to the pet shop with Lily?', zhQ: '誰和 Lily 一起去寵物店？', options: ['Her dad', 'Her mum', 'Ben', 'Polly'], answer: 'Her dad', explain: 'Line 13: On Saturday, Lily goes to a pet shop with her dad.' },
+      { question: '13/43. When does Lily go to the pet shop?', zhQ: 'Lily 星期幾去寵物店？', options: ['On Saturday', 'On Monday', 'On Wednesday', 'On Friday'], answer: 'On Saturday', explain: 'Line 13: On Saturday, Lily goes to a pet shop.' },
+      { question: '14/43. Which animals are in the pet shop in Line 14?', zhQ: '第 14 行提到寵物店裡有哪些動物？', options: ['Kittens, rabbits, turtles and parrots', 'Lions and tigers', 'Pandas and koalas', 'Sharks and whales'], answer: 'Kittens, rabbits, turtles and parrots', explain: 'Line 14: kittens, rabbits, turtles and parrots.' },
+      { question: '15/43. What pets does Lily like at the pet shop?', zhQ: 'Lily 在寵物店喜歡什麼寵物？', options: ['Two orange goldfish', 'Two white rabbits', 'Three little hamsters', 'A talking parrot'], answer: 'Two orange goldfish', explain: 'Line 15: Lily likes two orange goldfish.' },
+      { question: '16/43. What does Dad buy for Lily’s goldfish?', zhQ: '爸爸為 Lily 的金魚買了什麼？', options: ['A big fish tank', 'A blue collar', 'A hamster cage', 'A warm basket'], answer: 'A big fish tank', explain: 'Line 15: Dad buys a big fish tank.' },
+      { question: '17/43. How often should Lily feed her goldfish?', zhQ: 'Lily 應該多久餵一次金魚？', options: ['Every day', 'Once a month', 'Once a year', 'Every hour'], answer: 'Every day', explain: 'Line 16: Feed them a little fish food every day.' },
+      { question: '18/43. How often should Lily change the water in the fish tank?', zhQ: 'Lily 應該多久為魚缸換一次水？', options: ['Every week', 'Every day', 'Every ten minutes', 'Never'], answer: 'Every week', explain: 'Line 16: and change the water every week.' },
+      { question: '19/43. When does Lily watch her goldfish swim?', zhQ: 'Lily 什麼時候看金魚游泳？', options: ['After school every day', 'At midnight', 'Only on Sundays', 'In the morning'], answer: 'After school every day', explain: 'Line 17: Lily watches her goldfish swim happily after school every day.' },
+      { question: '20/43. Why is chocolate bad for pets?', zhQ: '為什麼朱古力對寵物不好？', options: ['It makes pets sick / is bad for them', 'It is too cold', 'It is too big', 'It is blue'], answer: 'It makes pets sick / is bad for them', explain: 'Line 06: Do not feed pets chocolate or sweets! It is bad for them.' },
+      { type: 'tf', question: '21/43 (True / False). Polly feeds her puppy every morning.', zhQ: '判斷是非：Polly 每天早上餵她的小狗。', options: ['True', 'False'], answer: 'True', explain: 'Line 02: She feeds it and gives it fresh water every morning.' },
+      { type: 'tf', question: '22/43 (True / False). Tim cleans his hamster’s cage once a year.', zhQ: '判斷是非：Tim 每年清潔一次倉鼠籠。', options: ['True', 'False'], answer: 'False', explain: 'Line 04: He cleans its cage every week.' },
+      { type: 'tf', question: '23/43 (True / False). Amy has a white rabbit and brushes its fur every day.', zhQ: '判斷是非：Amy 有一隻白兔，每天幫牠梳毛。', options: ['True', 'False'], answer: 'True', explain: 'Line 05: Amy has a white rabbit. She brushes its fur every day.' },
+      { type: 'tf', question: '24/43 (True / False). Sweets and chocolate are healthy treats for puppies.', zhQ: '判斷是非：糖果和朱古力是小狗的健康零食。', options: ['True', 'False'], answer: 'False', explain: 'Line 06: Do not feed pets chocolate or sweets! It is bad for them.' },
+      { type: 'tf', question: '25/43 (True / False). Ben finds a clean puppy at the beach.', zhQ: '判斷是非：Ben 在沙灘上發現一隻乾淨的小狗。', options: ['True', 'False'], answer: 'False', explain: 'Line 08: Ben finds a hungry and dirty puppy in the park.' },
+      { type: 'tf', question: '26/43 (True / False). Ben and Mum give the puppy a warm bath, food and milk.', zhQ: '判斷是非：Ben 和媽媽給小狗洗溫水澡，並餵牠食物和牛奶。', options: ['True', 'False'], answer: 'True', explain: 'Line 09–10: give it a warm bath... give it some food and milk.' },
+      { type: 'tf', question: '27/43 (True / False). Ben buys Lucky a red collar.', zhQ: '判斷是非：Ben 幫 Lucky 買了一個紅色項圈。', options: ['True', 'False'], answer: 'False', explain: 'Line 11: buys it a blue collar.' },
+      { type: 'tf', question: '28/43 (True / False). Lily goes to the pet shop with her dad on Saturday.', zhQ: '判斷是非：Lily 星期六和爸爸一起去寵物店。', options: ['True', 'False'], answer: 'True', explain: 'Line 13: On Saturday, Lily goes to a pet shop with her dad.' },
+      { type: 'tf', question: '29/43 (True / False). Lily buys three green turtles at the pet shop.', zhQ: '判斷是非：Lily 在寵物店買了三隻綠烏龜。', options: ['True', 'False'], answer: 'False', explain: 'Line 15: Lily likes two orange goldfish.' },
+      { type: 'tf', question: '30/43 (True / False). The shopkeeper tells Lily to feed the goldfish a lot of chocolate.', zhQ: '判斷是非：店員叫 Lily 餵金魚吃很多朱古力。', options: ['True', 'False'], answer: 'False', explain: 'Line 16: Feed them a little fish food every day.' },
+      { type: 'tf', question: '31/43 (True / False). Lily should change the goldfish water every week.', zhQ: '判斷是非：Lily 應該每星期為金魚換水。', options: ['True', 'False'], answer: 'True', explain: 'Line 16: and change the water every week.' },
+      { type: 'tf', question: '32/43 (True / False). When a pet is sick, we take it to see a vet.', zhQ: '判斷是非：當寵物生病時，我們要帶牠去看獸醫。', options: ['True', 'False'], answer: 'True', explain: 'Line 07: When a pet is sick, we take it to see a vet.' },
+      { type: 'tf', question: '33/43 (True / False). Polly walks her puppy in the park after school.', zhQ: '判斷是非：Polly 放學後帶小狗去公園散步。', options: ['True', 'False'], answer: 'True', explain: 'Line 03: After school, she walks her puppy in the park.' },
+      { type: 'tf', question: '34/43 (True / False). Lucky is sad and hides under the bed every day.', zhQ: '判斷是非：Lucky 每天都很傷心並躲在床底下。', options: ['True', 'False'], answer: 'False', explain: 'Line 12: Now Lucky wags its tail happily every day!' },
+      { type: 'tf', question: '35/43 (True / False). Dad buys a big fish tank for Lily’s goldfish.', zhQ: '判斷是非：爸爸為 Lily 的金魚買了一個大魚缸。', options: ['True', 'False'], answer: 'True', explain: 'Line 15: Dad buys a big fish tank.' },
+      { type: 'tf', question: '36/43 (True / False). Tim has a white rabbit.', zhQ: '判斷是非：Tim 養了一隻白兔。', options: ['True', 'False'], answer: 'False', explain: 'Line 04–05: Tim has a little hamster; Amy has a white rabbit.' },
+      { type: 'tf', question: '37/43 (True / False). There are kittens, rabbits, turtles and parrots in the pet shop.', zhQ: '判斷是非：寵物店裡有小貓、兔子、烏龜和鸚鵡。', options: ['True', 'False'], answer: 'True', explain: 'Line 14: kittens, rabbits, turtles and parrots.' },
+      { type: 'tf', question: '38/43 (True / False). Polly plays ball with her puppy in the park.', zhQ: '判斷是非：Polly 在公園裡和小狗玩球。', options: ['True', 'False'], answer: 'True', explain: 'Line 03: walks her puppy in the park and plays ball with it.' },
+      { type: 'tf', question: '39/43 (True / False). We only need to care for our pets once a month.', zhQ: '判斷是非：我們每個月只需要照顧寵物一次。', options: ['True', 'False'], answer: 'False', explain: 'Line 01: We must take good care of our pets every day.' },
+      { type: 'tf', question: '40/43 (True / False). Lily watches her goldfish swim happily after school.', zhQ: '判斷是非：Lily 放學後開心地看著金魚游泳。', options: ['True', 'False'], answer: 'True', explain: 'Line 17: Lily watches her goldfish swim happily after school every day.' },
+
+      // Long Questions with Smart Diagnostic Checker (Q41–Q43)
+      {
+        type: 'long',
+        passageTag: '🐶 Article 1: Caring for our pets (1/3)',
+        question: '41/43 (Long Question). How does Polly care for her puppy every morning and after school?',
+        zhQ: '長問答：Polly 每天早上和放學後怎樣照顧她的小狗？',
+        modelAnswer: 'Polly feeds her puppy and gives it fresh water every morning, and she walks it in the park and plays ball with it after school.',
+        altAnswer: 'Every morning she feeds it and gives it fresh water. After school she walks it in the park and plays ball with it.',
+        howToAnswerEn: 'Step 1: Find morning care in Line 02 ("feeds it and gives it fresh water") and afternoon care in Line 03 ("walks her puppy in the park and plays ball"). Step 2: Keep "-s" on verbs ("feeds", "gives", "walks", "plays").',
+        howToAnswerZh: '【三步教點答】① 搵早上照顧：第 2 行搵到 feeds it and gives it fresh water（餵牠同畀新鮮水）。② 搵放學後照顧：第 3 行搵到 walks her puppy in the park and plays ball（帶牠去公園散步同玩球）。③ 寫成完整句子！'
+      },
+      {
+        type: 'long',
+        passageTag: '🛁 Text 1: Lucky the puppy (2/3)',
+        question: '42/43 (Long Question). How do Ben and Mum help the hungry and dirty puppy in Text 1?',
+        zhQ: '長問答：在課文一中，Ben 和媽媽怎樣幫助那隻又餓又髒的小狗？',
+        modelAnswer: 'Ben and Mum take the puppy home, give it a warm bath, and give it some food and milk.',
+        altAnswer: 'They take it home, give it a warm bath, and feed it some food and milk.',
+        howToAnswerEn: 'Step 1: Check Lines 09–10 ("take the puppy home", "give it a warm bath", "give it some food and milk"). Step 2: Write a complete sentence starting with "Ben and Mum...".',
+        howToAnswerZh: '【三步教點答】① 搵線索：第 9–10 行搵到 take the puppy home（帶小狗回家）、give it a warm bath（洗溫水澡）同 give it some food and milk（餵食物同牛奶）。② 串連成完整句子！'
+      },
+      {
+        type: 'long',
+        passageTag: '🐠 Text 2: At the pet shop (3/3)',
+        question: '43/43 (Long Question). What does the shopkeeper tell Lily to do to care for her goldfish?',
+        zhQ: '長問答：店員告訴 Lily 要怎樣照顧她的金魚？',
+        modelAnswer: 'The shopkeeper tells Lily to feed the goldfish a little fish food every day and change the water every week.',
+        altAnswer: 'Lily must feed them a little fish food every day and change the water every week.',
+        howToAnswerEn: 'Step 1: Look at Line 16 ("Feed them a little fish food every day and change the water every week."). Step 2: Write a complete sentence with both actions.',
+        howToAnswerZh: '【三步教點答】① 搵兩件事：第 16 行搵到 feed them a little fish food every day（每天餵一點魚糧）同 change the water every week（每星期換水）。② 寫成完整句子就滿分！'
+      }
+    ];
+
+    // =========================================================================
+    // STAGE 4: PROOFREADING DETECTIVE (20 QUESTIONS)
+    // =========================================================================
+    const STAGE4_PROOFREADING = [
+      { sentence: '1/20. Polly feed her puppy every morning.', wrongWord: 'feed', correctWord: 'feeds', choices: ['feeds', 'feeding', 'fed', 'to feed'], hint: 'Polly = She (singular), add "s" -> feeds! 第三人稱單數動詞要加 s！', explain: 'Correct: Polly feeds her puppy every morning.' },
+      { sentence: '2/20. Tim clean his hamster cage every week.', wrongWord: 'clean', correctWord: 'cleans', choices: ['cleans', 'cleaning', 'cleaned', 'to clean'], hint: 'Tim = He, add "s" -> cleans! 第三人稱單數動詞要加 s！', explain: 'Correct: Tim cleans his hamster cage every week.' },
+      { sentence: '3/20. Amy brush her white rabbit every day.', wrongWord: 'brush', correctWord: 'brushes', choices: ['brushes', 'brushing', 'brushed', 'to brush'], hint: 'brush -> brushes (add -es after sh)! sh 結尾動詞加 es！', explain: 'Correct: Amy brushes her white rabbit every day.' },
+      { sentence: '4/20. Do not feeds pets chocolate or sweets!', wrongWord: 'feeds', correctWord: 'feed', choices: ['feed', 'feeding', 'fed', 'to feed'], hint: 'Use base verb "feed" after "Do not"! Do not 後面要用原形動詞 feed！', explain: 'Correct: Do not feed pets chocolate or sweets!' },
+      { sentence: '5/20. How does you care for your puppy?', wrongWord: 'does', correctWord: 'do', choices: ['do', 'is', 'are', 'has'], hint: 'Use "do" with "you"! 主語是 you，助動詞用 do！', explain: 'Correct: How do you care for your puppy?' },
+      { sentence: '6/20. What do Polly do every morning?', wrongWord: 'do', correctWord: 'does', choices: ['does', 'is', 'are', 'doing'], hint: 'Polly = She (singular), use "does"! 單數主語助動詞用 does！', explain: 'Correct: What does Polly do every morning?' },
+      { sentence: '7/20. She walks her puppy on the park.', wrongWord: 'on', correctWord: 'in', choices: ['in', 'at', 'by', 'to'], hint: 'Use "in the park"! 「在公園裡」介詞用 in！', explain: 'Correct: She walks her puppy in the park.' },
+      { sentence: '8/20. Ben find a hungry puppy in the park.', wrongWord: 'find', correctWord: 'finds', choices: ['finds', 'finding', 'found', 'to find'], hint: 'Ben = He, add "s" -> finds! 第三人稱單數動詞加 s！', explain: 'Correct: Ben finds a hungry puppy in the park.' },
+      { sentence: '9/20. They gives the puppy some food and milk.', wrongWord: 'gives', correctWord: 'give', choices: ['give', 'giving', 'gave', 'to give'], hint: 'They (plural) + give! They 是眾數，動詞用原形 give！', explain: 'Correct: They give the puppy some food and milk.' },
+      { sentence: '10/20. Lucky wag its tail happily every day.', wrongWord: 'wag', correctWord: 'wags', choices: ['wags', 'wagging', 'wagged', 'to wag'], hint: 'Lucky = It, add "s" -> wags! 第三人稱單數動詞加 s！', explain: 'Correct: Lucky wags its tail happily every day.' },
+      { sentence: '11/20. Lily go to a pet shop on Saturday.', wrongWord: 'go', correctWord: 'goes', choices: ['goes', 'going', 'went', 'to go'], hint: 'Lily = She -> goes! 第三人稱單數動詞用 goes！', explain: 'Correct: Lily goes to a pet shop on Saturday.' },
+      { sentence: '12/20. There is many animals in the pet shop.', wrongWord: 'is', correctWord: 'are', choices: ['are', 'am', 'was', 'be'], hint: 'many animals = plural, use "are"! 眾數名詞用 There are！', explain: 'Correct: There are many animals in the pet shop.' },
+      { sentence: '13/20. Lily likes two orange goldfishs.', wrongWord: 'goldfishs', correctWord: 'goldfish', choices: ['goldfish', 'goldfishes', 'fishs', 'a goldfish'], hint: 'Plural of goldfish is "goldfish"! goldfish 單複數同形！', explain: 'Correct: Lily likes two orange goldfish.' },
+      { sentence: '14/20. Dad buy a big fish tank.', wrongWord: 'buy', correctWord: 'buys', choices: ['buys', 'buying', 'bought', 'to buy'], hint: 'Dad = He -> buys! 第三人稱單數動詞加 s！', explain: 'Correct: Dad buys a big fish tank.' },
+      { sentence: '15/20. Lily watch her goldfish swim every day.', wrongWord: 'watch', correctWord: 'watches', choices: ['watches', 'watching', 'watched', 'to watch'], hint: 'watch -> watches (add -es after ch)! ch 結尾動詞加 es！', explain: 'Correct: Lily watches her goldfish swim every day.' },
+      { sentence: '16/20. How does Tim cares for his hamster?', wrongWord: 'cares', correctWord: 'care', choices: ['care', 'caring', 'cared', 'to care'], hint: 'Base verb "care" after "does"! 前面已有 does，後面動詞還原為 care！', explain: 'Correct: How does Tim care for his hamster?' },
+      { sentence: '17/20. We must takes good care of our pets.', wrongWord: 'takes', correctWord: 'take', choices: ['take', 'taking', 'took', 'to take'], hint: 'Base verb "take" after "must"! 情態動詞 must 後面用原形 take！', explain: 'Correct: We must take good care of our pets.' },
+      { sentence: '18/20. A rabbit have two long ears.', wrongWord: 'have', correctWord: 'has', choices: ['has', 'having', 'had', 'is'], hint: 'A rabbit = It -> has! 單數主語用 has！', explain: 'Correct: A rabbit has two long ears.' },
+      { sentence: '19/20. Give the dog some waters to drink.', wrongWord: 'waters', correctWord: 'water', choices: ['water', 'a water', 'watering', 'watered'], hint: 'water is uncountable -> water! water 是不可數名詞，不能加 s！', explain: 'Correct: Give the dog some water to drink.' },
+      { sentence: '20/20. She play ball with her puppy after school.', wrongWord: 'play', correctWord: 'plays', choices: ['plays', 'playing', 'played', 'to play'], hint: 'She + plays! 第三人稱單數動詞加 s！', explain: 'Correct: She plays ball with her puppy after school.' }
+    ];
+
+    // =========================================================================
+    // STAGE 5: GRAMMAR (20 QUESTIONS)
+    // =========================================================================
+    const STAGE5_GRAMMAR = [
+      { prompt: '1/20. Polly ______ her puppy every morning.', zh: 'Polly 是第三人稱單數（She），動詞加 s → feeds。', options: ['feeds', 'feed', 'feeding', 'are feed'], answer: 'feeds', explain: 'Polly feeds her puppy every morning.' },
+      { prompt: '2/20. Amy ______ her white rabbit’s fur every day.', zh: 'brush 以 sh 結尾，第三人稱單數加 es → brushes。', options: ['brushes', 'brush', 'brushs', 'brushing'], answer: 'brushes', explain: 'Amy brushes her white rabbit’s fur every day.' },
+      { prompt: '3/20. We must ______ good care of our pets.', zh: 'must 後面要用原形動詞 take。', options: ['take', 'takes', 'taking', 'took'], answer: 'take', explain: 'must + 原形動詞 take。' },
+      { prompt: '4/20. ______ not feed pets chocolate or sweets!', zh: '祈使句否定句開頭用 Do not。', options: ['Do', 'Does', 'Is', 'Are'], answer: 'Do', explain: 'Do not feed pets chocolate or sweets!' },
+      { prompt: '5/20. How ______ Tim care for his hamster? — He cleans its cage.', zh: 'Tim 是第三人稱單數（He），助動詞用 does。', options: ['does', 'do', 'is', 'are'], answer: 'does', explain: 'How does Tim care for his hamster?' },
+      { prompt: '6/20. How ______ you care for your cat? — I feed it fish.', zh: '主語是 you，助動詞用 do。', options: ['do', 'does', 'is', 'has'], answer: 'do', explain: 'How do you care for your cat?' },
+      { prompt: '7/20. There ______ many cute animals in the pet shop.', zh: 'many cute animals 是眾數，用 There are。', options: ['are', 'is', 'am', 'be'], answer: 'are', explain: '眾數名詞前用 There are。' },
+      { prompt: '8/20. Lily likes two orange ______ .', zh: 'goldfish 單複數同形，兩條金魚寫作 two orange goldfish。', options: ['goldfish', 'goldfishs', 'a goldfish', 'fishs'], answer: 'goldfish', explain: 'two orange goldfish（單複數同形）。' },
+      { prompt: '9/20. Ben and Mum ______ the hungry puppy a warm bath.', zh: 'Ben and Mum 是兩個人（They 眾數），動詞用原形 give。', options: ['give', 'gives', 'giving', 'is giving'], answer: 'give', explain: '眾數主語用原形動詞 give。' },
+      { prompt: '10/20. Lily ______ her goldfish swim happily after school.', zh: 'watch 以 ch 結尾，第三人稱單數加 es → watches。', options: ['watches', 'watch', 'watchs', 'watching'], answer: 'watches', explain: 'Lily watches her goldfish swim happily.' },
+      { prompt: '11/20. She walks her puppy ______ the park every evening.', zh: '「在公園裡」用介詞 in → in the park。', options: ['in', 'on', 'at', 'by'], answer: 'in', explain: 'in the park（在公園裡）。' },
+      { prompt: '12/20. Lily goes to the pet shop ______ Saturday.', zh: '星期幾前面要用介詞 on → on Saturday。', options: ['on', 'in', 'at', 'by'], answer: 'on', explain: '星期名稱前用 on → on Saturday。' },
+      { prompt: '13/20. A turtle ______ a hard shell on its back.', zh: 'A turtle 是單數，用 has。', options: ['has', 'have', 'having', 'are'], answer: 'has', explain: '單數主語用 has。' },
+      { prompt: '14/20. Rabbits ______ long ears and soft fur.', zh: 'Rabbits 是眾數，用 have。', options: ['have', 'has', 'having', 'is'], answer: 'have', explain: '眾數主語用 have。' },
+      { prompt: '15/20. Give the kitten some fresh ______ to drink.', zh: 'water 不可數，直接寫 water。', options: ['water', 'waters', 'a water', 'watering'], answer: 'water', explain: 'some fresh water。' },
+      { prompt: '16/20. ______ the hamster cage clean every week!', zh: '祈使句開頭用原形動詞 Keep。', options: ['Keep', 'Keeps', 'Keeping', 'Kept'], answer: 'Keep', explain: 'Keep the hamster cage clean!' },
+      { prompt: '17/20. When a pet ______ sick, take it to see a vet.', zh: 'a pet 是單數，be 動詞用 is。', options: ['is', 'are', 'am', 'be'], answer: 'is', explain: 'When a pet is sick...' },
+      { prompt: '18/20. Lucky wags ______ tail happily every day.', zh: '小狗（it）的尾巴，所有格代名詞用 its。', options: ['its', "it's", 'his', 'their'], answer: 'its', explain: 'its tail（牠的尾巴）。' },
+      { prompt: '19/20. Polly feeds ______ puppy every morning.', zh: 'Polly 是女孩（She），她的所有格代名詞用 her。', options: ['her', 'his', 'its', 'their'], answer: 'her', explain: 'her puppy（她的小狗）。' },
+      { prompt: '20/20. Tim cleans ______ hamster’s cage every week.', zh: 'Tim 是男孩（He），他的所有格代名詞用 his。', options: ['his', 'her', 'its', 'our'], answer: 'his', explain: 'his hamster’s cage（他的倉鼠籠）。' }
+    ];
+
+    // =========================================================================
+    // STAGE 6: TENSES DETECTIVE — PRESENT TENSES ONLY (NO PAST TENSE • 20 Qs)
+    // =========================================================================
+    const STAGE6_TENSES = [
+      { story: '1/20. <span class="bg-amber-200 text-amber-950 px-1.5 py-0.5 rounded font-black">Look!</span> Polly ______ (feed) her cute puppy <span class="bg-amber-200 text-amber-950 px-1.5 py-0.5 rounded font-black">now</span>.', zh: 'Look! 和 now 表示現在正在餵飼，用現在進行式 is feeding。', options: ['is feeding', 'feeds', 'feed', 'are feeding'], answer: 'is feeding', explain: 'Look! 和 now 表示正在進行 → is feeding。' },
+      { story: '2/20. <span class="bg-amber-200 text-amber-950 px-1.5 py-0.5 rounded font-black">Every morning</span>, Polly ______ (give) her puppy fresh water.', zh: 'Every morning 表示日常習慣，Polly 是單數 → gives。', options: ['gives', 'is giving', 'give', 'are giving'], answer: 'gives', explain: 'Every morning 表示習慣，Polly 是單數 → gives。' },
+      { story: '3/20. <span class="bg-amber-200 text-amber-950 px-1.5 py-0.5 rounded font-black">Every week</span>, Tim ______ (clean) his hamster’s cage.', zh: 'Every week 表示每週習慣，Tim 是單數 → cleans。', options: ['cleans', 'is cleaning', 'clean', 'are cleaning'], answer: 'cleans', explain: 'Every week 表示習慣，Tim 是單數 → cleans。' },
+      { story: '4/20. <span class="bg-amber-200 text-amber-950 px-1.5 py-0.5 rounded font-black">Look!</span> Amy ______ (brush) her white rabbit <span class="bg-amber-200 text-amber-950 px-1.5 py-0.5 rounded font-black">right now</span>.', zh: 'Look! 和 right now 表示此刻正在梳毛，用現在進行式 is brushing。', options: ['is brushing', 'brushes', 'brush', 'are brushing'], answer: 'is brushing', explain: 'Look! 與 right now 表示正在進行 → is brushing。' },
+      { story: '5/20. Lucky <span class="bg-amber-200 text-amber-950 px-1.5 py-0.5 rounded font-black">always</span> ______ (wag) its tail happily when Ben comes home.', zh: 'always 表示日常習慣，Lucky 是單數 → wags。', options: ['wags', 'is wagging', 'wag', 'are wagging'], answer: 'wags', explain: 'always 表示習慣，Lucky 是單數 → wags。' },
+      { story: '6/20. <span class="bg-amber-200 text-amber-950 px-1.5 py-0.5 rounded font-black">Listen!</span> The colourful parrot ______ (talk) in its cage <span class="bg-amber-200 text-amber-950 px-1.5 py-0.5 rounded font-black">now</span>!', zh: 'Listen! 和 now 表示鸚鵡現在正在說話，用 is talking。', options: ['is talking', 'talks', 'talk', 'are talking'], answer: 'is talking', explain: 'Listen! 與 now 表示正在進行 → is talking。' },
+      { story: '7/20. <span class="bg-amber-200 text-amber-950 px-1.5 py-0.5 rounded font-black">Every afternoon</span>, Lily ______ (watch) her goldfish swim.', zh: 'Every afternoon 表示每天習慣，Lily 是單數 → watches。', options: ['watches', 'is watching', 'watch', 'are watching'], answer: 'watches', explain: 'Every afternoon 表示習慣，Lily 是單數 → watches。' },
+      { story: '8/20. <span class="bg-amber-200 text-amber-950 px-1.5 py-0.5 rounded font-black">Look!</span> The two orange goldfish ______ (swim) in the tank <span class="bg-amber-200 text-amber-950 px-1.5 py-0.5 rounded font-black">at the moment</span>.', zh: 'Look! 和 at the moment 表示正在游泳，two goldfish 是眾數 → are swimming。', options: ['are swimming', 'is swimming', 'swims', 'swim'], answer: 'are swimming', explain: 'two goldfish 是眾數，現在進行式用 are swimming。' },
+      { story: '9/20. Ben and Mum <span class="bg-amber-200 text-amber-950 px-1.5 py-0.5 rounded font-black">usually</span> ______ (walk) Lucky in the park.', zh: 'usually 表示習慣，Ben and Mum 是兩個人（眾數）→ walk。', options: ['walk', 'walks', 'are walking', 'is walking'], answer: 'walk', explain: 'usually 表示習慣，眾數主語用原形 walk。' },
+      { story: '10/20. <span class="bg-amber-200 text-amber-950 px-1.5 py-0.5 rounded font-black">Be quiet!</span> The little kitten ______ (sleep) in its basket <span class="bg-amber-200 text-amber-950 px-1.5 py-0.5 rounded font-black">now</span>.', zh: 'Be quiet! 和 now 表示小貓正在睡覺，用 is sleeping。', options: ['is sleeping', 'sleeps', 'sleep', 'are sleeping'], answer: 'is sleeping', explain: 'now 表示正在進行，kitten 是單數 → is sleeping。' },
+      { story: '11/20. <span class="bg-amber-200 text-amber-950 px-1.5 py-0.5 rounded font-black">Look!</span> The puppies ______ (play) with a red ball <span class="bg-amber-200 text-amber-950 px-1.5 py-0.5 rounded font-black">now</span>.', zh: 'Look! 和 now 表示小狗們正在玩球，puppies 是眾數 → are playing。', options: ['are playing', 'is playing', 'plays', 'play'], answer: 'are playing', explain: 'puppies 是眾數，現在進行式用 are playing。' },
+      { story: '12/20. My white rabbit ______ (eat) fresh carrots <span class="bg-amber-200 text-amber-950 px-1.5 py-0.5 rounded font-black">every day</span>.', zh: 'every day 表示習慣，rabbit 是單數 → eats。', options: ['eats', 'is eating', 'eat', 'are eating'], answer: 'eats', explain: 'every day 表示習慣，rabbit 是單數 → eats。' },
+      { story: '13/20. <span class="bg-amber-200 text-amber-950 px-1.5 py-0.5 rounded font-black">Look!</span> I ______ (clean) the fish tank with my dad <span class="bg-amber-200 text-amber-950 px-1.5 py-0.5 rounded font-black">now</span>.', zh: 'Look! 和 now 表示現在正在清潔，主語是 I → am cleaning。', options: ['am cleaning', 'is cleaning', 'clean', 'cleans'], answer: 'am cleaning', explain: 'I + am + V-ing → I am cleaning。' },
+      { story: '14/20. <span class="bg-amber-200 text-amber-950 px-1.5 py-0.5 rounded font-black">Every Sunday</span>, we ______ (give) our dog a warm bath.', zh: 'Every Sunday 表示習慣，we 是眾數 → give。', options: ['give', 'gives', 'are giving', 'is giving'], answer: 'give', explain: 'Every Sunday 表示習慣，we + 原形 give。' },
+      { story: '15/20. <span class="bg-amber-200 text-amber-950 px-1.5 py-0.5 rounded font-black">Look!</span> The hamster ______ (run) on its wheel <span class="bg-amber-200 text-amber-950 px-1.5 py-0.5 rounded font-black">right now</span>!', zh: 'Look! 和 right now 表示此刻正在跑，用 is running。', options: ['is running', 'runs', 'run', 'are running'], answer: 'is running', explain: 'Look! 與 right now 表示正在進行 → is running。' },
+      { story: '16/20. Cats <span class="bg-amber-200 text-amber-950 px-1.5 py-0.5 rounded font-black">often</span> ______ (drink) milk and eat fish.', zh: 'often 表示一般事實習慣，Cats 是眾數 → drink。', options: ['drink', 'drinks', 'are drinking', 'is drinking'], answer: 'drink', explain: 'Cats 是眾數，一般現在式用原形 drink。' },
+      { story: '17/20. <span class="bg-amber-200 text-amber-950 px-1.5 py-0.5 rounded font-black">Look!</span> The vet ______ (check) the sick puppy <span class="bg-amber-200 text-amber-950 px-1.5 py-0.5 rounded font-black">now</span>.', zh: 'Look! 和 now 表示獸醫正在檢查，用 is checking。', options: ['is checking', 'checks', 'check', 'are checking'], answer: 'is checking', explain: 'vet 是單數，現在進行式用 is checking。' },
+      { story: '18/20. <span class="bg-amber-200 text-amber-950 px-1.5 py-0.5 rounded font-black">Every evening</span>, Dad ______ (take) our dog for a walk.', zh: 'Every evening 表示每天習慣，Dad 是單數 → takes。', options: ['takes', 'is taking', 'take', 'are taking'], answer: 'takes', explain: 'Every evening 表示習慣，Dad 是單數 → takes。' },
+      { story: '19/20. <span class="bg-amber-200 text-amber-950 px-1.5 py-0.5 rounded font-black">Look!</span> The children ______ (hold) the baby rabbits gently <span class="bg-amber-200 text-amber-950 px-1.5 py-0.5 rounded font-black">at the moment</span>.', zh: 'Look! 和 at the moment 表示正在抱著，children 是眾數 → are holding。', options: ['are holding', 'is holding', 'holds', 'hold'], answer: 'are holding', explain: 'children 是眾數，現在進行式用 are holding。' },
+      { story: '20/20. Good owners <span class="bg-amber-200 text-amber-950 px-1.5 py-0.5 rounded font-black">always</span> ______ (love) and protect their pets.', zh: 'always 表示一般事實，Good owners 是眾數 → love。', options: ['love', 'loves', 'are loving', 'is loving'], answer: 'love', explain: 'Good owners 是眾數，用原形動詞 love。' }
+    ];
+
+    // =========================================================================
+    // STAGE 7: QUESTION WORDS (20 QUESTIONS • HOW / WHAT / WHERE / WHO / WHEN)
+    // =========================================================================
+    const STAGE7_QUESTION_WORDS = [
+      { prompt: '1/20. ______ do you care for your puppy? — I feed it and walk it every day.', zh: '詢問「怎樣照顧」要用哪個疑問詞？', options: ['How', 'Where', 'Who', 'When'], answer: 'How', explain: '詢問方式用 How（How do you care for your puppy?）。' },
+      { prompt: '2/20. ______ pet does Polly have? — She has a cute puppy.', zh: '詢問「什麼寵物」用 What（What pet）！', options: ['What', 'Where', 'Who', 'When'], answer: 'What', explain: 'What pet does Polly have?' },
+      { prompt: '3/20. ______ does Polly walk her puppy? — In the park.', zh: '回答是地點（In the park），詢問「在哪裡」用 Where。', options: ['Where', 'How', 'Who', 'When'], answer: 'Where', explain: '詢問地點用 Where。' },
+      { prompt: '4/20. ______ does Polly walk her puppy? — After school.', zh: '回答是時間（After school），詢問「什麼時候」用 When。', options: ['When', 'Where', 'Who', 'How'], answer: 'When', explain: '詢問時間用 When。' },
+      { prompt: '5/20. ______ cleans the hamster cage every week? — Tim.', zh: '回答是人物（Tim），詢問「誰」用 Who。', options: ['Who', 'What', 'Where', 'How'], answer: 'Who', explain: '詢問「誰」用 Who。' },
+      { prompt: '6/20. ______ does Amy do every day? — She brushes her rabbit’s fur.', zh: '詢問「做什麼」用 What。', options: ['What', 'Where', 'Who', 'When'], answer: 'What', explain: 'What does Amy do every day?' },
+      { prompt: '7/20. ______ do we take a sick pet? — To see a vet.', zh: '詢問「去哪裡」用 Where。', options: ['Where', 'What', 'Who', 'When'], answer: 'Where', explain: 'Where do we take a sick pet?' },
+      { prompt: '8/20. ______ finds a hungry puppy in the park? — Ben.', zh: '回答是人物（Ben），詢問「誰」用 Who。', options: ['Who', 'What', 'Where', 'How'], answer: 'Who', explain: 'Who finds a hungry puppy?' },
+      { prompt: '9/20. ______ colour is Lucky’s new collar? — It is blue.', zh: '詢問「什麼顏色」用 What（What colour）！', options: ['What', 'Where', 'Who', 'When'], answer: 'What', explain: 'What colour is Lucky’s new collar?' },
+      { prompt: '10/20. ______ does Lily go to the pet shop? — On Saturday.', zh: '回答是星期幾（On Saturday），詢問「什麼時候」用 When。', options: ['When', 'Where', 'Who', 'How'], answer: 'When', explain: 'When does Lily go to the pet shop?' },
+      { prompt: '11/20. ______ goes to the pet shop with Lily? — Her dad.', zh: '回答是人物（Her dad），詢問「誰」用 Who。', options: ['Who', 'What', 'Where', 'When'], answer: 'Who', explain: 'Who goes to the pet shop with Lily?' },
+      { prompt: '12/20. ______ many goldfish does Lily like? — Two orange goldfish.', zh: '詢問數量（How many）開頭用 How！', options: ['How', 'What', 'Who', 'Where'], answer: 'How', explain: 'How many goldfish does Lily like?' },
+      { prompt: '13/20. ______ does Dad buy for the goldfish? — A big fish tank.', zh: '回答是物品（A big fish tank），詢問「買了什麼」用 What。', options: ['What', 'Where', 'Who', 'When'], answer: 'What', explain: 'What does Dad buy?' },
+      { prompt: '14/20. ______ often should Lily change the water? — Every week.', zh: '詢問頻率（How often）開頭用 How！', options: ['How', 'What', 'Who', 'Where'], answer: 'How', explain: 'How often should Lily change the water?' },
+      { prompt: '15/20. ______ do rabbits like to eat? — Fresh carrots.', zh: '回答是食物（Fresh carrots），詢問「喜歡吃什麼」用 What。', options: ['What', 'Where', 'Who', 'When'], answer: 'What', explain: 'What do rabbits like to eat?' },
+      { prompt: '16/20. ______ do fish live? — In a fish tank or in the sea.', zh: '回答是地點（In a fish tank），詢問「住在哪裡」用 Where。', options: ['Where', 'What', 'Who', 'When'], answer: 'Where', explain: 'Where do fish live?' },
+      { prompt: '17/20. ______ can talk in the pet shop? — A colourful parrot.', zh: '詢問「誰／哪隻動物會說話」用 Who 或 Which（此處選項用 Who）。', options: ['Who', 'Where', 'When', 'How'], answer: 'Who', explain: 'Who can talk in the pet shop? — A parrot.' },
+      { prompt: '18/20. ______ should we hold a little hamster? — Gently.', zh: '回答是方式副詞（Gently 溫柔地），詢問「怎樣抱」用 How。', options: ['How', 'Where', 'Who', 'When'], answer: 'How', explain: 'How should we hold a little hamster? — Gently.' },
+      { prompt: '19/20. ______ does the kitten sleep? — In its warm basket.', zh: '回答是位置（In its warm basket），詢問「在哪裡睡」用 Where。', options: ['Where', 'What', 'Who', 'When'], answer: 'Where', explain: 'Where does the kitten sleep?' },
+      { prompt: '20/20. ______ do Ben and Mum give the puppy? — A warm bath, food and milk.', zh: '回答是事物（A warm bath, food and milk），詢問「給了什麼」用 What。', options: ['What', 'Where', 'Who', 'When'], answer: 'What', explain: 'What do Ben and Mum give the puppy?' }
+    ];
+
+    // =========================================================================
+    // INITIALIZATION, CLOUD SYNC & MOBILE INSTANT AUDIO ENGINE
+    // =========================================================================
+    window.onload = async function () {
+      try {
+        const loginForm = document.getElementById('loginForm');
+        if (loginForm) loginForm.addEventListener('submit', handleStudentLoginSubmit);
+        if ('speechSynthesis' in window) {
+          window.speechSynthesis.getVoices();
+          window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+        }
+        const savedSessionRaw = localStorage.getItem(STORAGE_ACTIVE_SESSION_KEY);
+        if (savedSessionRaw) {
+          const sess = JSON.parse(savedSessionRaw);
+          if (sess && sess.className && sess.classNo && sess.studentName) {
+            await performLoginWithCredentials(sess.className, sess.classNo, sess.studentName, true);
+            return;
+          }
+        }
+        await syncFromGoogleSheet(true);
+      } catch (err) {}
+    };
+
+    function getGlobalRoster() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_ROSTER_KEY) || '{}') || {}; } catch (e) { return {}; }
+    }
+    function saveGlobalRoster(roster) {
+      try { localStorage.setItem(STORAGE_ROSTER_KEY, JSON.stringify(roster || {})); } catch (e) {}
+    }
+    function normalizeClassLabel(cls) {
+      const c = String(cls || '').trim().toUpperCase();
+      if (c.startsWith('2A')) return '2A';
+      if (c.startsWith('2B')) return '2B';
+      if (c.startsWith('2C')) return '2C';
+      if (c.startsWith('2D')) return '2D';
+      if (c.startsWith('2S')) return '2S';
+      return String(cls || '').trim();
+    }
+    function getClassMatchCandidates(cls) {
+      const norm = normalizeClassLabel(cls);
+      return Array.from(new Set([String(cls || '').trim(), norm, `${norm} BLBYMS`, `${norm} BWYS`]));
+    }
+    function isSmartNameMatch(a, b) {
+      const na = String(a || '').trim().toLowerCase().replace(/[^a-z\s]/g, '');
+      const nb = String(b || '').trim().toLowerCase().replace(/[^a-z\s]/g, '');
+      if (!na || !nb) return false;
+      if (na === nb) return true;
+      const ta = na.split(/\s+/).filter(Boolean), tb = nb.split(/\s+/).filter(Boolean);
+      return ta.length > 0 && tb.length > 0 && (ta.every(t => tb.includes(t)) || tb.every(t => ta.includes(t)));
+    }
+    function safeJsonParse(val, fallback) {
+      if (val === null || val === undefined || val === '') return fallback;
+      let cur = val;
+      for (let d = 0; d < 4 && typeof cur === 'string'; d++) {
+        try { cur = JSON.parse(cur.trim()); } catch (e) { return fallback; }
+      }
+      return (cur !== null && cur !== undefined) ? cur : fallback;
+    }
+    function getFieldCI(obj, keys) {
+      if (!obj || typeof obj !== 'object') return undefined;
+      for (const k of keys) if (obj[k] !== undefined && obj[k] !== null && obj[k] !== '') return obj[k];
+      return undefined;
+    }
+    function normalizeStageArray(arr) {
+      const base = [0, 0, 0, 0, 0, 0, 0, 0];
+      if (!Array.isArray(arr)) return base;
+      for (let i = 0; i < TOTAL_STAGES; i++) base[i] = Number(arr[i] || 0);
+      return base;
+    }
+    function applyLegacyPetProtection(rec) {
+      if (!rec) return rec;
+      if (normalizeClassLabel(rec.className) === '2A' && String(rec.studentName || '').trim().toLowerCase() === 'ming' && Number(rec.totalScore || 0) > 0 && (!Array.isArray(rec.ownedPets) || rec.ownedPets.length === 0)) {
+        rec.ownedPets = ['dog', 'panda'];
+        rec.activeSquad = ['dog', 'panda'];
+        rec.items = Array.from(new Set([...(rec.items || []), 'ball', 'bed', 'crown']));
+        rec.petExp = Math.max(Number(rec.petExp || 0), 750);
+      }
+      return rec;
+    }
+
+    function extractAllCloudChapterMeta(petNamesObj, chapterScoresMapObj, itemsArr, foodBagObj) {
+      const mergedMap = (chapterScoresMapObj && typeof chapterScoresMapObj === 'object') ? { ...chapterScoresMapObj } : {};
+      const cleanPetNames = {}, cleanItems = [], cleanFoodBag = {};
+      if (petNamesObj && typeof petNamesObj === 'object') {
+        Object.entries(petNamesObj).forEach(([k, v]) => {
+          if (k.startsWith('__meta_') && v && typeof v === 'object') {
+            const chKey = k.replace('__meta_', '');
+            mergedMap[`${chKey}_meta`] = { ...(mergedMap[`${chKey}_meta`] || {}), ...v };
+          } else if (!k.startsWith('__')) {
+            cleanPetNames[k] = v;
+          }
+        });
+      }
+      if (foodBagObj && typeof foodBagObj === 'object') {
+        Object.entries(foodBagObj).forEach(([k, v]) => { if (!k.startsWith('__')) cleanFoodBag[k] = v; });
+      }
+      if (Array.isArray(itemsArr)) {
+        itemsArr.forEach(tok => { const s = String(tok || '').trim(); if (s && !s.startsWith('__')) cleanItems.push(s); });
+      }
+      return { cleanPetNames, cleanItems, cleanFoodBag, mergedMap };
+    }
+
+    function buildPackedItemsForCloud() {
+      const baseItems = Array.from(new Set((state.items || []).filter(id => id && !String(id).startsWith('__'))));
+      const curSc = normalizeStageArray(state.stageCompleted);
+      const curSi = normalizeStageArray(state.stageIndex);
+      baseItems.push(`__prog_${CHAPTER_ID}:${Number(state.currentStage || 0)}|${curSc.join(',')}|${curSi.join(',')}`);
+      Object.entries(state.stageSolvedMap || {}).forEach(([sIdx, arr]) => {
+        if (Number(sIdx) < TOTAL_STAGES && Array.isArray(arr) && arr.length > 0) baseItems.push(`__sm_${CHAPTER_ID}:${sIdx}:${arr.join(',')}`);
+      });
+      return baseItems;
+    }
+
+    function buildPackedPetNamesForCloud() {
+      const packed = {};
+      Object.entries(state.petNames || {}).forEach(([k, v]) => { if (!k.startsWith('__') && v) packed[k] = v; });
+      Object.entries(state.chapterScoresMap || {}).forEach(([k, v]) => {
+        if (k.endsWith('_meta') && v && typeof v === 'object') {
+          const chKey = k.replace(/_meta$/, '');
+          if (chKey !== CHAPTER_ID) packed[`__meta_${chKey}`] = v;
+        }
+      });
+      packed[`__meta_${CHAPTER_ID}`] = {
+        cs: Number(state.currentStage || 0),
+        sc: normalizeStageArray(state.stageCompleted),
+        si: normalizeStageArray(state.stageIndex),
+        sm: state.stageSolvedMap || {},
+        ip: state.itemPositions || {},
+        logs: (state.attemptLogs || []).slice(-30)
+      };
+      return packed;
+    }
+
+    function normalizeCloudRecord(raw) {
+      if (!raw || typeof raw !== 'object') return null;
+      const cls = normalizeClassLabel(getFieldCI(raw, ['className', 'class', 'Class']) || '');
+      const no = String(getFieldCI(raw, ['classNo', 'no', 'No']) || '').trim();
+      const name = String(getFieldCI(raw, ['studentName', 'name', 'Name']) || '').trim();
+      if (!cls || !no || !name) return null;
+      const studentId = `${cls}_${no}_${name.toLowerCase().replace(/\s+/g, '_')}`;
+      const ownedPets = safeJsonParse(getFieldCI(raw, ['ownedPets']), []);
+      const activeSquad = safeJsonParse(getFieldCI(raw, ['activeSquad']), ownedPets);
+      const rawPetNames = safeJsonParse(getFieldCI(raw, ['petNames']), {});
+      const rawFoodBag = safeJsonParse(getFieldCI(raw, ['foodBag']), {});
+      const rawItems = safeJsonParse(getFieldCI(raw, ['items']), []);
+      const rawChapterScoresMap = safeJsonParse(getFieldCI(raw, ['chapterScoresMap']), {});
+      const { cleanPetNames, cleanItems, cleanFoodBag, mergedMap } = extractAllCloudChapterMeta(rawPetNames, rawChapterScoresMap, rawItems, rawFoodBag);
+      const chMeta = mergedMap[`${CHAPTER_ID}_meta`] || {};
+      return applyLegacyPetProtection({
+        studentId, className: cls, classNo: no, studentName: name,
+        coins: Number(getFieldCI(raw, ['coins']) || 0),
+        petExp: Number(getFieldCI(raw, ['petExp']) || 0),
+        petLove: Number(getFieldCI(raw, ['petLove']) || 0),
+        ownedPets: Array.isArray(ownedPets) ? ownedPets : [],
+        activeSquad: Array.isArray(activeSquad) ? activeSquad : [],
+        petNames: cleanPetNames, foodBag: cleanFoodBag, items: cleanItems,
+        itemPositions: chMeta.ip || {}, chapterScoresMap: mergedMap,
+        totalScore: Number(getFieldCI(raw, ['totalScore', 'score']) || 0),
+        currentStage: Number(chMeta.cs || 0),
+        stageCompleted: normalizeStageArray(chMeta.sc),
+        stageIndex: normalizeStageArray(chMeta.si),
+        attemptLogs: Array.isArray(chMeta.logs) ? chMeta.logs : [],
+        updatedAt: getFieldCI(raw, ['updatedAt']) || new Date().toISOString()
+      });
+    }
+
+    function findExistingStudentRecord(cls, no, rawName) {
+      const candidates = getClassMatchCandidates(cls);
+      const roster = getGlobalRoster();
+      let matched = null;
+      Object.values(roster).forEach(stu => {
+        if (!stu) return;
+        if ((candidates.includes(stu.className) || candidates.includes(normalizeClassLabel(stu.className))) &&
+            String(stu.classNo).trim() === String(no).trim() && isSmartNameMatch(rawName, stu.studentName)) {
+          if (!matched || (stu.totalScore || 0) >= (matched.totalScore || 0)) matched = { ...stu };
+        }
+      });
+      return matched ? applyLegacyPetProtection(matched) : null;
+    }
+
+    async function handleStudentLoginSubmit(e) {
+      if (e && e.preventDefault) e.preventDefault();
+      if (e && e.stopPropagation) e.stopPropagation();
+      const cls = normalizeClassLabel(document.getElementById('loginClass').value);
+      const no = document.getElementById('loginNo').value.trim();
+      const rawName = document.getElementById('loginName').value.trim();
+      if (!cls || !no || !rawName) {
+        showToast('⚠️ Please select your Class, Class No. & English Name!');
+        return;
+      }
+      await performLoginWithCredentials(cls, no, rawName, false);
+    }
+
+    async function performLoginWithCredentials(cls, no, rawName, isAutoRestore = false) {
+      const startBtn = document.getElementById('startBtn');
+      if (startBtn) { startBtn.disabled = true; startBtn.textContent = '☁️ Loading...'; }
+      try {
+        await Promise.race([syncFromGoogleSheet(true), new Promise(r => setTimeout(r, 2000))]);
+      } catch (e) {}
+      if (startBtn) { startBtn.disabled = false; startBtn.textContent = '🐾 Start P.2 Ch.6 Adventure'; }
+
+      const existing = findExistingStudentRecord(cls, no, rawName);
+      const displayName = existing && existing.studentName ? existing.studentName : rawName;
+      const studentId = `${cls}_${no}_${displayName.toLowerCase().replace(/\s+/g, '_')}`;
+      state.studentId = studentId; state.className = cls; state.classNo = no; state.studentName = displayName;
+      try { localStorage.setItem(STORAGE_ACTIVE_SESSION_KEY, JSON.stringify({ className: cls, classNo: no, studentName: displayName })); } catch (e) {}
+
+      let localCh = {};
+      try { localCh = JSON.parse(localStorage.getItem(STORAGE_CHAPTER_PREFIX + studentId) || '{}'); } catch (e) {}
+
+      if (existing) {
+        state.coins = Number(existing.coins || 0);
+        state.score = Number(existing.totalScore || 0);
+        state.petExp = Number(existing.petExp || 0);
+        state.petLove = Number(existing.petLove || 0);
+        state.ownedPets = Array.isArray(existing.ownedPets) ? [...existing.ownedPets] : [];
+        state.activeSquad = Array.isArray(existing.activeSquad) && existing.activeSquad.length > 0 ? [...existing.activeSquad] : [...state.ownedPets];
+        state.petNames = { ...(existing.petNames || {}) };
+        state.foodBag = { ...(existing.foodBag || {}) };
+        state.items = Array.isArray(existing.items) ? [...existing.items] : [];
+        state.chapterScoresMap = { ...(existing.chapterScoresMap || {}) };
+      }
+      state.stageCompleted = normalizeStageArray(localCh.stageCompleted || existing?.stageCompleted);
+      state.stageIndex = normalizeStageArray(localCh.stageIndex || existing?.stageIndex);
+      state.currentStage = Number(localCh.currentStage ?? existing?.currentStage ?? 0);
+      state.stageSolvedMap = (localCh.stageSolvedMap && typeof localCh.stageSolvedMap === 'object') ? localCh.stageSolvedMap : { 0: [], 1: [], 2: [], 3: [], 4: [], 5: [], 6: [], 7: [] };
+      state.attemptLogs = Array.isArray(localCh.attemptLogs) ? localCh.attemptLogs : [];
+
+      for (let i = 0; i < TOTAL_STAGES; i++) {
+        const arr = Array.isArray(state.stageSolvedMap[i]) ? state.stageSolvedMap[i] : [];
+        if (arr.length > state.stageCompleted[i]) state.stageCompleted[i] = Math.min(getStageTotalCount(i), arr.length);
+      }
+      recalculateCumulativeTotalScore();
+      saveProgress(true);
+
+      document.getElementById('loginModal').classList.add('hidden');
+      document.getElementById('appContainer').classList.remove('hidden');
+      initQuestionRuntime();
+      updateAllUI();
+      startGardenSimulationLoop();
+      showToast(`🎉 Welcome ${displayName}! Ready for P.2 Chapter 6!`);
+    }
+
+    // MOBILE-FIRST INSTANT SINGLE-PLAYBACK VOICE ENGINE (NO 3X REPEAT)
+    let currentAiAudioEl = null, sharedAudioCtx = null, audioPlaybackToken = 0;
+    function playConfirmationChime() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        if (!sharedAudioCtx || sharedAudioCtx.state === 'closed') sharedAudioCtx = new AudioCtx();
+        if (sharedAudioCtx.state === 'suspended') sharedAudioCtx.resume().catch(() => {});
+        const osc = sharedAudioCtx.createOscillator(), gain = sharedAudioCtx.createGain();
+        osc.type = 'sine'; osc.frequency.setValueAtTime(784, sharedAudioCtx.currentTime);
+        gain.gain.setValueAtTime(0.14, sharedAudioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, sharedAudioCtx.currentTime + 0.13);
+        osc.connect(gain); gain.connect(sharedAudioCtx.destination);
+        osc.start(); osc.stop(sharedAudioCtx.currentTime + 0.14);
+      } catch (e) {}
+    }
+    function stopAllEnglishAudio() {
+      audioPlaybackToken++;
+      if (currentAiAudioEl) { try { currentAiAudioEl.pause(); currentAiAudioEl.currentTime = 0; } catch (e) {} currentAiAudioEl = null; }
+      if ('speechSynthesis' in window) { try { window.speechSynthesis.cancel(); } catch (e) {} }
+    }
+    function pickPreferredFemaleEnglishVoice() {
+      if (!('speechSynthesis' in window) || !window.speechSynthesis.getVoices) return null;
+      const voices = window.speechSynthesis.getVoices() || [];
+      return voices.find(v => v.lang && v.lang.toLowerCase().includes('en-gb') && !/daniel|oliver|arthur|male/i.test(v.name || '')) ||
+             voices.find(v => v.lang && v.lang.toLowerCase().startsWith('en')) || null;
+    }
+    function playAudioStreamOnce(text, lang = 'en-GB', rate = 0.85, onDone = null, onFail = null) {
+      try {
+        const encoded = encodeURIComponent(text);
+        const tl = lang.startsWith('zh') ? 'zh-HK' : 'en-GB';
+        const urls = lang.startsWith('zh')
+          ? [`https://translate.google.com/translate_tts?ie=UTF-8&q=${encoded}&tl=${tl}&client=tw-ob`, `https://dict.youdao.com/dictvoice?audio=${encoded}&type=1`]
+          : [`https://dict.youdao.com/dictvoice?audio=${encoded}&type=1`, `https://translate.google.com/translate_tts?ie=UTF-8&q=${encoded}&tl=${tl}&client=tw-ob`];
+        let pIdx = 0, settled = false;
+        const finishOnce = (ok) => { if (settled) return; settled = true; if (ok && onDone) onDone(); else if (!ok && onFail) onFail(); };
+        const tryNext = () => {
+          if (settled) return;
+          if (pIdx >= urls.length) { finishOnce(false); return; }
+          const audio = new Audio(); audio.referrerPolicy = 'no-referrer'; audio.src = urls[pIdx++];
+          currentAiAudioEl = audio; audio.playbackRate = Math.max(0.65, Math.min(1.15, Number(rate || 0.85)));
+          audio.onended = () => finishOnce(true);
+          audio.onerror = () => tryNext();
+          const p = audio.play(); if (p && p.catch) p.catch(() => { if (!settled) tryNext(); });
+        };
+        tryNext();
+      } catch (e) { if (onFail) onFail(); }
+    }
+    function speakEnglish(text, overrideRate = null, statusBadgeId = 'aiVoiceStatusBadge') {
+      const clean = String(text || '').replace(/<[^>]*>/g, ' ').replace(/^\d+\/\d+\s*(\([^)]+\))?\.\s*/i, '').replace(/_{2,}/g, ' blank ').replace(/\s+/g, ' ').trim();
+      if (!clean) return;
+      const rate = overrideRate !== null ? Number(overrideRate) : Number(state.speechRate || 0.85);
+      const statusEl = document.getElementById(statusBadgeId);
+      stopAllEnglishAudio();
+      const myToken = audioPlaybackToken;
+      if (statusEl) statusEl.textContent = '🇬🇧 Speaking...';
+      const chunks = clean.split(/(?<=[.!?])\s+/).map(s => s.trim()).filter(Boolean);
+      const fallbackStreamQueue = (idx) => {
+        if (myToken !== audioPlaybackToken) return;
+        if (idx >= chunks.length) { if (statusEl) statusEl.textContent = '✅ Finished'; return; }
+        playAudioStreamOnce(chunks[idx], 'en-GB', rate, () => setTimeout(() => fallbackStreamQueue(idx + 1), 130), () => setTimeout(() => fallbackStreamQueue(idx + 1), 100));
+      };
+      if ('speechSynthesis' in window) {
+        let anyStarted = false;
+        const speakNativeChunk = (idx) => {
+          if (myToken !== audioPlaybackToken) return;
+          if (idx >= chunks.length) { if (statusEl) statusEl.textContent = '✅ Finished'; return; }
+          try {
+            if (window.speechSynthesis.resume) window.speechSynthesis.resume();
+            const utter = new SpeechSynthesisUtterance(chunks[idx]);
+            utter.lang = 'en-GB'; utter.rate = rate; utter.pitch = 1.04;
+            const v = pickPreferredFemaleEnglishVoice(); if (v) utter.voice = v;
+            utter.onstart = () => { anyStarted = true; if (statusEl) statusEl.textContent = '🇬🇧 Speaking...'; };
+            utter.onend = () => { if (myToken === audioPlaybackToken) setTimeout(() => speakNativeChunk(idx + 1), 120); };
+            utter.onerror = () => { if (!anyStarted && myToken === audioPlaybackToken) fallbackStreamQueue(idx); };
+            window.speechSynthesis.speak(utter);
+          } catch (e) { if (!anyStarted && myToken === audioPlaybackToken) fallbackStreamQueue(idx); }
+        };
+        speakNativeChunk(0);
+        setTimeout(() => { if (!anyStarted && myToken === audioPlaybackToken) { fallbackStreamQueue(0); } }, 3000);
+      } else {
+        fallbackStreamQueue(0);
+      }
+    }
+    function speakCantonese(text) {
+      const cleanZh = String(text || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+      if (!cleanZh) return;
+      stopAllEnglishAudio();
+      const myToken = audioPlaybackToken;
+      if ('speechSynthesis' in window) {
+        let started = false;
+        try {
+          if (window.speechSynthesis.resume) window.speechSynthesis.resume();
+          const utter = new SpeechSynthesisUtterance(cleanZh);
+          utter.lang = 'zh-HK'; utter.rate = 0.92;
+          utter.onstart = () => { started = true; };
+          utter.onerror = () => { if (!started && myToken === audioPlaybackToken) playAudioStreamOnce(cleanZh, 'zh-HK', 0.95); };
+          window.speechSynthesis.speak(utter);
+          setTimeout(() => { if (!started && myToken === audioPlaybackToken) { playAudioStreamOnce(cleanZh, 'zh-HK', 0.95); } }, 3000);
+          return;
+        } catch (e) {}
+      }
+      playAudioStreamOnce(cleanZh, 'zh-HK', 0.95);
+    }
+    function escapeForJsAttr(str) { return String(str || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/"/g, '&quot;'); }
+
+    // =========================================================================
+    // RENDER & GAMEPLAY ENGINE
+    // =========================================================================
+    function jumpToReadAloudPassage(pIdx) {
+      const targetIdx = STAGE1_READ_ALOUD.findIndex(seg => Number(seg.passageIdx) === Number(pIdx));
+      if (targetIdx >= 0) jumpToQuestion(1, targetIdx);
+    }
+    function renderStage1ReadAloud(qIdx) {
+      const item = STAGE1_READ_ALOUD[qIdx];
+      if (!item) return;
+      const arena = document.getElementById('stageArena');
+      const headerHtml = renderStageHeaderBar(1, qIdx, STAGE1_READ_ALOUD.length, 'STAGE 1: READ ALOUD MODEL GUIDANCE (24 SEGMENTS)', 'Listen to the 3-speed model reading, tap any word to hear its pronunciation, and follow the full-paragraph stress & intonation markers!');
+      const activePassIdx = Number(item.passageIdx || 0);
+      const passageSwitchHtml = `
+        <div class="grid grid-cols-3 gap-1.5 mb-3">
+          <button type="button" onclick="jumpToReadAloudPassage(0)" class="py-1.5 px-2 rounded-xl text-xs font-extrabold border transition ${activePassIdx === 0 ? 'bg-indigo-600 text-white border-indigo-700 shadow' : 'bg-white text-slate-700 border-slate-200 hover:bg-indigo-50'}">🐶 Article 1: Caring for pets</button>
+          <button type="button" onclick="jumpToReadAloudPassage(1)" class="py-1.5 px-2 rounded-xl text-xs font-extrabold border transition ${activePassIdx === 1 ? 'bg-indigo-600 text-white border-indigo-700 shadow' : 'bg-white text-slate-700 border-slate-200 hover:bg-indigo-50'}">🛁 Text 1: Lucky the puppy</button>
+          <button type="button" onclick="jumpToReadAloudPassage(2)" class="py-1.5 px-2 rounded-xl text-xs font-extrabold border transition ${activePassIdx === 2 ? 'bg-indigo-600 text-white border-indigo-700 shadow' : 'bg-white text-slate-700 border-slate-200 hover:bg-indigo-50'}">🐠 Text 2: At the pet shop</button>
+        </div>
+      `;
+      const wordsHtml = item.text.split(' ').map(w => {
+        const clean = w.replace(/[^a-zA-Z']/g, '').replace(/'/g, "\\'");
+        return `<span onclick="speakEnglish('${clean}')" class="cursor-pointer hover:bg-amber-200 rounded px-0.5 transition">${w}</span>`;
+      }).join(' ');
+      const escapedText = escapeForJsAttr(item.text);
+
+      arena.innerHTML = `
+        ${headerHtml}
+        ${passageSwitchHtml}
+        <div class="bg-indigo-50/70 border-2 border-indigo-200 rounded-3xl p-4 md:p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <span class="bg-indigo-600 text-white text-xs font-extrabold px-3 py-1 rounded-xl">${item.title}</span>
+              <span id="aiVoiceStatusBadge" class="text-[11px] font-extrabold bg-purple-100 text-purple-800 px-2.5 py-0.5 rounded-full">🔊 Ready</span>
+            </div>
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <button onclick="speakEnglish('${escapedText}', 0.65)" class="px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-extrabold btn-3d">🐌 Slow (0.65x)</button>
+              <button onclick="speakEnglish('${escapedText}', 0.85)" class="px-3 py-1.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-xs font-extrabold btn-3d">🔊 Model Demo (0.85x)</button>
+              <button onclick="speakEnglish('${escapedText}', 1.05)" class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold btn-3d">🐇 Fluent (1.05x)</button>
+            </div>
+          </div>
+
+          <div class="bg-white p-3.5 rounded-2xl border border-indigo-100 space-y-1">
+            <div class="text-[11px] font-extrabold text-slate-400">📖 Tap any word to hear its pronunciation:</div>
+            <p class="font-bold text-lg md:text-xl leading-relaxed text-slate-900">${wordsHtml}</p>
+          </div>
+
+          <div class="bg-amber-50/90 p-3.5 rounded-2xl border-2 border-amber-300 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-1 text-[11px] font-extrabold">
+              <span class="text-amber-950">🎼 Full-Paragraph Intonation &amp; Stress Guide:</span>
+              <span class="text-slate-600">
+                <span class="bg-rose-200 text-rose-950 px-1 rounded">Red</span>=Strong stress •
+                <span class="bg-amber-200 text-amber-950 px-1 rounded">Yellow</span>=Stress •
+                <span class="text-rose-600 font-black">↗</span>=Rising •
+                <span class="text-sky-700 font-black">↘</span>=Falling •
+                <span class="text-slate-500 font-black">|</span>=Pause
+              </span>
+            </div>
+            <p class="font-bold text-base md:text-lg leading-loose text-slate-900 bg-white/90 px-3 py-2 rounded-xl border border-amber-200">${item.intonationHtml}</p>
+            <p class="text-xs font-extrabold text-amber-900">💡 ${item.tip}</p>
+          </div>
+
+          ${state.showCurrentQuestionZh ? `
+            <div class="p-2.5 rounded-2xl bg-amber-50 border border-amber-300 flex items-center justify-between gap-2 animate-pop">
+              <span class="text-xs font-extrabold text-amber-950">🇨🇳 ${item.zh}</span>
+              <button type="button" onclick="speakCantonese('${escapeForJsAttr(item.zh)}')" class="px-2.5 py-1 rounded-xl bg-amber-500 text-white text-xs font-extrabold btn-3d shrink-0">🔊 聽中文</button>
+            </div>
+          ` : ''}
+        </div>
+
+        <div class="mt-4 flex flex-wrap items-center justify-center gap-3">
+          <button onclick="completeModelReadAloud(${qIdx})" class="px-6 py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-fredoka font-bold text-base md:text-lg btn-3d flex items-center gap-2 shadow-md">
+            <span>✅</span><span>Complete Reading Practice</span>
+          </button>
+        </div>
+        <div id="feedbackBox" class="mt-3"></div>
+      `;
+    }
+    function completeModelReadAloud(qIdx) {
+      const item = STAGE1_READ_ALOUD[qIdx];
+      logQuestionAttempt('Stage 1: Read Aloud', item.title, 'Model Reading Completed', 'Completed', true, item.tip);
+      rewardCorrectAnswer(1, qIdx, 'Great job practicing with the model reading!', item.zh);
+    }
+
+    function toggleCurrentQuestionTranslation() { state.showCurrentQuestionZh = !state.showCurrentQuestionZh; renderCurrentStage(); }
+    function renderChineseToggleButton() {
+      return `<button type="button" onclick="toggleCurrentQuestionTranslation()" class="px-2.5 py-1 rounded-xl ${state.showCurrentQuestionZh ? 'bg-amber-500 text-white' : 'bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-300'} text-xs font-extrabold btn-3d">${state.showCurrentQuestionZh ? '🙈 隱藏中文' : '🇨🇳 中文解釋'}</button>`;
+    }
+
+    function rewardCorrectAnswer(sIdx, qIdx, explainText, explainZh = '') {
+      const total = getStageTotalCount(sIdx);
+      const isLast = qIdx + 1 >= total;
+      state.stageIndex[sIdx] = isLast ? 0 : qIdx + 1;
+      if (!Array.isArray(state.stageSolvedMap[sIdx])) state.stageSolvedMap[sIdx] = [];
+      if (!state.stageSolvedMap[sIdx].includes(qIdx)) {
+        state.stageSolvedMap[sIdx].push(qIdx);
+        state.stageSolvedMap[sIdx].sort((a, b) => a - b);
+      }
+      if (!qRuntime.answeredCorrectly) {
+        qRuntime.answeredCorrectly = true; qRuntime.wrongChoice = null;
+        state.stageCompleted[sIdx] = Math.min(total, Math.max(state.stageCompleted[sIdx] || 0, state.stageSolvedMap[sIdx].length, qIdx + 1));
+        if (isLast) state.stageCompleted[sIdx] = total;
+        state.coins += 5; state.petExp += 15;
+        saveProgress(true); updateHeaderAndPetUI(); renderStageTabs();
+      }
+      const fb = document.getElementById('feedbackBox');
+      if (fb) {
+        fb.innerHTML = `
+          <div class="p-4 rounded-2xl bg-emerald-50 border-2 border-emerald-400 text-emerald-950 space-y-2.5 shadow-md animate-pop">
+            <div class="font-fredoka font-bold text-base md:text-lg text-emerald-700">🎉 Excellent! (+15 pts • +5 🪙 Coins)</div>
+            <p class="text-xs md:text-sm font-bold text-slate-700">${explainText}</p>
+            ${state.showCurrentQuestionZh && explainZh ? `<p class="text-xs font-extrabold text-emerald-900">🇨🇳 ${explainZh}</p>` : ''}
+            <button onclick="nextQuestion(${sIdx})" class="px-6 py-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-fredoka font-bold text-sm btn-3d">Next Question ➡️</button>
+          </div>
+        `;
+      }
+    }
+    function showWrongFeedback(hintText, hintZh = '') {
+      const fb = document.getElementById('feedbackBox');
+      if (fb) {
+        fb.innerHTML = `
+          <div class="p-3.5 rounded-2xl bg-amber-50 border-2 border-amber-400 text-amber-950 shadow-sm animate-pop space-y-1">
+            <div class="font-extrabold text-sm text-amber-800">💪 Try again!</div>
+            <p class="text-xs font-bold text-slate-700">${hintText}</p>
+            ${state.showCurrentQuestionZh && hintZh ? `<p class="text-xs font-extrabold text-amber-900">🇨🇳 ${hintZh}</p>` : ''}
+          </div>
+        `;
+      }
+    }
+    function selectStage(sIdx) { state.currentStage = sIdx; saveProgress(false); initQuestionRuntime(); renderStageTabs(); renderCurrentStage(); }
+    function jumpToQuestion(sIdx, qIdx) { state.stageIndex[sIdx] = Number(qIdx); saveProgress(false); initQuestionRuntime(); renderCurrentStage(); }
+    function nextQuestion(sIdx) {
+      const total = getStageTotalCount(sIdx);
+      if (!qRuntime.answeredCorrectly) state.stageIndex[sIdx] = (state.stageIndex[sIdx] + 1) % total;
+      saveProgress(true); initQuestionRuntime(); renderStageTabs(); renderCurrentStage();
+    }
+    function logQuestionAttempt(stage, question, userChoice, correctAnswer, isCorrect, explain = '') {
+      if (!Array.isArray(state.attemptLogs)) state.attemptLogs = [];
+      state.attemptLogs.push({ stage, question, userChoice, correctAnswer, isCorrect: Boolean(isCorrect), explain, count: 1, timestamp: new Date().toISOString() });
+      saveProgress(true);
+    }
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [copy[i], copy[j]] = [copy[j], copy[i]]; }
+      return copy;
+    }
+    function initQuestionRuntime() {
+      const sIdx = state.currentStage, qIdx = state.stageIndex[sIdx] || 0;
+      qRuntime.answeredCorrectly = false; qRuntime.wrongChoice = null; qRuntime.proofStep = 1; qRuntime.proofPickedWord = '';
+      state.showVocabHint = false; state.showCurrentQuestionZh = false;
+      state.longQUserDraft = ''; state.longQGuideRevealed = false; state.longQFeedbackHtml = '';
+      if (sIdx === 0) {
+        const item = STAGE0_VOCAB[qIdx];
+        if (item) {
+          const letters = item.word.split('');
+          const decoys = ['a', 'e', 'o', 's', 'r', 't', 'l', 'n'].filter(c => !letters.includes(c)).slice(0, 2);
+          qRuntime.spellingPool = shuffleArray([...letters, ...decoys]).map((ch, idx) => ({ id: idx, ch, used: false }));
+          qRuntime.spellingInput = [];
+        }
+      } else if (sIdx === 2) {
+        const item = STAGE2_UNSCRAMBLE[qIdx];
+        if (item) {
+          qRuntime.unscramblePool = shuffleArray(item.words).map((w, idx) => ({ id: idx, w, used: false }));
+          qRuntime.unscrambleBuilt = [];
+        }
+      } else if (sIdx === 3) {
+        const item = STAGE3_READING[qIdx];
+        if (item && item.options) qRuntime.shuffledOptions = item.type === 'tf' ? ['True', 'False'] : shuffleArray(item.options);
+      } else if (sIdx === 5) {
+        const item = STAGE5_GRAMMAR[qIdx];
+        if (item && item.options) qRuntime.shuffledOptions = shuffleArray(item.options);
+      } else if (sIdx === 6) {
+        const item = STAGE6_TENSES[qIdx];
+        if (item && item.options) qRuntime.shuffledOptions = shuffleArray(item.options);
+      } else if (sIdx === 7) {
+        const item = STAGE7_QUESTION_WORDS[qIdx];
+        if (item && item.options) qRuntime.shuffledOptions = shuffleArray(item.options);
+      }
+    }
+
+    // STAGE 0
+    function toggleVocabHint() { state.showVocabHint = !state.showVocabHint; renderStage0Vocab(state.stageIndex[0]); }
+    function renderStage0Vocab(qIdx) {
+      const item = STAGE0_VOCAB[qIdx];
+      if (!item) return;
+      const arena = document.getElementById('stageArena');
+      const headerHtml = renderStageHeaderBar(0, qIdx, STAGE0_VOCAB.length, 'STAGE 0: VOCAB & SPELLING (20 QUESTIONS)', 'Listen to the pronunciation & spell the word.');
+      const syllablePills = item.syllables.map(s => `<span class="px-2.5 py-0.5 rounded-xl bg-amber-100 border border-amber-300 text-amber-900 font-fredoka font-bold text-sm">${s}</span>`).join('<span class="text-amber-400 font-black">•</span>');
+      const slotsHtml = item.word.split('').map((ch, idx) => {
+        const picked = qRuntime.spellingInput[idx];
+        return `<button onclick="removeSpellingLetter(${idx})" class="w-9 h-11 md:w-11 md:h-13 rounded-2xl border-2 font-fredoka font-bold text-lg flex items-center justify-center ${picked ? 'bg-indigo-600 text-white border-indigo-700' : 'bg-white text-slate-300 border-dashed border-indigo-400'}">${picked ? picked.ch : '_'}</button>`;
+      }).join('');
+      const poolHtml = qRuntime.spellingPool.map(tile => `<button onclick="pickSpellingLetter(${tile.id})" ${tile.used ? 'disabled' : ''} class="w-9 h-10 md:w-11 md:h-11 rounded-2xl font-fredoka font-bold text-base btn-3d ${tile.used ? 'bg-slate-100 text-slate-300 opacity-40' : 'bg-amber-100 hover:bg-amber-200 text-amber-950 border-2 border-amber-300'}">${tile.ch}</button>`).join('');
+      arena.innerHTML = `
+        ${headerHtml}
+        <div class="bg-purple-50/70 border-2 border-purple-200 rounded-3xl p-4 md:p-5 text-center space-y-2.5">
+          <div class="text-5xl animate-float">${item.emoji}</div>
+          <div class="flex flex-wrap justify-center items-center gap-2">
+            <button onclick="speakEnglish('${item.word}')" class="px-4 py-2 rounded-2xl bg-purple-600 text-white font-extrabold text-sm btn-3d">🔊 Listen Word</button>
+            <button onclick="speakEnglish('${escapeForJsAttr(item.prompt.replace(/^\d+\/\d+\s*•\s*Listen and spell:\s*/i, '').replace(/_{2,}/g, 'blank'))}')" class="px-3 py-2 rounded-2xl bg-indigo-100 text-indigo-900 font-extrabold text-xs btn-3d">🔊 Read Clue</button>
+          </div>
+          <h3 class="font-bold text-base md:text-lg text-slate-800">${item.prompt}（${item.word.length} letters）</h3>
+          ${state.showCurrentQuestionZh ? `<p class="text-xs font-extrabold text-purple-900 bg-white/80 inline-block px-3 py-1 rounded-xl">🇨🇳 中文意思：${item.zh}</p>` : ''}
+          <div>
+            <button type="button" onclick="toggleVocabHint()" class="px-3 py-1 rounded-xl bg-white border border-amber-300 text-amber-800 text-xs font-extrabold">💡 ${state.showVocabHint ? 'Hide Hint' : 'Show Hint'}</button>
+            ${state.showVocabHint ? `<div class="mt-2 inline-flex flex-wrap items-center gap-1.5 bg-white px-3 py-1.5 rounded-2xl border border-amber-200">${syllablePills}</div>` : ''}
+          </div>
+        </div>
+        <div class="mt-4 bg-white/90 border-2 border-indigo-100 rounded-3xl p-4 flex flex-col items-center space-y-3">
+          <div class="flex flex-wrap justify-center gap-1.5">${slotsHtml}</div>
+          <div class="flex flex-wrap justify-center gap-1.5 pt-1">${poolHtml}</div>
+          <div class="flex gap-2.5 pt-1">
+            <button onclick="clearSpellingInput()" class="px-4 py-2 rounded-2xl bg-slate-100 text-slate-700 font-extrabold text-xs btn-3d">⌫ Clear</button>
+            <button onclick="checkStage0Spelling()" class="px-5 py-2 rounded-2xl bg-emerald-600 text-white font-fredoka font-bold text-sm btn-3d">✅ Check Spelling</button>
+          </div>
+        </div>
+        <div id="feedbackBox" class="mt-4"></div>
+      `;
+    }
+    function pickSpellingLetter(id) {
+      const qIdx = state.stageIndex[0], item = STAGE0_VOCAB[qIdx];
+      if (qRuntime.spellingInput.length >= item.word.length) return;
+      const tile = qRuntime.spellingPool.find(t => t.id === id);
+      if (!tile || tile.used) return;
+      tile.used = true; qRuntime.spellingInput.push(tile); renderStage0Vocab(qIdx);
+    }
+    function removeSpellingLetter(idx) {
+      const r = qRuntime.spellingInput[idx]; if (!r) return;
+      r.used = false; qRuntime.spellingInput.splice(idx, 1); renderStage0Vocab(state.stageIndex[0]);
+    }
+    function clearSpellingInput() { qRuntime.spellingPool.forEach(t => t.used = false); qRuntime.spellingInput = []; renderStage0Vocab(state.stageIndex[0]); }
+    function checkStage0Spelling() {
+      const qIdx = state.stageIndex[0], item = STAGE0_VOCAB[qIdx];
+      const spelled = qRuntime.spellingInput.map(t => t.ch).join('');
+      if (spelled.length < item.word.length) { showToast('⚠️ Fill all letter boxes first!'); return; }
+      const ok = spelled.toLowerCase() === item.word.toLowerCase();
+      logQuestionAttempt('Stage 0: Spelling', item.prompt, spelled, item.word, ok, item.tip);
+      if (ok) { speakEnglish(item.word); rewardCorrectAnswer(0, qIdx, `Correct spelling: "${item.word}"! ${item.tip}`, item.zh); }
+      else showWrongFeedback(`You spelled "${spelled}". Hint: ${item.tip}`, `中文意思：${item.zh}`);
+    }
+
+    // STAGE 2
+    function renderStage2Unscramble(qIdx) {
+      const item = STAGE2_UNSCRAMBLE[qIdx];
+      const arena = document.getElementById('stageArena');
+      const headerHtml = renderStageHeaderBar(2, qIdx, STAGE2_UNSCRAMBLE.length, 'STAGE 2: SENTENCE ORDER (20 QUESTIONS)', 'Tap the word blocks in the right order.');
+      const builtHtml = qRuntime.unscrambleBuilt.map((t, idx) => `<button onclick="removeUnscrambleWord(${idx})" class="px-3 py-1.5 rounded-xl bg-indigo-600 text-white font-fredoka font-bold text-base btn-3d">${t.w}</button>`).join('');
+      const poolHtml = qRuntime.unscramblePool.map(t => `<button onclick="pickUnscrambleWord(${t.id})" ${t.used ? 'disabled' : ''} class="px-3.5 py-2 rounded-2xl font-fredoka font-bold text-base btn-3d ${t.used ? 'bg-slate-100 text-slate-300 opacity-40' : 'bg-amber-100 hover:bg-amber-200 text-amber-950 border-2 border-amber-300'}">${t.w}</button>`).join('');
+      arena.innerHTML = `
+        ${headerHtml}
+        <div class="bg-amber-50/70 border-2 border-amber-200 rounded-3xl p-4 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="font-bold text-base text-slate-800">${item.prompt}</h3>
+            <button type="button" onclick="speakEnglish('${escapeForJsAttr(item.answer)}')" class="px-3 py-1.5 rounded-xl bg-sky-100 text-sky-900 text-xs font-extrabold btn-3d">🔊 Listen</button>
+          </div>
+          ${state.showCurrentQuestionZh ? `<p class="text-sm font-extrabold text-amber-900 bg-white/80 px-3 py-1 rounded-xl">🇨🇳 ${item.zh}</p>` : ''}
+        </div>
+        <div class="mt-4 space-y-3">
+          <div class="min-h-[56px] p-3 rounded-2xl bg-indigo-50/60 border-2 border-dashed border-indigo-300 flex flex-wrap gap-2 items-center">${builtHtml || '<span class="text-xs font-bold text-slate-400">Tap word cards below...</span>'}</div>
+          <div class="flex flex-wrap gap-2 justify-center">${poolHtml}</div>
+          <div class="flex justify-center gap-3 pt-2">
+            <button onclick="clearUnscramble()" class="px-4 py-2 rounded-2xl bg-slate-100 text-slate-700 font-extrabold text-xs btn-3d">⌫ Clear</button>
+            <button onclick="checkStage2Unscramble()" class="px-5 py-2 rounded-2xl bg-emerald-600 text-white font-fredoka font-bold text-sm btn-3d">✅ Check Sentence</button>
+          </div>
+        </div>
+        <div id="feedbackBox" class="mt-4"></div>
+      `;
+    }
+    function pickUnscrambleWord(id) { const t = qRuntime.unscramblePool.find(x => x.id === id); if (!t || t.used) return; t.used = true; qRuntime.unscrambleBuilt.push(t); renderStage2Unscramble(state.stageIndex[2]); }
+    function removeUnscrambleWord(idx) { const t = qRuntime.unscrambleBuilt[idx]; if (!t) return; t.used = false; qRuntime.unscrambleBuilt.splice(idx, 1); renderStage2Unscramble(state.stageIndex[2]); }
+    function clearUnscramble() { qRuntime.unscramblePool.forEach(t => t.used = false); qRuntime.unscrambleBuilt = []; renderStage2Unscramble(state.stageIndex[2]); }
+    function checkStage2Unscramble() {
+      const qIdx = state.stageIndex[2], item = STAGE2_UNSCRAMBLE[qIdx];
+      const built = qRuntime.unscrambleBuilt.map(t => t.w).join(' ');
+      if (qRuntime.unscrambleBuilt.length < item.words.length) { showToast('⚠️ Place all word blocks first!'); return; }
+      const ok = built === item.answer;
+      logQuestionAttempt('Stage 2: Unscramble', item.zh, built, item.answer, ok, item.zh);
+      if (ok) { speakEnglish(item.answer); rewardCorrectAnswer(2, qIdx, `Correct Sentence: ${item.answer}`, item.zh); }
+      else showWrongFeedback(`Your order: "${built}" — Check capital letters & punctuation!`, item.zh);
+    }
+
+    // STAGE 3 + SMART LONG QUESTIONS
+    function toggleRefPassage() { state.showRefPassage = !state.showRefPassage; renderStage3Reading(state.stageIndex[3]); }
+    function togglePassageLineTranslation(no) { state.revealedLineTranslations[no] = !state.revealedLineTranslations[no]; renderStage3Reading(state.stageIndex[3]); }
+    function speakReadingQuestionPrompt() {
+      const item = STAGE3_READING[state.stageIndex[3]];
+      if (item) speakEnglish(item.question.replace(/^\d+\/\d+\s*(\([^)]+\))?\.\s*/i, ''));
+    }
+    function jumpToStage3LongQuestions() {
+      const idx = STAGE3_READING.findIndex(q => q.type === 'long');
+      if (idx >= 0) jumpToQuestion(3, idx);
+    }
+    function updateLongQDraft(val) { state.longQUserDraft = val; }
+
+    const CH6_2A_LONG_Q_RULES = {
+      40: {
+        requiredConcepts: [
+          { label: 'feeds her puppy and gives it fresh water every morning', zh: '每天早上餵小狗及給新鮮水（feeds / gives fresh water）', patterns: [/feed/i, /water/i] },
+          { label: 'walks it in the park and plays ball after school', zh: '放學後帶小狗去公園散步和玩球（walks / plays ball）', patterns: [/walk/i, /ball/i] }
+        ],
+        grammarTraps: [
+          { pattern: /\b(feed|give|walk|play)\b/i, msgEn: 'Add "-s" ("feeds", "gives", "walks", "plays") for singular Polly / she.', msgZh: 'Polly / she 是第三人稱單數，動詞要加 s（feeds, gives, walks, plays）！' }
+        ]
+      },
+      41: {
+        requiredConcepts: [
+          { label: 'take the puppy home and give it a warm bath', zh: '帶小狗回家並給牠洗溫水澡（take home / warm bath）', patterns: [/bath/i] },
+          { label: 'give it some food and milk', zh: '給牠食物和牛奶（food and milk）', patterns: [/food/i, /milk/i] }
+        ],
+        grammarTraps: []
+      },
+      42: {
+        requiredConcepts: [
+          { label: 'feed the goldfish a little fish food every day', zh: '每天餵一點魚糧（feed ... fish food every day）', patterns: [/feed|food/i] },
+          { label: 'change the water every week', zh: '每星期換水（change the water every week）', patterns: [/water|week/i] }
+        ],
+        grammarTraps: []
+      }
+    };
+
+    function checkStudentLongQuestion(qIdx) {
+      const item = STAGE3_READING[qIdx];
+      const raw = (state.longQUserDraft || '').trim();
+      if (!raw) { showToast('✍️ Please type your English sentence in the box first!'); return; }
+      const issues = [], strengths = [];
+      if (!/^[A-Z]/.test(raw)) issues.push({ titleEn: 'Missing Capital Letter at the Start', titleZh: '句首未用大楷字母', fixEn: `Start with a capital letter: "${raw.charAt(0).toUpperCase() + raw.slice(1)}"`, fixZh: `英文句子第一個字母必須大楷，請把開頭改為 "${raw.charAt(0).toUpperCase()}"。` });
+      else strengths.push('Capital letter at the beginning (句首大楷正確)');
+
+      if (!/[.!?]$/.test(raw)) issues.push({ titleEn: 'Missing Full Stop (.) at the End', titleZh: '句尾漏了句號（.）', fixEn: 'End your sentence with a full stop (.).', fixZh: '完整句子結尾一定要加上句號（.）！' });
+      else strengths.push('Proper ending punctuation (句尾標點正確)');
+
+      if (raw.split(/\s+/).filter(Boolean).length < 4) issues.push({ titleEn: 'Incomplete Sentence (Too Short)', titleZh: '句子不完整（太短）', fixEn: 'Write a full sentence with a Subject + Verb.', fixZh: '要用「主語 + 動詞」寫成完整句子！' });
+
+      const rule = CH6_2A_LONG_Q_RULES[qIdx];
+      if (rule) {
+        rule.requiredConcepts.forEach(c => {
+          if (c.patterns.some(rx => rx.test(raw))) strengths.push(`Included key point: ${c.label}（已包含重點：${c.zh}）`);
+          else issues.push({ titleEn: `Missing Key Information: ${c.label}`, titleZh: `寫漏了關鍵內容：${c.zh}`, fixEn: `Include "${c.label}" in your answer.`, fixZh: `請回到課文找出「${c.zh}」並寫進句子裡。` });
+        });
+        rule.grammarTraps.forEach(trap => {
+          if (trap.pattern.test(raw)) issues.push({ titleEn: `Grammar Tip: ${trap.msgEn}`, titleZh: `文法修正：${trap.msgZh}`, fixEn: trap.msgEn, fixZh: trap.msgZh });
+        });
+      }
+
+      if (issues.length === 0) {
+        state.longQGuideRevealed = true;
+        state.longQFeedbackHtml = `<div class="p-3.5 rounded-2xl bg-emerald-50 border-2 border-emerald-400 space-y-1.5 animate-pop"><div class="font-fredoka font-bold text-base text-emerald-800">🌟 Awesome Full Sentence! 寫得非常完整準確！</div><ul class="text-xs font-bold text-emerald-900 list-disc pl-4">${strengths.map(s => `<li>✅ ${s}</li>`).join('')}</ul></div>`;
+        logQuestionAttempt('Stage 3: Long Question', item.question, raw, item.modelAnswer, true, 'All key points & grammar correct!');
+        renderStage3Reading(qIdx);
+        rewardCorrectAnswer(3, qIdx, `Well done! Model Answer: ${item.modelAnswer}`, item.howToAnswerZh);
+      } else {
+        logQuestionAttempt('Stage 3: Long Question', item.question, raw, item.modelAnswer, false, issues.map(i => i.titleEn).join(' | '));
+        state.longQFeedbackHtml = `
+          <div class="p-4 rounded-2xl bg-rose-50 border-2 border-rose-300 space-y-2.5 animate-pop text-left">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="font-fredoka font-bold text-base text-rose-800">🔍 Let’s Improve Your Answer (找出需要修改的地方)：</div>
+              <button type="button" onclick="speakCantonese('${escapeForJsAttr(issues.map(i => i.fixZh).join(' '))}')" class="px-3 py-1 rounded-xl bg-amber-500 text-white text-xs font-extrabold btn-3d">🔊 聽中文批改提示</button>
+            </div>
+            ${strengths.length > 0 ? `<div class="bg-emerald-50 p-2.5 rounded-xl border border-emerald-200 text-xs font-bold text-emerald-900"><div class="font-black">👍 Good parts:</div><ul class="list-disc pl-4">${strengths.map(s => `<li>${s}</li>`).join('')}</ul></div>` : ''}
+            <div class="space-y-2">${issues.map((iss, idx) => `<div class="bg-white p-2.5 rounded-xl border border-rose-200 text-xs space-y-1"><div class="font-black text-rose-700">❌ ${idx + 1}. ${iss.titleEn}（${iss.titleZh}）</div><div class="font-bold text-slate-700">💡 ${iss.fixEn}</div><div class="font-extrabold text-amber-900">🇨🇳 改法：${iss.fixZh}</div></div>`).join('')}</div>
+          </div>
+        `;
+        renderStage3Reading(qIdx);
+      }
+    }
+
+    function revealLongQGuideAndComplete(qIdx) {
+      const item = STAGE3_READING[qIdx];
+      state.longQGuideRevealed = true;
+      logQuestionAttempt('Stage 3: Long Question', item.question, (state.longQUserDraft || '').trim() || '(Guided Practice)', item.modelAnswer, true, item.howToAnswerEn);
+      renderStage3Reading(qIdx);
+      rewardCorrectAnswer(3, qIdx, `Model Answer: ${item.modelAnswer}`, item.howToAnswerZh);
+    }
+
+    function renderStage3Reading(qIdx) {
+      const item = STAGE3_READING[qIdx];
+      if (!item) return;
+      const isLongQ = item.type === 'long';
+      const arena = document.getElementById('stageArena');
+      const headerHtml = renderStageHeaderBar(3, qIdx, STAGE3_READING.length, 'STAGE 3: READING, TRUE/FALSE & LONG QUESTIONS (43 QUESTIONS)', 'Read the English passages and answer all 40 MC/TF + 3 Long Questions!');
+
+      const passageDrawerHtml = state.showRefPassage ? `
+        <div class="mt-3 space-y-3 bg-white p-3.5 rounded-2xl border-2 border-sky-200 max-h-80 overflow-y-auto">
+          ${REFERENCE_PASSAGES.map(p => `
+            <div class="p-3 rounded-2xl bg-sky-50/70 border border-sky-200 space-y-2">
+              <h4 class="font-fredoka font-bold text-sm text-sky-950">${p.title}</h4>
+              <div class="space-y-1.5">
+                ${p.lines.map(l => `
+                  <div class="bg-white p-2.5 rounded-xl border border-slate-100 text-xs space-y-1">
+                    <div class="flex items-start justify-between gap-2">
+                      <div class="font-bold text-slate-800"><span class="bg-indigo-100 text-indigo-800 px-1.5 rounded font-extrabold mr-1">${l.no}</span>${l.en}</div>
+                      <div class="flex items-center gap-1 shrink-0">
+                        <button onclick="speakEnglish('${escapeForJsAttr(l.en)}')" class="px-2 py-0.5 rounded-lg bg-sky-100 text-sky-900 font-extrabold">🔊</button>
+                        <button onclick="togglePassageLineTranslation('${l.no}')" class="px-2 py-0.5 rounded-lg bg-amber-100 text-amber-900 font-extrabold">🇨🇳</button>
+                      </div>
+                    </div>
+                    ${state.revealedLineTranslations[l.no] ? `<div class="text-[11px] text-amber-950 bg-amber-50 px-2 py-1 rounded-lg font-bold">🇨🇳 ${l.zh}</div>` : ''}
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      ` : '';
+
+      let optionsHtml = '';
+      if (isLongQ) {
+        optionsHtml = `
+          <div class="mt-4 bg-indigo-50/70 border-2 border-indigo-200 rounded-3xl p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="px-2.5 py-0.5 rounded-full bg-indigo-600 text-white text-xs font-extrabold">${item.passageTag}</span>
+              <span class="text-xs font-extrabold text-indigo-800">✍️ Write a complete sentence &amp; tap Check My Answer!</span>
+            </div>
+            <textarea rows="2" oninput="updateLongQDraft(this.value)" placeholder="Type your full sentence here..." class="w-full rounded-2xl border-2 border-indigo-200 p-3 text-sm font-bold text-slate-800 bg-white">${state.longQUserDraft || ''}</textarea>
+            <div class="flex flex-wrap items-center justify-center gap-2.5">
+              <button type="button" onclick="checkStudentLongQuestion(${qIdx})" class="px-5 py-2.5 rounded-2xl bg-emerald-600 text-white font-fredoka font-bold text-sm btn-3d">✅ 提交並檢查我的答案 (Check My Answer)</button>
+              <button type="button" onclick="revealLongQGuideAndComplete(${qIdx})" class="px-4 py-2.5 rounded-2xl bg-indigo-600 text-white font-fredoka font-bold text-xs btn-3d">💡 查看參考答案 &amp; 教點答</button>
+            </div>
+            ${state.longQFeedbackHtml || ''}
+            ${state.longQGuideRevealed ? `
+              <div class="p-4 rounded-2xl bg-white border-2 border-emerald-400 space-y-3 animate-pop">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs font-black text-emerald-700">✅ Model Answer:</span>
+                  <button type="button" onclick="speakEnglish('${escapeForJsAttr(item.modelAnswer)}')" class="px-3 py-1 rounded-xl bg-emerald-600 text-white text-xs font-extrabold">🔊 Listen</button>
+                </div>
+                <p class="font-fredoka font-bold text-base text-slate-900 bg-emerald-50 px-3 py-2 rounded-xl">${item.modelAnswer}</p>
+                <div class="p-3 rounded-2xl bg-amber-50 border border-amber-300 space-y-1.5">
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs font-black text-amber-950">👩‍🏫 Step-by-Step Guide:</span>
+                    <button type="button" onclick="speakCantonese('${escapeForJsAttr(item.howToAnswerZh)}')" class="px-2.5 py-1 rounded-lg bg-amber-500 text-white text-[11px] font-extrabold">🔊 聽中文教學</button>
+                  </div>
+                  <p class="text-xs font-bold text-slate-700">${item.howToAnswerEn}</p>
+                  <p class="text-xs font-extrabold text-amber-950 bg-white p-2 rounded-xl">${item.howToAnswerZh}</p>
+                </div>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      } else if (item.type === 'tf') {
+        optionsHtml = `
+          <div class="mt-4 grid grid-cols-2 gap-4">
+            <button onclick="checkStage3Reading('True')" class="p-4 rounded-2xl bg-emerald-500 text-white font-fredoka font-bold text-xl btn-3d">⭕ True</button>
+            <button onclick="checkStage3Reading('False')" class="p-4 rounded-2xl bg-rose-500 text-white font-fredoka font-bold text-xl btn-3d">❌ False</button>
+          </div>
+        `;
+      } else {
+        optionsHtml = `
+          <div class="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            ${qRuntime.shuffledOptions.map(opt => `
+              <div class="flex items-center gap-1.5">
+                <button onclick="checkStage3Reading('${escapeForJsAttr(opt)}')" class="flex-1 p-3.5 rounded-2xl border-2 font-bold text-sm btn-3d text-left bg-white hover:bg-indigo-50 border-indigo-200">${opt}</button>
+                <button type="button" onclick="speakEnglish('${escapeForJsAttr(opt)}')" class="px-3 py-3.5 rounded-2xl bg-sky-100 text-sky-900 text-xs font-extrabold btn-3d">🔊</button>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }
+
+      arena.innerHTML = `
+        ${headerHtml}
+        <div class="bg-sky-50 border-2 border-sky-200 rounded-3xl p-3.5 space-y-2">
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="toggleRefPassage()" class="flex-1 py-2 px-3 rounded-2xl bg-sky-600 text-white font-fredoka font-bold text-xs md:text-sm btn-3d">📜 ${state.showRefPassage ? 'Hide Passages' : 'Open Passages (L01–L17)'}</button>
+            <button type="button" onclick="jumpToStage3LongQuestions()" class="py-2 px-3 rounded-2xl bg-indigo-600 text-white font-fredoka font-bold text-xs md:text-sm btn-3d">✍️ Long Qs (Q41–Q43)</button>
+          </div>
+          ${passageDrawerHtml}
+        </div>
+        <div class="mt-4 bg-white border-2 border-indigo-100 rounded-3xl p-4 space-y-2">
+          <div class="flex items-start justify-between gap-2">
+            <h3 class="font-bold text-base md:text-lg text-slate-900">${item.question}</h3>
+            <button onclick="speakReadingQuestionPrompt()" class="px-2.5 py-1 rounded-xl bg-indigo-100 text-indigo-800 text-xs font-extrabold shrink-0">🔊 Listen</button>
+          </div>
+          ${state.showCurrentQuestionZh ? `<p class="text-xs font-bold text-amber-950 bg-amber-50 px-3 py-1.5 rounded-xl">🇨🇳 ${item.zhQ}</p>` : ''}
+        </div>
+        ${optionsHtml}
+        <div id="feedbackBox" class="mt-4"></div>
+      `;
+    }
+    function checkStage3Reading(chosen) {
+      const qIdx = state.stageIndex[3], item = STAGE3_READING[qIdx];
+      const ok = chosen === item.answer;
+      logQuestionAttempt('Stage 3: Reading & T/F', item.question, chosen, item.answer, ok, item.explain);
+      if (ok) rewardCorrectAnswer(3, qIdx, item.explain, item.zhQ);
+      else showWrongFeedback('Open the English passages above to check the key details.', item.zhQ);
+    }
+
+    // STAGE 4, 5, 6, 7
+    function renderStage4Proofreading(qIdx) {
+      const item = STAGE4_PROOFREADING[qIdx];
+      const arena = document.getElementById('stageArena');
+      const headerHtml = renderStageHeaderBar(4, qIdx, STAGE4_PROOFREADING.length, 'STAGE 4: PROOFREADING (20 QUESTIONS)', 'Step 1: Tap the wrong word. Step 2: Choose the correction!');
+      const step1Html = item.sentence.split(' ').map(tok => {
+        const clean = tok.replace(/[^a-zA-Z]/g, '');
+        const sel = qRuntime.proofPickedWord === clean;
+        return `<button onclick="pickProofreadingWord('${clean}')" class="px-3 py-2 rounded-2xl font-fredoka font-bold text-lg btn-3d border-2 ${sel ? 'bg-rose-600 text-white border-rose-700' : 'bg-white text-slate-800 border-slate-200'}">${tok}</button>`;
+      }).join(' ');
+      arena.innerHTML = `
+        ${headerHtml}
+        <div class="bg-rose-50/70 border-2 border-rose-200 rounded-3xl p-4 space-y-3 text-center">
+          <p class="text-xs font-extrabold text-rose-800">Step 1: Tap the wrong word:</p>
+          <div class="flex flex-wrap justify-center gap-2">${step1Html}</div>
+          ${qRuntime.proofStep === 2 ? `
+            <div class="pt-3 border-t border-rose-200 space-y-2 animate-pop">
+              <p class="text-xs font-extrabold text-indigo-800">Step 2: Change "${item.wrongWord}" to:</p>
+              <div class="flex flex-wrap justify-center gap-2">
+                ${item.choices.map(ch => `<button onclick="checkStage4Correction('${ch}')" class="px-4 py-2 rounded-2xl bg-indigo-600 text-white font-fredoka font-bold text-base btn-3d">${ch}</button>`).join('')}
+              </div>
+            </div>
+          ` : ''}
+        </div>
+        <div id="feedbackBox" class="mt-4"></div>
+      `;
+    }
+    function pickProofreadingWord(w) {
+      const qIdx = state.stageIndex[4], item = STAGE4_PROOFREADING[qIdx];
+      qRuntime.proofPickedWord = w;
+      if (w.toLowerCase() === item.wrongWord.toLowerCase()) { qRuntime.proofStep = 2; renderStage4Proofreading(qIdx); showToast('✅ Found it! Now pick the correction.'); }
+      else { renderStage4Proofreading(qIdx); showWrongFeedback(`"${w}" is correct! Hint: ${item.hint}`, item.hint); }
+    }
+    function checkStage4Correction(chosen) {
+      const qIdx = state.stageIndex[4], item = STAGE4_PROOFREADING[qIdx];
+      const ok = chosen === item.correctWord;
+      logQuestionAttempt('Stage 4: Proofreading', item.sentence, `${item.wrongWord} -> ${chosen}`, `${item.wrongWord} -> ${item.correctWord}`, ok, item.explain);
+      if (ok) rewardCorrectAnswer(4, qIdx, item.explain, item.hint);
+      else showWrongFeedback(item.hint, item.hint);
+    }
+
+    function renderStage5Grammar(qIdx) {
+      const item = STAGE5_GRAMMAR[qIdx];
+      const arena = document.getElementById('stageArena');
+      const headerHtml = renderStageHeaderBar(5, qIdx, STAGE5_GRAMMAR.length, 'STAGE 5: GRAMMAR (20 QUESTIONS)', 'Choose the correct word.');
+      arena.innerHTML = `
+        ${headerHtml}
+        <div class="bg-emerald-50/70 border-2 border-emerald-200 rounded-3xl p-5 space-y-2">
+          <h3 class="font-fredoka font-bold text-xl text-slate-900">${item.prompt}</h3>
+          ${state.showCurrentQuestionZh ? `<p class="text-xs font-extrabold text-emerald-900 bg-white/80 px-3 py-1.5 rounded-xl">🇨🇳 ${item.zh}</p>` : ''}
+        </div>
+        <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
+          ${qRuntime.shuffledOptions.map(opt => `<button onclick="checkStage5Grammar('${opt}')" class="p-3.5 rounded-2xl border-2 font-fredoka font-bold text-lg btn-3d bg-white hover:bg-emerald-50 border-emerald-200">${opt}</button>`).join('')}
+        </div>
+        <div id="feedbackBox" class="mt-4"></div>
+      `;
+    }
+    function checkStage5Grammar(chosen) {
+      const qIdx = state.stageIndex[5], item = STAGE5_GRAMMAR[qIdx];
+      const ok = chosen === item.answer;
+      logQuestionAttempt('Stage 5: Grammar', item.prompt, chosen, item.answer, ok, item.explain);
+      if (ok) rewardCorrectAnswer(5, qIdx, item.explain, item.zh);
+      else showWrongFeedback(item.explain, item.zh);
+    }
+
+    function renderStage6Tenses(qIdx) {
+      const item = STAGE6_TENSES[qIdx];
+      const arena = document.getElementById('stageArena');
+      const headerHtml = renderStageHeaderBar(6, qIdx, STAGE6_TENSES.length, 'STAGE 6: TENSES (PRESENT TENSES ONLY • 20 QUESTIONS)', 'Look at the highlighted Time Clue Words and pick the right present verb!');
+      arena.innerHTML = `
+        ${headerHtml}
+        <div class="bg-amber-50/80 border-2 border-amber-300 rounded-3xl p-5 space-y-2">
+          <p class="font-bold text-lg md:text-xl leading-relaxed text-slate-900">${item.story}</p>
+          ${state.showCurrentQuestionZh ? `<p class="text-xs font-extrabold text-amber-900 bg-white/80 px-3 py-1.5 rounded-xl">🇨🇳 ${item.zh}</p>` : ''}
+        </div>
+        <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
+          ${qRuntime.shuffledOptions.map(opt => `<button onclick="checkStage6Tenses('${opt}')" class="p-3.5 rounded-2xl border-2 font-fredoka font-bold text-lg btn-3d bg-white hover:bg-amber-50 border-amber-300">${opt}</button>`).join('')}
+        </div>
+        <div id="feedbackBox" class="mt-4"></div>
+      `;
+    }
+    function checkStage6Tenses(chosen) {
+      const qIdx = state.stageIndex[6], item = STAGE6_TENSES[qIdx];
+      const ok = chosen === item.answer;
+      logQuestionAttempt('Stage 6: Tenses', item.story.replace(/<[^>]*>/g, ''), chosen, item.answer, ok, item.explain);
+      if (ok) rewardCorrectAnswer(6, qIdx, item.explain, item.zh);
+      else showWrongFeedback(item.explain, item.zh);
+    }
+
+    function renderStage7QuestionWords(qIdx) {
+      const item = STAGE7_QUESTION_WORDS[qIdx];
+      const arena = document.getElementById('stageArena');
+      const headerHtml = renderStageHeaderBar(7, qIdx, STAGE7_QUESTION_WORDS.length, 'STAGE 7: QUESTION WORDS (20 QUESTIONS)', 'Choose the right question word (How / What / Where / Who / When).');
+      arena.innerHTML = `
+        ${headerHtml}
+        <div class="bg-purple-50/70 border-2 border-purple-200 rounded-3xl p-5 space-y-2">
+          <h3 class="font-fredoka font-bold text-xl text-slate-900">${item.prompt}</h3>
+          ${state.showCurrentQuestionZh ? `<p class="text-xs font-extrabold text-purple-900 bg-white/80 px-3 py-1.5 rounded-xl">🇨🇳 ${item.zh}</p>` : ''}
+        </div>
+        <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
+          ${qRuntime.shuffledOptions.map(opt => `<button onclick="checkStage7QuestionWords('${opt}')" class="p-3.5 rounded-2xl border-2 font-fredoka font-bold text-lg btn-3d bg-white hover:bg-purple-50 border-purple-200">${opt}</button>`).join('')}
+        </div>
+        <div id="feedbackBox" class="mt-4"></div>
+      `;
+    }
+    function checkStage7QuestionWords(chosen) {
+      const qIdx = state.stageIndex[7], item = STAGE7_QUESTION_WORDS[qIdx];
+      const ok = chosen === item.answer;
+      logQuestionAttempt('Stage 7: Question Words', item.prompt, chosen, item.answer, ok, item.explain);
+      if (ok) rewardCorrectAnswer(7, qIdx, item.explain, item.zh);
+      else showWrongFeedback(item.explain, item.zh);
+    }
+
+    // =========================================================================
+    // SHARED UI, PET GARDEN, CLOUD SYNC, PARENT & TEACHER PORTAL
+    // =========================================================================
+    function getStageTotalCount(sIdx) {
+      return [STAGE0_VOCAB.length, STAGE1_READ_ALOUD.length, STAGE2_UNSCRAMBLE.length, STAGE3_READING.length, STAGE4_PROOFREADING.length, STAGE5_GRAMMAR.length, STAGE6_TENSES.length, STAGE7_QUESTION_WORDS.length][sIdx] || 20;
+    }
+    function recalculateCumulativeTotalScore() {
+      const doneSum = (state.stageCompleted || []).reduce((a, b) => a + Number(b || 0), 0);
+      state.chapterScoresMap[CHAPTER_ID] = doneSum * 15;
+      state.chapterScoresMap[`${CHAPTER_ID}_meta`] = { cs: state.currentStage, sc: state.stageCompleted, si: state.stageIndex, sm: state.stageSolvedMap };
+      const mapTotal = Object.entries(state.chapterScoresMap).filter(([k]) => !k.endsWith('_meta')).reduce((sum, [, v]) => sum + Number(v || 0), 0);
+      state.score = Math.max(Number(state.score || 0), mapTotal);
+    }
+    function saveProgress(pushCloud = false) {
+      if (!state.studentId) return;
+      recalculateCumulativeTotalScore();
+      try { localStorage.setItem(STORAGE_CHAPTER_PREFIX + state.studentId, JSON.stringify({ currentStage: state.currentStage, stageIndex: state.stageIndex, stageCompleted: state.stageCompleted, stageSolvedMap: state.stageSolvedMap, attemptLogs: state.attemptLogs.slice(-60) })); } catch (e) {}
+      const sharedRecord = {
+        studentId: state.studentId, className: state.className, classNo: state.classNo, studentName: state.studentName,
+        coins: state.coins, score: state.score, totalScore: state.score, petExp: state.petExp, petLove: state.petLove,
+        ownedPets: state.ownedPets, activeSquad: state.activeSquad, petNames: buildPackedPetNamesForCloud(),
+        foodBag: state.foodBag, items: state.items, chapterScoresMap: state.chapterScoresMap,
+        stageCompleted: state.stageCompleted, stageIndex: state.stageIndex, currentStage: state.currentStage,
+        attemptLogs: state.attemptLogs.slice(-60), updatedAt: new Date().toISOString()
+      };
+      try { localStorage.setItem(STORAGE_SHARED_PREFIX + state.studentId, JSON.stringify(sharedRecord)); } catch (e) {}
+      const roster = getGlobalRoster(); roster[state.studentId] = sharedRecord; saveGlobalRoster(roster);
+      if (pushCloud && GOOGLE_SHEET_API_URL) {
+        fetch(GOOGLE_SHEET_API_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'upsert', chapter: CHAPTER_ID, ...sharedRecord, ownedPets: JSON.stringify(sharedRecord.ownedPets), activeSquad: JSON.stringify(sharedRecord.activeSquad), petNames: JSON.stringify(sharedRecord.petNames), foodBag: JSON.stringify(sharedRecord.foodBag), items: JSON.stringify(buildPackedItemsForCloud()), chapterScoresMap: JSON.stringify(sharedRecord.chapterScoresMap), stageCompleted: JSON.stringify(sharedRecord.stageCompleted), stageIndex: JSON.stringify(sharedRecord.stageIndex) }) }).catch(() => {});
+      }
+    }
+    async function syncFromGoogleSheet(silent = false) {
+      if (!GOOGLE_SHEET_API_URL) return;
+      try {
+        const res = await fetch(`${GOOGLE_SHEET_API_URL}?t=${Date.now()}`);
+        const json = await res.json();
+        const rows = Array.isArray(json) ? json : (json.data || json.records || json.students || json.rows || []);
+        const roster = getGlobalRoster();
+        rows.forEach(raw => { const norm = normalizeCloudRecord(raw); if (norm) roster[norm.studentId] = norm; });
+        saveGlobalRoster(roster);
+        if (!silent) showToast('☁️ Synced from Cloud!');
+      } catch (e) {}
+    }
+    async function refreshLeaderboardFromCloud() { await syncFromGoogleSheet(false); renderLeaderboard(); }
+
+    function updateAllUI() { updateHeaderAndPetUI(); updateRateButtonsUI(); renderStageTabs(); renderCurrentStage(); renderLeaderboard(); }
+    function updateHeaderAndPetUI() {
+      recalculateCumulativeTotalScore();
+      document.getElementById('headerStudentInfo').textContent = `${state.className} (${state.classNo}) ${state.studentName}`;
+      document.getElementById('headerScore').textContent = state.score;
+      document.getElementById('headerCoins').textContent = state.coins;
+      const lv = Math.max(1, Math.floor(Number(state.petExp || 0) / 80) + 1);
+      const emojis = (state.activeSquad.length > 0 ? state.activeSquad : state.ownedPets).map(id => PET_CATALOG.find(p => p.id === id)?.emoji || '').join('');
+      document.getElementById('headerPetStrip').innerHTML = emojis ? `<span>${emojis}</span> <span class="text-[10px] font-extrabold bg-amber-100 text-amber-800 px-1.5 rounded-full">Lv.${lv}</span>` : `<span class="text-[11px] font-bold text-slate-500">🥚 (40🪙)</span>`;
+      document.getElementById('squadSummaryBadge').textContent = `${state.ownedPets.length} Owned • Lv.${lv}`;
+      renderCozyPetGarden();
+    }
+    function renderStageTabs() {
+      let doneStages = 0;
+      for (let i = 0; i < TOTAL_STAGES; i++) if ((state.stageCompleted[i] || 0) >= getStageTotalCount(i)) doneStages++;
+      document.getElementById('stageCompletionBanner').innerHTML = `<span class="font-extrabold text-indigo-900">🏁 2A Ch.6 Progress: Completed <span class="text-emerald-700 font-black">${doneStages} / ${TOTAL_STAGES}</span> Stages (187 Items)</span>`;
+      document.getElementById('stageNavTabs').innerHTML = STAGE_META.map((m, idx) => {
+        const active = state.currentStage === idx, done = state.stageCompleted[idx] || 0, total = getStageTotalCount(idx), isDone = done >= total;
+        const cls = active ? 'bg-indigo-600 text-white shadow' : (isDone ? 'bg-emerald-50 text-emerald-900 border border-emerald-400' : 'bg-slate-100 text-slate-700 border border-slate-200');
+        return `<button onclick="selectStage(${idx})" class="px-1.5 py-1.5 rounded-xl text-[11px] font-extrabold flex flex-col items-center ${cls}"><div>${isDone ? '✅' : m.icon} ${m.label.replace(/^\d+\.\s*/, '')}</div><span class="text-[9px]">${isDone ? 'Done' : `${done}/${total}`}</span></button>`;
+      }).join('');
+    }
+    function renderStageHeaderBar(sIdx, qIdx, total, badgeTitle, subtitle) {
+      const pct = Math.round(((qIdx + 1) / total) * 100);
+      const solved = state.stageSolvedMap[sIdx] || [];
+      const opts = Array.from({ length: total }, (_, i) => `<option value="${i}" ${i === qIdx ? 'selected' : ''}>Q${i + 1}${solved.includes(i) ? ' ✅' : ''}</option>`).join('');
+      return `
+        <div class="space-y-2 mb-4">
+          <div class="flex flex-wrap items-center justify-between gap-1.5">
+            <span class="bg-indigo-100 text-indigo-800 text-[11px] font-extrabold px-3 py-1 rounded-full">${badgeTitle}</span>
+            <div class="flex items-center gap-1.5">${renderChineseToggleButton()}</div>
+          </div>
+          <p class="text-xs font-bold text-slate-600">${subtitle}</p>
+          <div class="flex items-center gap-2">
+            <span class="font-fredoka font-bold text-base text-indigo-900">Q${qIdx + 1} / ${total}</span>
+            <select onchange="jumpToQuestion(${sIdx}, this.value)" class="rounded-xl border border-slate-300 px-2 py-0.5 text-xs font-extrabold bg-white">${opts}</select>
+            <span class="text-xs font-extrabold text-emerald-700">(Solved ${solved.length}/${total})</span>
+          </div>
+          <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden"><div class="h-full bg-gradient-to-r from-indigo-500 to-pink-500" style="width:${pct}%"></div></div>
+        </div>
+      `;
+    }
+    function renderCurrentStage() {
+      const s = state.currentStage, q = state.stageIndex[s] || 0;
+      if (s === 0) renderStage0Vocab(q);
+      else if (s === 1) renderStage1ReadAloud(q);
+      else if (s === 2) renderStage2Unscramble(q);
+      else if (s === 3) renderStage3Reading(q);
+      else if (s === 4) renderStage4Proofreading(q);
+      else if (s === 5) renderStage5Grammar(q);
+      else if (s === 6) renderStage6Tenses(q);
+      else if (s === 7) renderStage7QuestionWords(q);
+    }
+
+    function toggleMobileHeaderDrawer() { document.getElementById('headerDrawer').classList.toggle('hidden'); }
+    function setSpeechRate(r) { state.speechRate = Number(r); updateRateButtonsUI(); showToast(`🔊 Speed: ${r}x`); }
+    function updateRateButtonsUI() {
+      [0.5, 0.75, 1.0].forEach(r => {
+        const b = document.getElementById(`rateBtn-${r}`);
+        if (b) b.className = Number(state.speechRate) === r ? 'rate-btn px-2 py-1 rounded-lg text-[11px] font-extrabold bg-sky-600 text-white' : 'rate-btn px-2 py-1 rounded-lg text-[11px] font-extrabold text-sky-900';
+      });
+    }
+    function openPetShopModal() { document.getElementById('shopCoinsDisplay').textContent = state.coins; renderShopBody(); document.getElementById('petShopModal').classList.remove('hidden'); }
+    function switchShopTab(tab) { state.shopTab = tab; renderShopBody(); }
+    function renderShopBody() {
+      const body = document.getElementById('shopBody');
+      if (state.shopTab === 'pets') {
+        body.innerHTML = `<div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">${PET_CATALOG.map(p => {
+          const owned = state.ownedPets.includes(p.id);
+          return `<div class="p-3 rounded-2xl border-2 ${owned ? 'bg-emerald-50 border-emerald-300' : 'bg-white border-pink-100'} flex flex-col items-center text-center space-y-1.5"><div class="text-4xl">${p.emoji}</div><div class="font-extrabold text-xs">${p.name}</div><div class="text-[10px] text-slate-500">Fav: ${p.favLabel}</div>${owned ? '<span class="px-3 py-1 rounded-xl bg-emerald-600 text-white text-[11px] font-extrabold">✅ Owned</span>' : `<button onclick="adoptPet('${p.id}')" class="w-full py-1.5 rounded-xl bg-pink-500 text-white text-xs font-extrabold btn-3d">🪙 ${p.cost} Adopt</button>`}</div>`;
+        }).join('')}</div>`;
+      } else {
+        body.innerHTML = `<div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">${PET_SUPPLIES.map(item => `<div class="p-3 rounded-2xl border-2 bg-amber-50/50 border-amber-200 flex items-center justify-between gap-2"><div class="flex items-center gap-2.5"><span class="text-3xl">${item.emoji}</span><div><div class="font-extrabold text-xs">${item.name}</div><div class="text-[10px] text-slate-500">${item.desc}</div></div></div><button onclick="buySupplyItem('${item.id}')" class="px-3 py-1.5 rounded-xl bg-amber-500 text-white text-xs font-extrabold btn-3d">🪙 ${item.cost}</button></div>`).join('')}</div>`;
+      }
+    }
+    function adoptPet(id) {
+      const p = PET_CATALOG.find(x => x.id === id);
+      if (!p || state.ownedPets.includes(id)) return;
+      if (state.coins < p.cost) { showToast(`🪙 Need ${p.cost} coins!`); return; }
+      state.coins -= p.cost; state.ownedPets.push(id); state.activeSquad.push(id); state.petExp += 25;
+      saveProgress(true); updateHeaderAndPetUI(); renderShopBody(); showToast(`🎉 Adopted ${p.emoji} ${p.name}!`);
+    }
+    function buySupplyItem(id) {
+      const item = PET_SUPPLIES.find(x => x.id === id);
+      if (!item || state.coins < item.cost) { showToast('🪙 Not enough coins!'); return; }
+      state.coins -= item.cost;
+      if (item.category === 'toy') state.items.push(id); else state.foodBag[id] = (state.foodBag[id] || 0) + 1;
+      saveProgress(true); updateHeaderAndPetUI(); renderShopBody(); showToast(`🛍️ Bought ${item.emoji}!`);
+    }
+    function togglePetGardenVisibility() {
+      state.showPetGarden = !state.showPetGarden;
+      document.getElementById('petGardenCollapsiblePanel').classList.toggle('hidden', !state.showPetGarden);
+      renderCozyPetGarden();
+    }
+    function petAndHugAll() { state.petLove += 1; state.petExp += 5; saveProgress(true); updateHeaderAndPetUI(); showToast('🤗 Hugged pets! +1 ❤️'); }
+    function triggerPondRestAction() {} function triggerTreeClimbAction() {} function triggerKoalaTreeAction() {} function triggerPlayBallAction() {} function triggerSleepBedAction() {}
+    function handleGardenGroundClick() {} function handleGardenGardenDrop() {} function resetGardenItemPositions() {}
+    function startGardenSimulationLoop() {}
+    function renderCozyPetGarden() {
+      const petsLayer = document.getElementById('gardenPetsLayer');
+      const activeIds = state.activeSquad.length > 0 ? state.activeSquad : state.ownedPets;
+      if (petsLayer) {
+        petsLayer.innerHTML = activeIds.length === 0
+          ? '<div class="h-full flex items-center justify-center text-xs font-extrabold text-emerald-950/80">🥚 Visit Pet Shop to adopt your first pet!</div>'
+          : activeIds.map((pid, idx) => {
+              const meta = PET_CATALOG.find(p => p.id === pid);
+              if (!meta) return '';
+              return `<div style="left:${24 + idx * 18}%; top:68%;" class="absolute -translate-x-1/2 -translate-y-1/2 flex flex-col items-center"><div class="text-3xl">${meta.emoji}</div><span class="bg-white/90 text-[10px] font-extrabold px-1.5 rounded-full">${meta.name}</span></div>`;
+            }).join('');
+      }
+    }
+
+    function setLeaderboardFilter(f) { state.lbFilter = f; renderLeaderboard(); }
+    function renderLeaderboard() {
+      const roster = Object.values(getGlobalRoster());
+      let list = state.lbFilter === 'class' ? roster.filter(s => normalizeClassLabel(s.className) === state.className) : roster;
+      list.sort((a, b) => (b.totalScore || 0) - (a.totalScore || 0));
+      document.getElementById('leaderboardList').innerHTML = list.map((stu, idx) => `
+        <div onclick="inspectClassmate('${stu.studentId}')" class="p-2.5 rounded-2xl border-2 cursor-pointer flex items-center justify-between ${stu.studentId === state.studentId ? 'bg-indigo-50 border-indigo-400' : 'bg-white border-slate-100'}">
+          <div class="font-extrabold text-xs md:text-sm">${idx + 1}. ${normalizeClassLabel(stu.className)} (${stu.classNo}) ${stu.studentName}</div>
+          <div class="font-fredoka font-bold text-indigo-700">${stu.totalScore || 0} pts • 🪙 ${stu.coins || 0}</div>
+        </div>
+      `).join('') || '<div class="text-center text-xs text-slate-400 py-4">No records yet!</div>';
+    }
+    function inspectClassmate(id) {
+      const stu = getGlobalRoster()[id]; if (!stu) return;
+      document.getElementById('inspectTitle').textContent = `${stu.studentName}'s Pets`;
+      document.getElementById('inspectBody').innerHTML = `<div class="text-xs font-extrabold">🏆 Score: ${stu.totalScore || 0} pts • 🪙 Coins: ${stu.coins || 0}</div>`;
+      document.getElementById('inspectModal').classList.remove('hidden');
+    }
+
+    async function openParentPortalFromLogin() {
+      const cls = document.getElementById('loginClass').value.trim(), no = document.getElementById('loginNo').value.trim(), name = document.getElementById('loginName').value.trim();
+      if (!cls || !no || !name) { showToast('⚠️ Enter Class, No. & Name first!'); return; }
+      await syncFromGoogleSheet(true);
+      const stu = findExistingStudentRecord(cls, no, name);
+      if (!stu) { showToast('ℹ️ No record found yet.'); return; }
+      renderParentPortalContent(stu); document.getElementById('parentPortalModal').classList.remove('hidden');
+    }
+    function openParentPortal() {
+      const stu = getGlobalRoster()[state.studentId] || state;
+      renderParentPortalContent(stu); document.getElementById('parentPortalModal').classList.remove('hidden');
+    }
+    function renderParentPortalContent(stu) {
+      const logs = stu.attemptLogs || [];
+      const wrong = logs.filter(l => !l.isCorrect);
+      document.getElementById('parentPortalBody').innerHTML = `
+        <div class="bg-emerald-50 p-3.5 rounded-2xl border border-emerald-200 text-xs font-extrabold">👦 ${normalizeClassLabel(stu.className)} (${stu.classNo}) ${stu.studentName} • 🏆 ${stu.totalScore || stu.score || 0} pts</div>
+        <div class="space-y-2">${wrong.length === 0 ? '<div class="text-xs text-slate-500 text-center py-4">🎉 No mistakes recorded yet!</div>' : wrong.map(w => `<div class="p-3 rounded-2xl bg-rose-50 border border-rose-200 text-xs"><div class="font-extrabold text-rose-900">[${w.stage}] ${w.question}</div><div>Your answer: ${w.userChoice}</div><div class="text-emerald-700 font-extrabold">Correct: ${w.correctAnswer}</div></div>`).join('')}</div>
+      `;
+    }
+    function openTeacherLoginModal() { document.getElementById('teacherPwdInput').value = ''; document.getElementById('teacherLoginModal').classList.remove('hidden'); }
+    async function verifyTeacherPassword() {
+      if (document.getElementById('teacherPwdInput').value.trim() === TEACHER_SECRET_CODE) {
+        closeModal('teacherLoginModal'); await syncFromGoogleSheet(true); renderTeacherDashboard(); document.getElementById('teacherDashboardModal').classList.remove('hidden');
+      } else showToast('❌ Incorrect password.');
+    }
+    function renderTeacherDashboard() {
+      const clsFilter = document.getElementById('teacherClassFilter').value;
+      let students = Object.values(getGlobalRoster());
+      if (clsFilter !== 'ALL') students = students.filter(s => normalizeClassLabel(s.className) === clsFilter);
+      document.getElementById('teacherDashboardBody').innerHTML = students.map(s => `
+        <div class="p-3 rounded-2xl bg-slate-50 border flex items-center justify-between text-xs font-extrabold">
+          <span>${normalizeClassLabel(s.className)} (${s.classNo}) ${s.studentName} — ${s.totalScore || 0} pts • 🪙 ${s.coins || 0}</span>
+          <button onclick="teacherAwardCoins('${s.studentId}', 5)" class="px-2.5 py-1 rounded-lg bg-amber-500 text-white">🪙 +5</button>
+        </div>
+      `).join('') || '<div class="text-center text-xs text-slate-400 py-6">No matching student records.</div>';
+    }
+    function teacherAwardCoins(id, amt) {
+      const roster = getGlobalRoster(); if (!roster[id]) return;
+      roster[id].coins = Number(roster[id].coins || 0) + amt; saveGlobalRoster(roster);
+      if (state.studentId === id) { state.coins += amt; updateHeaderAndPetUI(); }
+      renderTeacherDashboard(); showToast(`🪙 +${amt} coins!`);
+    }
+    function exportTeacherCSV() {
+      const students = Object.values(getGlobalRoster());
+      let csv = '\uFEFFClass,No,Name,TotalScore,Coins\n';
+      students.forEach(s => { csv += `"${normalizeClassLabel(s.className)}","${s.classNo}","${s.studentName}",${s.totalScore || 0},${s.coins || 0}\n`; });
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
+      a.download = `BLBYMS_P2_Ch6_Report_${new Date().toISOString().slice(0, 10)}.csv`; a.click();
+    }
+    function closeModal(id) { document.getElementById(id)?.classList.add('hidden'); }
+    function switchUser() { saveProgress(true); localStorage.removeItem(STORAGE_ACTIVE_SESSION_KEY); document.getElementById('appContainer').classList.add('hidden'); document.getElementById('loginModal').classList.remove('hidden'); }
+    function restartCurrentChapter() { state.stageIndex = [0, 0, 0, 0, 0, 0, 0, 0]; state.currentStage = 0; initQuestionRuntime(); updateAllUI(); }
+    function showToast(msg) {
+      const box = document.getElementById('toastBox'); if (!box) return;
+      const el = document.createElement('div'); el.className = 'bg-slate-900/95 text-white px-4 py-2.5 rounded-2xl shadow-xl text-xs font-extrabold animate-pop';
+      el.textContent = msg; box.appendChild(el); setTimeout(() => el.remove(), 2600);
+    }
+  </script>
+</body>
+</html>
