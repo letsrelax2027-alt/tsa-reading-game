@@ -150,7 +150,7 @@
       <p class="subtitle">練習版：4 題全新題目，由淺入深，重點練習顏色、形狀、動態。<br>看圖畫，選一句最生動的描寫！全班可以同一時間一人一機做（20 人一起做也可以），老師在白板一起對答案。</p>
       <div class="howto">
         <ol>
-          <li>學生在自己的機填班別、姓名、學號，逐題選答案再按「提交答案」。20 位同學可以同一時間一起做，不用一個一個輪流。</li>
+          <li>學生在自己的機只填學號，逐題選答案再按「提交答案」。20 位同學可以同一時間一起做，不用一個一個輪流。</li>
           <li>提交後答案鎖定，看不到對錯，靜靜等老師對答案。</li>
           <li>老師在白板看全班選了甚麼，解釋完才叫學生按「老師說可以下一題」。</li>
           <li>不比拼、不排名，只看分數，知道哪句答得好、哪句要改善。</li>
@@ -173,14 +173,8 @@
     <div class="hero">
       <button class="back-btn" id="btn-id-back" type="button">← 返回</button>
       <h1 style="font-size:clamp(34px,6vw,60px)">你是哪一位？</h1>
-      <p class="id-note">填好才開始，老師會看到你每題選了甚麼。<br>大小寫和 emoji 不用緊張，系統會自動整理：3a → 3A、學號 07 → 7、Mary🌸 → MARY。</p>
+      <p class="id-note">填好才開始，老師會看到你每題選了甚麼。<br>學號 07 即是 7。</p>
       <form class="id-form" id="id-form" novalidate>
-        <label class="id-field" for="id-cls">班別 <small>例如 3A</small>
-          <input id="id-cls" maxlength="16" autocomplete="off" autocapitalize="characters" placeholder="3A">
-        </label>
-        <label class="id-field" for="id-name">姓名 <small>你的名字</small>
-          <input id="id-name" maxlength="40" autocomplete="off" autocapitalize="characters" placeholder="MARY">
-        </label>
         <label class="id-field" for="id-num">學號 <small>例如 12（07 即是 7）</small>
           <input id="id-num" maxlength="12" autocomplete="off" inputmode="numeric" placeholder="12">
         </label>
@@ -261,7 +255,6 @@
       <span class="progress-dots" id="t-progress-dots" aria-hidden="true"></span>
     </div>
     <div class="teacher-bar">
-      <label>班別 <input type="text" id="t-filter-cls" placeholder="全部" autocomplete="off" autocapitalize="characters"></label>
       <label><input type="checkbox" id="t-filter-today" checked> 只看今天</label>
       <button class="refresh-btn" id="t-btn-refresh" type="button">重新讀取記錄</button>
       <span class="q-tabs" id="t-q-tabs"></span>
@@ -294,9 +287,8 @@
   <section id="screen-teacher-summary" class="hidden">
     <div class="hero" style="padding-bottom:26px">
       <h1 style="font-size:clamp(34px,6vw,60px)">全班結果</h1>
-      <p class="subtitle" style="margin-bottom:0">每位學生的總分、每題表現、答得好的地方和要改善的問題。不排名，按班別和學號排列。</p>
+      <p class="subtitle" style="margin-bottom:0">每位學生的總分、每題表現、答得好的地方和要改善的問題。不排名，按學號排列。</p>
       <div class="teacher-bar">
-        <label>班別 <input type="text" id="ts-filter-cls" placeholder="全部" autocomplete="off" autocapitalize="characters"></label>
         <label><input type="checkbox" id="ts-filter-today" checked> 只看今天</label>
         <button class="refresh-btn" id="ts-btn-refresh" type="button">重新讀取記錄</button>
         <button class="refresh-btn" id="ts-btn-back-q" type="button">返回第 4 題白板</button>
@@ -485,14 +477,14 @@ var sAnswers = [null,null,null,null];
 $("btn-id-back").addEventListener("click", function(){ showScreen("start"); });
 $("id-form").addEventListener("submit", function(ev){
   ev.preventDefault();
-  var v = { cls:normCls($("id-cls").value), num:normNum($("id-num").value), name:normName($("id-name").value) };
+  var v = { cls:"", num:normNum($("id-num").value), name:"" };
   var missing = null;
-  [["id-cls",v.cls],["id-name",v.name],["id-num",v.num]].forEach(function(pair){
+  [["id-num",v.num]].forEach(function(pair){
     $(pair[0]).classList.toggle("missing", !pair[1]);
     if (!pair[1] && !missing) missing = $(pair[0]);
   });
   if (missing){
-    $("id-error").textContent = "請填好班別、姓名、學號三格（emoji 不計）。";
+    $("id-error").textContent = "請填學號。";
     missing.focus();
     return;
   }
@@ -503,7 +495,7 @@ $("id-form").addEventListener("submit", function(ev){
 });
 function whoText(){
   if (!identity) return "";
-  return identity.cls + " · " + identity.name + " · " + identity.num + "號";
+  return identity.num + "號";
 }
 function renderStudentQuestion(){
   var q = QUESTIONS[sQ];
@@ -612,13 +604,13 @@ function renderStudentSummary(){
   $("s-summary-subtitle").textContent = whoText() + "，總分 " + total + " 分（共 40 分）。";
   $("s-summary-grid").innerHTML =
     '<div class="result-card">' +
-    '<h3>' + esc(identity.cls) + ' · ' + esc(identity.name) + ' · ' + esc(identity.num) + '號</h3>' +
+    '<h3>' + esc(identity.num) + '號</h3>' +
     '<p class="result-total">總分：' + total + ' 分（共 40 分）</p>' +
     lines + verdictHTML(picks) + '</div>';
 }
 $("s-btn-restart").addEventListener("click", function(){
   identity = null; sQ = 0; sAnswers = [null,null,null,null];
-  $("id-cls").value = ""; $("id-num").value = ""; $("id-name").value = "";
+  $("id-num").value = "";
   showScreen("start");
 });
 
@@ -644,7 +636,7 @@ $("gate-form").addEventListener("submit", function(ev){
   }
 });
 function teacherFilter(){
-  return { cls: normCls($("t-filter-cls").value), today: $("t-filter-today").checked };
+  return { cls: "", today: $("t-filter-today").checked };
 }
 function openTeacherQuestion(qi){
   tQ = qi; tRevealed = false;
@@ -709,7 +701,7 @@ function renderTeacherOptionsAndStats(){
   } else {
     var when = teacherLoadedAt ? ("，最後讀取 " + teacherLoadedAt) : "";
     $("t-stats-sub").textContent = "已提交 " + rows.length + " 人" +
-      (f.cls ? "（班別 " + f.cls + "）" : "（全部班別）") +
+      
       (f.today ? "，只看今天" : "，包括以前的記錄") + when +
       "。記錄每 15 秒自動更新，也可以按「重新讀取記錄」。";
   }
@@ -745,7 +737,6 @@ $("t-btn-next").addEventListener("click", function(){
   else openTeacherSummary();
 });
 $("t-btn-refresh").addEventListener("click", function(){ loadTeacherRecords(); });
-$("t-filter-cls").addEventListener("input", renderTeacherOptionsAndStats);
 $("t-filter-today").addEventListener("change", renderTeacherOptionsAndStats);
 
 function parseCSV(text){
@@ -871,14 +862,13 @@ function loadTeacherRecords(quiet){
     });
 }
 function openTeacherSummary(){
-  $("ts-filter-cls").value = $("t-filter-cls").value;
   $("ts-filter-today").checked = $("t-filter-today").checked;
   showScreen("teacher-summary");
   renderTeacherSummary();
   loadTeacherRecords(true);
 }
 function renderTeacherSummary(){
-  var filter = { cls: normCls($("ts-filter-cls").value), today: $("ts-filter-today").checked };
+  var filter = { cls: "", today: $("ts-filter-today").checked };
   var rows = latestPerStudentQuestion(filteredRecords(filter));
   var byStudent = {};
   rows.forEach(function(r){
@@ -893,7 +883,7 @@ function renderTeacherSummary(){
     $("ts-stats-sub").textContent = "未能讀取記錄，請檢查網絡，再按「重新讀取記錄」。";
   } else {
     $("ts-stats-sub").textContent = "共 " + students.length + " 位學生有記錄" +
-      (filter.cls ? "（班別 " + filter.cls + "）" : "（全部班別）") +
+      
       (filter.today ? "，只看今天" : "，包括以前的記錄") +
       (teacherLoadedAt ? "，最後讀取 " + teacherLoadedAt : "") + "。";
   }
@@ -918,13 +908,12 @@ function renderTeacherSummary(){
       ? '<div class="verdict"><p class="issue"><b>未有記錄</b>　這位學生未有作答。</p></div>'
       : verdictHTML(picks);
     return '<div class="result-card">' +
-      '<h3>' + esc(st.cls) + ' · ' + esc(st.name) + ' · ' + esc(st.num) + '號</h3>' +
+      '<h3>' + esc(st.num) + '號</h3>' +
       '<p class="result-total">總分：' + total + ' 分（共 40 分）</p>' +
       lines + verdict + '</div>';
   }).join("");
 }
 $("ts-btn-refresh").addEventListener("click", function(){ loadTeacherRecords(); });
-$("ts-filter-cls").addEventListener("input", renderTeacherSummary);
 $("ts-filter-today").addEventListener("change", renderTeacherSummary);
 $("ts-btn-back-q").addEventListener("click", function(){ openTeacherQuestion(QUESTIONS.length-1); });
 $("t-btn-restart").addEventListener("click", function(){ showScreen("start"); });
