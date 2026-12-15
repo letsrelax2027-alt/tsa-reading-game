@@ -788,7 +788,7 @@
       { sentence: '3/20. Amy brush her white rabbit every day.', wrongWord: 'brush', correctWord: 'brushes', choices: ['brushes', 'brushing', 'brushed', 'to brush'], hint: 'brush -> brushes (add -es after sh)! sh 結尾動詞加 es！', explain: 'Correct: Amy brushes her white rabbit every day.' },
       { sentence: '4/20. Do not feeds pets chocolate or sweets!', wrongWord: 'feeds', correctWord: 'feed', choices: ['feed', 'feeding', 'fed', 'to feed'], hint: 'Use base verb "feed" after "Do not"! Do not 後面要用原形動詞 feed！', explain: 'Correct: Do not feed pets chocolate or sweets!' },
       { sentence: '5/20. How does you care for your puppy?', wrongWord: 'does', correctWord: 'do', choices: ['do', 'is', 'are', 'has'], hint: 'Use "do" with "you"! 主語是 you，助動詞用 do！', explain: 'Correct: How do you care for your puppy?' },
-      { sentence: '6/20. What do Polly do every morning?', wrongWord: 'do', correctWord: 'does', choices: ['does', 'is', 'are', 'doing'], hint: 'Polly = She (singular), use "does"! 單數主語助動詞用 does！', explain: 'Correct: What does Polly do every morning?' },
+      { sentence: '6/20. What do Polly do every morning?', wrongWord: 'do', wrongWordIndex: 2, correctWord: 'does', choices: ['does', 'is', 'are', 'doing'], hint: 'Polly = She (singular), use "does"! 單數主語助動詞用 does！', explain: 'Correct: What does Polly do every morning?' },
       { sentence: '7/20. She walks her puppy on the park.', wrongWord: 'on', correctWord: 'in', choices: ['in', 'at', 'by', 'to'], hint: 'Use "in the park"! 「在公園裡」介詞用 in！', explain: 'Correct: She walks her puppy in the park.' },
       { sentence: '8/20. Ben find a hungry puppy in the park.', wrongWord: 'find', correctWord: 'finds', choices: ['finds', 'finding', 'found', 'to find'], hint: 'Ben = He, add "s" -> finds! 第三人稱單數動詞加 s！', explain: 'Correct: Ben finds a hungry puppy in the park.' },
       { sentence: '9/20. They gives the puppy some food and milk.', wrongWord: 'gives', correctWord: 'give', choices: ['give', 'giving', 'gave', 'to give'], hint: 'They (plural) + give! They 是眾數，動詞用原形 give！', explain: 'Correct: They give the puppy some food and milk.' },
@@ -877,7 +877,7 @@
       { prompt: '14/20. ______ often should Lily change the water? — Every week.', zh: '詢問頻率（How often）開頭用 How！', options: ['How', 'What', 'Who', 'Where'], answer: 'How', explain: 'How often should Lily change the water?' },
       { prompt: '15/20. ______ do rabbits like to eat? — Fresh carrots.', zh: '回答是食物（Fresh carrots），詢問「喜歡吃什麼」用 What。', options: ['What', 'Where', 'Who', 'When'], answer: 'What', explain: 'What do rabbits like to eat?' },
       { prompt: '16/20. ______ do fish live? — In a fish tank or in the sea.', zh: '回答是地點（In a fish tank），詢問「住在哪裡」用 Where。', options: ['Where', 'What', 'Who', 'When'], answer: 'Where', explain: 'Where do fish live?' },
-      { prompt: '17/20. ______ can talk in the pet shop? — A colourful parrot.', zh: '詢問「誰／哪隻動物會說話」用 Who 或 Which（此處選項用 Who）。', options: ['Who', 'Where', 'When', 'How'], answer: 'Who', explain: 'Who can talk in the pet shop? — A parrot.' },
+      { prompt: '17/20. ______ can talk in the pet shop? — A colourful parrot.', zh: '詢問動物用 What（Who 用來問人）。', options: ['What', 'Who', 'Where', 'When'], answer: 'What', explain: 'What can talk in the pet shop? — A colourful parrot. (Who is for people.)' },
       { prompt: '18/20. ______ should we hold a little hamster? — Gently.', zh: '回答是方式副詞（Gently 溫柔地），詢問「怎樣抱」用 How。', options: ['How', 'Where', 'Who', 'When'], answer: 'How', explain: 'How should we hold a little hamster? — Gently.' },
       { prompt: '19/20. ______ does the kitten sleep? — In its warm basket.', zh: '回答是位置（In its warm basket），詢問「在哪裡睡」用 Where。', options: ['Where', 'What', 'Who', 'When'], answer: 'Where', explain: 'Where does the kitten sleep?' },
       { prompt: '20/20. ______ do Ben and Mum give the puppy? — A warm bath, food and milk.', zh: '回答是事物（A warm bath, food and milk），詢問「給了什麼」用 What。', options: ['What', 'Where', 'Who', 'When'], answer: 'What', explain: 'What do Ben and Mum give the puppy?' }
@@ -1108,12 +1108,20 @@
       state.stageCompleted = normalizeStageArray(localCh.stageCompleted || existing?.stageCompleted);
       state.stageIndex = normalizeStageArray(localCh.stageIndex || existing?.stageIndex);
       state.currentStage = Number(localCh.currentStage ?? existing?.currentStage ?? 0);
-      state.stageSolvedMap = (localCh.stageSolvedMap && typeof localCh.stageSolvedMap === 'object') ? localCh.stageSolvedMap : { 0: [], 1: [], 2: [], 3: [], 4: [], 5: [], 6: [], 7: [] };
+      const cloudMetaSm = (state.chapterScoresMap[`${CHAPTER_ID}_meta`] && state.chapterScoresMap[`${CHAPTER_ID}_meta`].sm) || null;
+      const mergedSolvedMap = { 0: [], 1: [], 2: [], 3: [], 4: [], 5: [], 6: [], 7: [] };
+      [localCh.stageSolvedMap, cloudMetaSm, existing && existing.stageSolvedMap].forEach(src => {
+        if (!src || typeof src !== 'object') return;
+        for (let i = 0; i < TOTAL_STAGES; i++) {
+          if (Array.isArray(src[i])) mergedSolvedMap[i] = Array.from(new Set([...mergedSolvedMap[i], ...src[i].map(Number)]));
+        }
+      });
+      state.stageSolvedMap = mergedSolvedMap;
       state.attemptLogs = Array.isArray(localCh.attemptLogs) ? localCh.attemptLogs : [];
 
       for (let i = 0; i < TOTAL_STAGES; i++) {
         const arr = Array.isArray(state.stageSolvedMap[i]) ? state.stageSolvedMap[i] : [];
-        if (arr.length > state.stageCompleted[i]) state.stageCompleted[i] = Math.min(getStageTotalCount(i), arr.length);
+        if (arr.length > 0) state.stageCompleted[i] = Math.min(getStageTotalCount(i), arr.length);
       }
       recalculateCumulativeTotalScore();
       saveProgress(true);
@@ -1312,8 +1320,8 @@
     }
     function completeModelReadAloud(qIdx) {
       const item = STAGE1_READ_ALOUD[qIdx];
-      logQuestionAttempt('Stage 1: Read Aloud', item.title, 'Model Reading Completed', 'Completed', true, item.tip);
-      rewardCorrectAnswer(1, qIdx, 'Great job practicing with the model reading!', item.zh);
+      logQuestionAttempt('Stage 1: Read Aloud', item.title, 'Model Reading Completed (no reward)', 'Completed', false, item.tip);
+      rewardCorrectAnswer(1, qIdx, 'Great job practicing with the model reading!', item.zh, { noReward: true });
     }
 
     function toggleCurrentQuestionTranslation() { state.showCurrentQuestionZh = !state.showCurrentQuestionZh; renderCurrentStage(); }
@@ -1321,27 +1329,47 @@
       return `<button type="button" onclick="toggleCurrentQuestionTranslation()" class="px-2.5 py-1 rounded-xl ${state.showCurrentQuestionZh ? 'bg-amber-500 text-white' : 'bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-300'} text-xs font-extrabold btn-3d">${state.showCurrentQuestionZh ? '🙈 隱藏中文' : '🇨🇳 中文解釋'}</button>`;
     }
 
-    function rewardCorrectAnswer(sIdx, qIdx, explainText, explainZh = '') {
+    // Anti-farming: hug/garden EXP+love at most once per action per 60s (persisted per student).
+    function claimGardenReward(actionKey, exp, love) {
+      const now = Date.now();
+      const storeKey = 'gardenRewardCooldowns_' + (state.studentId || 'guest');
+      let stamps = {};
+      try { stamps = JSON.parse(localStorage.getItem(storeKey) || '{}') || {}; } catch (e) { stamps = {}; }
+      if (now - Number(stamps[actionKey] || 0) < 60000) return false;
+      stamps[actionKey] = now;
+      try { localStorage.setItem(storeKey, JSON.stringify(stamps)); } catch (e) {}
+      state.petExp += exp;
+      state.petLove += love;
+      return true;
+    }
+    function rewardCorrectAnswer(sIdx, qIdx, explainText, explainZh = '', opts = {}) {
       const total = getStageTotalCount(sIdx);
       const isLast = qIdx + 1 >= total;
       state.stageIndex[sIdx] = isLast ? 0 : qIdx + 1;
+      if (!state.stageSolvedMap || typeof state.stageSolvedMap !== 'object') state.stageSolvedMap = { 0: [], 1: [], 2: [], 3: [], 4: [], 5: [], 6: [], 7: [] };
       if (!Array.isArray(state.stageSolvedMap[sIdx])) state.stageSolvedMap[sIdx] = [];
-      if (!state.stageSolvedMap[sIdx].includes(qIdx)) {
+      const alreadySolvedBefore = state.stageSolvedMap[sIdx].includes(qIdx);
+      const noReward = !!(opts && opts.noReward); // reading practice / viewing model answer
+      const firstSolve = !noReward && !alreadySolvedBefore;
+      if (firstSolve) {
         state.stageSolvedMap[sIdx].push(qIdx);
         state.stageSolvedMap[sIdx].sort((a, b) => a - b);
       }
-      if (!qRuntime.answeredCorrectly) {
-        qRuntime.answeredCorrectly = true; qRuntime.wrongChoice = null;
-        state.stageCompleted[sIdx] = Math.min(total, Math.max(state.stageCompleted[sIdx] || 0, state.stageSolvedMap[sIdx].length, qIdx + 1));
-        if (isLast) state.stageCompleted[sIdx] = total;
-        state.coins += 5; state.petExp += 15;
-        saveProgress(true); updateHeaderAndPetUI(); renderStageTabs();
-      }
+      // Progress/score count solved questions only (never qIdx + 1, so skipping earns nothing).
+      state.stageCompleted[sIdx] = Math.min(total, state.stageSolvedMap[sIdx].length);
+      const grantReward = firstSolve && !qRuntime.answeredCorrectly;
+      if (grantReward) { state.coins += 5; state.petExp += 15; }
+      qRuntime.answeredCorrectly = true; qRuntime.wrongChoice = null;
+      saveProgress(grantReward); updateHeaderAndPetUI(); renderStageTabs();
+      const heading = grantReward
+        ? '🎉 Excellent! (+15 pts • +5 🪙 Coins)'
+        : (noReward ? '📖 Well done practising! (No points / coins / EXP for this step)' : '🎉 Correct again! (Already solved — no extra coins/EXP)');
+      showToast(heading);
       const fb = document.getElementById('feedbackBox');
       if (fb) {
         fb.innerHTML = `
           <div class="p-4 rounded-2xl bg-emerald-50 border-2 border-emerald-400 text-emerald-950 space-y-2.5 shadow-md animate-pop">
-            <div class="font-fredoka font-bold text-base md:text-lg text-emerald-700">🎉 Excellent! (+15 pts • +5 🪙 Coins)</div>
+            <div class="font-fredoka font-bold text-base md:text-lg text-emerald-700">${heading}</div>
             <p class="text-xs md:text-sm font-bold text-slate-700">${explainText}</p>
             ${state.showCurrentQuestionZh && explainZh ? `<p class="text-xs font-extrabold text-emerald-900">🇨🇳 ${explainZh}</p>` : ''}
             <button onclick="nextQuestion(${sIdx})" class="px-6 py-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-fredoka font-bold text-sm btn-3d">Next Question ➡️</button>
@@ -1380,7 +1408,7 @@
     }
     function initQuestionRuntime() {
       const sIdx = state.currentStage, qIdx = state.stageIndex[sIdx] || 0;
-      qRuntime.answeredCorrectly = false; qRuntime.wrongChoice = null; qRuntime.proofStep = 1; qRuntime.proofPickedWord = '';
+      qRuntime.answeredCorrectly = false; qRuntime.wrongChoice = null; qRuntime.proofStep = 1; qRuntime.proofPickedWord = ''; qRuntime.proofPickedIndex = -1;
       state.showVocabHint = false; state.showCurrentQuestionZh = false;
       state.longQUserDraft = ''; state.longQGuideRevealed = false; state.longQFeedbackHtml = '';
       if (sIdx === 0) {
@@ -1554,6 +1582,7 @@
 
     function checkStudentLongQuestion(qIdx) {
       const item = STAGE3_READING[qIdx];
+      const guideWasRevealed = !!state.longQGuideRevealed; // copied after viewing model answer earns nothing
       const raw = (state.longQUserDraft || '').trim();
       if (!raw) { showToast('✍️ Please type your English sentence in the box first!'); return; }
       const issues = [], strengths = [];
@@ -1581,7 +1610,7 @@
         state.longQFeedbackHtml = `<div class="p-3.5 rounded-2xl bg-emerald-50 border-2 border-emerald-400 space-y-1.5 animate-pop"><div class="font-fredoka font-bold text-base text-emerald-800">🌟 Awesome Full Sentence! 寫得非常完整準確！</div><ul class="text-xs font-bold text-emerald-900 list-disc pl-4">${strengths.map(s => `<li>✅ ${s}</li>`).join('')}</ul></div>`;
         logQuestionAttempt('Stage 3: Long Question', item.question, raw, item.modelAnswer, true, 'All key points & grammar correct!');
         renderStage3Reading(qIdx);
-        rewardCorrectAnswer(3, qIdx, `Well done! Model Answer: ${item.modelAnswer}`, item.howToAnswerZh);
+        rewardCorrectAnswer(3, qIdx, `Well done! Model Answer: ${item.modelAnswer}`, item.howToAnswerZh, guideWasRevealed ? { noReward: true } : {});
       } else {
         logQuestionAttempt('Stage 3: Long Question', item.question, raw, item.modelAnswer, false, issues.map(i => i.titleEn).join(' | '));
         state.longQFeedbackHtml = `
@@ -1601,9 +1630,9 @@
     function revealLongQGuideAndComplete(qIdx) {
       const item = STAGE3_READING[qIdx];
       state.longQGuideRevealed = true;
-      logQuestionAttempt('Stage 3: Long Question', item.question, (state.longQUserDraft || '').trim() || '(Guided Practice)', item.modelAnswer, true, item.howToAnswerEn);
+      logQuestionAttempt('Stage 3: Long Question', item.question, (state.longQUserDraft || '').trim() || '(Guided Practice)', item.modelAnswer, false, 'Viewed model answer (no reward). ' + item.howToAnswerEn);
       renderStage3Reading(qIdx);
-      rewardCorrectAnswer(3, qIdx, `Model Answer: ${item.modelAnswer}`, item.howToAnswerZh);
+      rewardCorrectAnswer(3, qIdx, `Model Answer: ${item.modelAnswer}`, item.howToAnswerZh, { noReward: true });
     }
 
     function renderStage3Reading(qIdx) {
@@ -1723,10 +1752,10 @@
       const item = STAGE4_PROOFREADING[qIdx];
       const arena = document.getElementById('stageArena');
       const headerHtml = renderStageHeaderBar(4, qIdx, STAGE4_PROOFREADING.length, 'STAGE 4: PROOFREADING (20 QUESTIONS)', 'Step 1: Tap the wrong word. Step 2: Choose the correction!');
-      const step1Html = item.sentence.split(' ').map(tok => {
+      const step1Html = item.sentence.split(' ').map((tok, tokIdx) => {
         const clean = tok.replace(/[^a-zA-Z]/g, '');
-        const sel = qRuntime.proofPickedWord === clean;
-        return `<button onclick="pickProofreadingWord('${clean}')" class="px-3 py-2 rounded-2xl font-fredoka font-bold text-lg btn-3d border-2 ${sel ? 'bg-rose-600 text-white border-rose-700' : 'bg-white text-slate-800 border-slate-200'}">${tok}</button>`;
+        const sel = qRuntime.proofPickedIndex === tokIdx;
+        return `<button onclick="pickProofreadingWord('${clean}', ${tokIdx})" class="px-3 py-2 rounded-2xl font-fredoka font-bold text-lg btn-3d border-2 ${sel ? 'bg-rose-600 text-white border-rose-700' : 'bg-white text-slate-800 border-slate-200'}">${tok}</button>`;
       }).join(' ');
       arena.innerHTML = `
         ${headerHtml}
@@ -1745,11 +1774,16 @@
         <div id="feedbackBox" class="mt-4"></div>
       `;
     }
-    function pickProofreadingWord(w) {
+    function pickProofreadingWord(w, tokIdx) {
       const qIdx = state.stageIndex[4], item = STAGE4_PROOFREADING[qIdx];
       qRuntime.proofPickedWord = w;
-      if (w.toLowerCase() === item.wrongWord.toLowerCase()) { qRuntime.proofStep = 2; renderStage4Proofreading(qIdx); showToast('✅ Found it! Now pick the correction.'); }
-      else { renderStage4Proofreading(qIdx); showWrongFeedback(`"${w}" is correct! Hint: ${item.hint}`, item.hint); }
+      qRuntime.proofPickedIndex = tokIdx;
+      // Position matters when the wrong word also appears correctly (e.g. Q6 first "do" vs second "do").
+      const isWrongSpot = Number.isInteger(item.wrongWordIndex)
+        ? tokIdx === item.wrongWordIndex
+        : w.toLowerCase() === item.wrongWord.toLowerCase();
+      if (isWrongSpot) { qRuntime.proofStep = 2; renderStage4Proofreading(qIdx); showToast('✅ Found it! Now pick the correction.'); }
+      else { qRuntime.proofStep = 1; renderStage4Proofreading(qIdx); showWrongFeedback(`"${w}" is correct here! Hint: ${item.hint}`, item.hint); }
     }
     function checkStage4Correction(chosen) {
       const qIdx = state.stageIndex[4], item = STAGE4_PROOFREADING[qIdx];
@@ -1869,7 +1903,30 @@
         const json = await res.json();
         const rows = Array.isArray(json) ? json : (json.data || json.records || json.students || json.rows || []);
         const roster = getGlobalRoster();
-        rows.forEach(raw => { const norm = normalizeCloudRecord(raw); if (norm) roster[norm.studentId] = norm; });
+        rows.forEach(raw => {
+          const norm = normalizeCloudRecord(raw);
+          if (!norm) return;
+          const prev = roster[norm.studentId];
+          if (!prev) { roster[norm.studentId] = norm; return; }
+          const prevTime = Date.parse(prev.updatedAt || '') || 0;
+          const normTime = Date.parse(norm.updatedAt || '') || 0;
+          const newer = normTime >= prevTime ? norm : prev;
+          const older = normTime >= prevTime ? prev : norm;
+          roster[norm.studentId] = {
+            ...older,
+            ...newer,
+            // Coins follow the newest record so spent coins cannot resurrect via max-merge.
+            coins: Number(newer.coins || 0),
+            totalScore: Math.max(Number(prev.totalScore || 0), Number(norm.totalScore || 0)),
+            petExp: Math.max(Number(prev.petExp || 0), Number(norm.petExp || 0)),
+            petLove: Math.max(Number(prev.petLove || 0), Number(norm.petLove || 0)),
+            ownedPets: Array.from(new Set([...(prev.ownedPets || []), ...(norm.ownedPets || [])])),
+            items: Array.from(new Set([...(prev.items || []), ...(norm.items || [])])),
+            petNames: { ...(older.petNames || {}), ...(newer.petNames || {}) },
+            chapterScoresMap: { ...(older.chapterScoresMap || {}), ...(newer.chapterScoresMap || {}) },
+            updatedAt: newer.updatedAt
+          };
+        });
         saveGlobalRoster(roster);
         if (!silent) showToast('☁️ Synced from Cloud!');
       } catch (e) {}
@@ -1886,6 +1943,9 @@
       const emojis = (state.activeSquad.length > 0 ? state.activeSquad : state.ownedPets).map(id => PET_CATALOG.find(p => p.id === id)?.emoji || '').join('');
       document.getElementById('headerPetStrip').innerHTML = emojis ? `<span>${emojis}</span> <span class="text-[10px] font-extrabold bg-amber-100 text-amber-800 px-1.5 rounded-full">Lv.${lv}</span>` : `<span class="text-[11px] font-bold text-slate-500">🥚 (40🪙)</span>`;
       document.getElementById('squadSummaryBadge').textContent = `${state.ownedPets.length} Owned • Lv.${lv}`;
+      const miniEl = document.getElementById('squadMiniEmojis');
+      if (miniEl) miniEl.textContent = emojis;
+      updatePetGardenDrawerUI();
       renderCozyPetGarden();
     }
     function renderStageTabs() {
@@ -1965,26 +2025,492 @@
       if (item.category === 'toy') state.items.push(id); else state.foodBag[id] = (state.foodBag[id] || 0) + 1;
       saveProgress(true); updateHeaderAndPetUI(); renderShopBody(); showToast(`🛍️ Bought ${item.emoji}!`);
     }
+    function getItemPosition(itemId) {
+      return (state.itemPositions && state.itemPositions[itemId]) || DEFAULT_ITEM_POSITIONS[itemId] || { x: 50, y: 74 };
+    }
+
+    function openRenamePetModal(petId) {
+      const meta = PET_CATALOG.find(p => p.id === petId);
+      if (!meta) return;
+      state.renamingPetId = petId;
+      document.getElementById('renamePetEmoji').textContent = meta.emoji;
+      document.getElementById('renamePetSpecies').textContent = meta.name;
+      document.getElementById('renamePetInput').value = state.petNames[petId] || '';
+      document.getElementById('renamePetModal').classList.remove('hidden');
+    }
+
+    function setSuggestedPetName(name) {
+      const inp = document.getElementById('renamePetInput');
+      if (inp) inp.value = name;
+    }
+
+    function confirmRenamePet() {
+      const petId = state.renamingPetId;
+      if (!petId) return;
+      const newName = document.getElementById('renamePetInput').value.trim();
+      if (newName) {
+        state.petNames[petId] = newName;
+      } else {
+        delete state.petNames[petId];
+      }
+      saveProgress(true);
+      closeModal('renamePetModal');
+      updateHeaderAndPetUI();
+      showToast('✏️ Pet name updated!');
+    }
+
+    function toggleActiveSquadPet(petId) {
+      if (state.activeSquad.includes(petId)) {
+        if (state.activeSquad.length <= 1) {
+          showToast('🐾 Keep at least 1 pet in the garden!');
+          return;
+        }
+        state.activeSquad = state.activeSquad.filter(id => id !== petId);
+      } else {
+        state.activeSquad.push(petId);
+      }
+      saveProgress(true);
+      updateHeaderAndPetUI();
+    }
+
     function togglePetGardenVisibility() {
       state.showPetGarden = !state.showPetGarden;
-      document.getElementById('petGardenCollapsiblePanel').classList.toggle('hidden', !state.showPetGarden);
+      updatePetGardenDrawerUI();
+      if (state.showPetGarden) renderCozyPetGarden();
+    }
+
+    function updatePetGardenDrawerUI() {
+      const panel = document.getElementById('petGardenCollapsiblePanel');
+      const btn = document.getElementById('toggleGardenGrassBtn');
+      if (panel) panel.classList.toggle('hidden', !state.showPetGarden);
+      if (btn) {
+        btn.innerHTML = state.showPetGarden
+          ? '<span>🌿</span><span>Hide Grass</span>'
+          : '<span>🌿</span><span>Show Grass</span>';
+      }
+
+      const pondBtn = document.getElementById('gardenPondRestBtn');
+      const treeBtn = document.getElementById('gardenTreeClimbBtn');
+      const koalaTreeBtn = document.getElementById('gardenKoalaTreeBtn');
+      const ballBtn = document.getElementById('gardenPlayBallBtn');
+      const bedBtn = document.getElementById('gardenSleepBedBtn');
+
+      if (pondBtn) pondBtn.classList.toggle('hidden', !state.items.includes('pond'));
+      if (treeBtn) treeBtn.classList.toggle('hidden', !state.items.includes('tree'));
+      if (koalaTreeBtn) koalaTreeBtn.classList.toggle('hidden', !state.items.includes('eucalyptus'));
+      if (ballBtn) ballBtn.classList.toggle('hidden', !state.items.includes('ball'));
+      if (bedBtn) bedBtn.classList.toggle('hidden', !state.items.includes('bed'));
+    }
+
+    function selectGardenItemToMove(itemId, event) {
+      if (event) event.stopPropagation();
+      state.selectedFoodToPlace = null;
+      state.selectedGardenItemToMove = state.selectedGardenItemToMove === itemId ? null : itemId;
       renderCozyPetGarden();
     }
-    function petAndHugAll() { state.petLove += 1; state.petExp += 5; saveProgress(true); updateHeaderAndPetUI(); showToast('🤗 Hugged pets! +1 ❤️'); }
-    function triggerPondRestAction() {} function triggerTreeClimbAction() {} function triggerKoalaTreeAction() {} function triggerPlayBallAction() {} function triggerSleepBedAction() {}
-    function handleGardenGroundClick() {} function handleGardenGardenDrop() {} function resetGardenItemPositions() {}
-    function startGardenSimulationLoop() {}
+
+    function resetGardenItemPositions() {
+      state.itemPositions = JSON.parse(JSON.stringify(DEFAULT_ITEM_POSITIONS));
+      state.selectedGardenItemToMove = null;
+      syncClimbersToTrees();
+      saveProgress(true);
+      renderCozyPetGarden();
+      showToast('🔄 Positions reset!');
+    }
+
+    function syncClimbersToTrees() {
+      const activeIds = state.activeSquad.length > 0 ? state.activeSquad : state.ownedPets;
+      if (state.items.includes('tree') && activeIds.includes('monkey')) {
+        const tPos = getItemPosition('tree');
+        gardenSim.petPositions['monkey'] = {
+          x: tPos.x,
+          y: Math.max(20, tPos.y - 12),
+          mood: '🍌',
+          jumping: true,
+          climbed: true
+        };
+      }
+      if (state.items.includes('eucalyptus') && activeIds.includes('koala')) {
+        const ePos = getItemPosition('eucalyptus');
+        gardenSim.petPositions['koala'] = {
+          x: ePos.x,
+          y: Math.max(22, ePos.y - 10),
+          mood: '🍃',
+          jumping: false,
+          climbed: true
+        };
+      }
+    }
+
+    function selectFoodToPlace(foodId) {
+      state.selectedGardenItemToMove = null;
+      state.selectedFoodToPlace = state.selectedFoodToPlace === foodId ? null : foodId;
+      renderCozyPetGarden();
+    }
+
+    function moveGardenItemTo(itemId, xPct, yPct) {
+      const isAerialOrTall = ['tree', 'eucalyptus', 'castle', 'crown', 'sunlamp'].includes(itemId);
+      const clampedX = Math.max(10, Math.min(90, xPct));
+      const clampedY = isAerialOrTall
+        ? Math.max(16, Math.min(72, yPct))
+        : Math.max(52, Math.min(86, yPct));
+      state.itemPositions[itemId] = { x: clampedX, y: clampedY };
+      state.selectedGardenItemToMove = null;
+      syncClimbersToTrees();
+      saveProgress(true);
+      renderCozyPetGarden();
+    }
+
+    function handleGardenGroundClick(event) {
+      const garden = document.getElementById('cozyPetGarden');
+      if (!garden) return;
+      const rect = garden.getBoundingClientRect();
+      const xPct = Math.round(((event.clientX - rect.left) / rect.width) * 100);
+      const yPct = Math.round(((event.clientY - rect.top) / rect.height) * 100);
+
+      if (state.selectedGardenItemToMove) {
+        moveGardenItemTo(state.selectedGardenItemToMove, xPct, yPct);
+        return;
+      }
+
+      const grassX = Math.max(12, Math.min(88, xPct));
+      const grassY = Math.max(54, Math.min(86, yPct));
+
+      if (state.selectedFoodToPlace && Number(state.foodBag[state.selectedFoodToPlace] || 0) > 0) {
+        placeFoodAt(state.selectedFoodToPlace, grassX, grassY);
+      } else if (state.items.includes('ball')) {
+        state.itemPositions['ball'] = { x: grassX, y: grassY };
+        movePetsToward(grassX, grassY, '⚽');
+        saveProgress(false);
+        renderCozyPetGarden();
+      }
+    }
+
+    function handleGardenGardenDrop(event) {
+      event.preventDefault();
+      const payload = event.dataTransfer.getData('text/plain') || '';
+      const garden = document.getElementById('cozyPetGarden');
+      if (!garden) return;
+      const rect = garden.getBoundingClientRect();
+      const xPct = Math.round(((event.clientX - rect.left) / rect.width) * 100);
+      const yPct = Math.round(((event.clientY - rect.top) / rect.height) * 100);
+
+      if (payload.startsWith('move:')) {
+        const itemId = payload.slice(5);
+        moveGardenItemTo(itemId, xPct, yPct);
+        return;
+      }
+
+      const foodId = payload.startsWith('food:') ? payload.slice(5) : (payload || state.selectedFoodToPlace);
+      if (!foodId || Number(state.foodBag[foodId] || 0) <= 0) return;
+      const grassX = Math.max(12, Math.min(88, xPct));
+      const grassY = Math.max(54, Math.min(86, yPct));
+      placeFoodAt(foodId, grassX, grassY);
+    }
+
+    function placeFoodAt(foodId, xPct, yPct) {
+      const count = Number(state.foodBag[foodId] || 0);
+      if (count <= 0) return;
+      const sup = PET_SUPPLIES.find(s => s.id === foodId);
+      if (!sup) return;
+
+      state.foodBag[foodId] = count - 1;
+      if (state.foodBag[foodId] <= 0) {
+        delete state.foodBag[foodId];
+        if (state.selectedFoodToPlace === foodId) state.selectedFoodToPlace = null;
+      }
+
+      const dropObj = { id: Date.now() + Math.random(), foodId, emoji: sup.emoji, x: xPct, y: yPct };
+      gardenSim.droppedFoods.push(dropObj);
+      movePetsToward(xPct, yPct, '😋');
+
+      setTimeout(() => {
+        gardenSim.droppedFoods = gardenSim.droppedFoods.filter(f => f.id !== dropObj.id);
+        const activeIds = state.activeSquad.length > 0 ? state.activeSquad : state.ownedPets;
+        const favMatch = activeIds.some(pid => {
+          const meta = PET_CATALOG.find(p => p.id === pid);
+          return meta && meta.favFood === foodId;
+        });
+        const bonusExp = favMatch ? sup.exp + 10 : sup.exp;
+        state.petExp += bonusExp;
+        state.petLove += sup.love;
+        syncClimbersToTrees();
+        saveProgress(true);
+        updateHeaderAndPetUI();
+        showToast(`${sup.emoji} Yummy! +${bonusExp} EXP • +${sup.love} ❤️`);
+      }, 1500);
+
+      saveProgress(false);
+      renderCozyPetGarden();
+    }
+
+    function movePetsToward(targetX, targetY, moodEmoji = '❤️') {
+      const activeIds = state.activeSquad.length > 0 ? state.activeSquad : state.ownedPets;
+      activeIds.forEach((pid, idx) => {
+        const offset = (idx - (activeIds.length - 1) / 2) * 9;
+        gardenSim.petPositions[pid] = {
+          x: Math.max(14, Math.min(86, targetX + offset)),
+          y: Math.max(54, Math.min(84, targetY + (idx % 2 === 0 ? -2 : 3))),
+          mood: moodEmoji,
+          jumping: true,
+          climbed: false
+        };
+      });
+      setTimeout(() => {
+        activeIds.forEach(pid => {
+          if (gardenSim.petPositions[pid]) {
+            gardenSim.petPositions[pid].jumping = false;
+            gardenSim.petPositions[pid].mood = '';
+          }
+        });
+        syncClimbersToTrees();
+        renderCozyPetGarden();
+      }, 1600);
+    }
+
+    function triggerPondRestAction() {
+      state.showPetGarden = true;
+      updatePetGardenDrawerUI();
+      const pondPos = getItemPosition('pond');
+      movePetsToward(pondPos.x, Math.min(84, pondPos.y + 4), '😌💤');
+      claimGardenReward('pond', 10, 2);
+      saveProgress(true);
+      updateHeaderAndPetUI();
+    }
+
+    function triggerTreeClimbAction() {
+      state.showPetGarden = true;
+      updatePetGardenDrawerUI();
+      const treePos = getItemPosition('tree');
+      const activeIds = state.activeSquad.length > 0 ? state.activeSquad : state.ownedPets;
+      if (activeIds.includes('monkey')) {
+        gardenSim.petPositions['monkey'] = {
+          x: treePos.x,
+          y: Math.max(20, treePos.y - 12),
+          mood: '🐵🍌',
+          jumping: true,
+          climbed: true
+        };
+      } else {
+        movePetsToward(treePos.x, Math.min(84, treePos.y + 14), '🌳✨');
+      }
+      claimGardenReward('tree', 12, 2);
+      saveProgress(true);
+      updateHeaderAndPetUI();
+    }
+
+    function triggerKoalaTreeAction() {
+      state.showPetGarden = true;
+      updatePetGardenDrawerUI();
+      const ePos = getItemPosition('eucalyptus');
+      const activeIds = state.activeSquad.length > 0 ? state.activeSquad : state.ownedPets;
+      if (activeIds.includes('koala')) {
+        gardenSim.petPositions['koala'] = {
+          x: ePos.x,
+          y: Math.max(22, ePos.y - 10),
+          mood: '🐨🌿💤',
+          jumping: false,
+          climbed: true
+        };
+      } else {
+        movePetsToward(ePos.x, Math.min(84, ePos.y + 14), '🌿');
+      }
+      claimGardenReward('koala', 12, 2);
+      saveProgress(true);
+      updateHeaderAndPetUI();
+    }
+
+    function petAndHugAll() {
+      state.showPetGarden = true;
+      updatePetGardenDrawerUI();
+      const activeIds = state.activeSquad.length > 0 ? state.activeSquad : state.ownedPets;
+      if (activeIds.length === 0) {
+        showToast('🥚 Visit Pet Shop to adopt your first pet!');
+        return;
+      }
+      const hugRewarded = claimGardenReward('hug:' + activeIds.slice().sort().join(','), 5, 1);
+      activeIds.forEach(pid => {
+        const cur = gardenSim.petPositions[pid] || { x: 45, y: 70 };
+        gardenSim.petPositions[pid] = { ...cur, jumping: true, mood: '❤️' };
+      });
+      saveProgress(true);
+      updateHeaderAndPetUI();
+      showToast(hugRewarded ? '🤗 Hugged pets! +1 ❤️ • +5 EXP' : '🤗 Hugged pets! (EXP again in 1 minute)');
+      setTimeout(() => {
+        activeIds.forEach(pid => {
+          if (gardenSim.petPositions[pid]) {
+            gardenSim.petPositions[pid].jumping = false;
+            gardenSim.petPositions[pid].mood = '';
+          }
+        });
+        syncClimbersToTrees();
+        renderCozyPetGarden();
+      }, 1300);
+    }
+
+    function triggerPlayBallAction() {
+      state.showPetGarden = true;
+      updatePetGardenDrawerUI();
+      const newX = Math.floor(20 + Math.random() * 62);
+      const newY = Math.floor(58 + Math.random() * 24);
+      state.itemPositions['ball'] = { x: newX, y: newY };
+      movePetsToward(newX, newY, '⚽');
+      claimGardenReward('ball', 8, 1);
+      saveProgress(true);
+      updateHeaderAndPetUI();
+    }
+
+    function triggerSleepBedAction() {
+      state.showPetGarden = true;
+      updatePetGardenDrawerUI();
+      const bedPos = getItemPosition('bed');
+      movePetsToward(bedPos.x, bedPos.y, '💤');
+      claimGardenReward('bed', 0, 2);
+      saveProgress(true);
+      updateHeaderAndPetUI();
+    }
+
+    let gardenIntervalStarted = false;
+    function startGardenSimulationLoop() {
+      if (gardenIntervalStarted) return;
+      gardenIntervalStarted = true;
+      setInterval(() => {
+        if (!state.showPetGarden) return;
+        const activeIds = state.activeSquad.length > 0 ? state.activeSquad : state.ownedPets;
+        activeIds.forEach((pid, idx) => {
+          if (pid === 'monkey' && state.items.includes('tree')) return;
+          if (pid === 'koala' && state.items.includes('eucalyptus')) return;
+          const cur = gardenSim.petPositions[pid] || { x: 25 + idx * 16, y: 68 };
+          if (cur.jumping) return;
+          const dx = (Math.random() - 0.5) * 14;
+          const dy = (Math.random() - 0.5) * 8;
+          gardenSim.petPositions[pid] = {
+            x: Math.max(15, Math.min(85, cur.x + dx)),
+            y: Math.max(55, Math.min(84, cur.y + dy)),
+            jumping: false,
+            mood: ''
+          };
+        });
+        syncClimbersToTrees();
+        renderCozyPetGarden();
+      }, 3200);
+    }
+
     function renderCozyPetGarden() {
+      const moveToolbar = document.getElementById('gardenMoveToolbar');
+      if (moveToolbar) moveToolbar.classList.toggle('hidden', state.items.length === 0);
+
+      const foodBar = document.getElementById('gardenFoodBagBar');
+      const foodBtns = document.getElementById('foodBagButtons');
+      const foodEntries = Object.entries(state.foodBag || {}).filter(([, qty]) => Number(qty) > 0);
+
+      if (foodBar && foodBtns) {
+        if (foodEntries.length === 0) {
+          foodBar.classList.add('hidden');
+        } else {
+          foodBar.classList.remove('hidden');
+          foodBtns.innerHTML = foodEntries.map(([fid, qty]) => {
+            const sup = PET_SUPPLIES.find(s => s.id === fid);
+            if (!sup) return '';
+            const selected = state.selectedFoodToPlace === fid;
+            return `
+              <button type="button" draggable="true"
+                ondragstart="event.dataTransfer.setData('text/plain', 'food:${fid}')"
+                onclick="selectFoodToPlace('${fid}')"
+                class="px-2 py-1 rounded-xl text-xs font-extrabold border transition ${selected ? 'bg-amber-500 text-white border-amber-700 scale-105' : 'bg-amber-50 hover:bg-amber-100 text-amber-950 border-amber-300'}">
+                ${sup.emoji} ×${qty}
+              </button>
+            `;
+          }).join('');
+        }
+      }
+
+      const furnLayer = document.getElementById('gardenFurnitureLayer');
+      if (furnLayer) {
+        const renderMovableItem = (itemId, emoji, sizeClass, label) => {
+          if (!state.items.includes(itemId)) return '';
+          const pos = getItemPosition(itemId);
+          const isSelected = state.selectedGardenItemToMove === itemId;
+          return `
+            <div draggable="true"
+              ondragstart="event.dataTransfer.setData('text/plain', 'move:${itemId}')"
+              onclick="selectGardenItemToMove('${itemId}', event)"
+              style="left:${pos.x}%; top:${pos.y}%;"
+              title="Move ${label}"
+              class="pointer-events-auto cursor-move absolute -translate-x-1/2 -translate-y-1/2 flex flex-col items-center transition-all duration-300 ${isSelected ? 'ring-4 ring-amber-400 bg-white/80 rounded-2xl px-1.5 py-0.5 scale-110 z-30' : 'hover:scale-105'}">
+              <span class="${sizeClass} leading-none drop-shadow">${emoji}</span>
+            </div>
+          `;
+        };
+
+        let html = '';
+        html += renderMovableItem('pond', '🏞️', 'text-4xl md:text-5xl', 'Pond');
+        html += renderMovableItem('tree', '🌳', 'text-5xl md:text-6xl', 'Tree');
+        html += renderMovableItem('eucalyptus', '🌲', 'text-5xl md:text-6xl', 'Koala Tree');
+        html += renderMovableItem('castle', '🏰', 'text-3xl md:text-4xl', 'Castle');
+        html += renderMovableItem('crown', '👑', 'text-2xl animate-float', 'Crown');
+        html += renderMovableItem('sunlamp', '🔆', 'text-xl', 'Sun Lamp');
+        html += renderMovableItem('wheel', '🎡', 'text-2xl', 'Wheel');
+        html += renderMovableItem('ladder', '🪜', 'text-2xl', 'Ladder');
+        html += renderMovableItem('pool', '🏊', 'text-2xl', 'Pool');
+        html += renderMovableItem('yarn', '🧶', 'text-xl', 'Yarn');
+        html += renderMovableItem('bed', '🛏️', 'text-2xl', 'Bed');
+        html += renderMovableItem('ball', '⚽', 'text-xl', 'Football');
+
+        gardenSim.droppedFoods.forEach(df => {
+          html += `<div style="left:${df.x}%; top:${df.y}%;" class="absolute -translate-x-1/2 -translate-y-1/2 text-xl animate-bounce pointer-events-none">${df.emoji}</div>`;
+        });
+        furnLayer.innerHTML = html;
+      }
+
       const petsLayer = document.getElementById('gardenPetsLayer');
       const activeIds = state.activeSquad.length > 0 ? state.activeSquad : state.ownedPets;
+      syncClimbersToTrees();
+
       if (petsLayer) {
-        petsLayer.innerHTML = activeIds.length === 0
-          ? '<div class="h-full flex items-center justify-center text-xs font-extrabold text-emerald-950/80">🥚 Visit Pet Shop to adopt your first pet!</div>'
-          : activeIds.map((pid, idx) => {
-              const meta = PET_CATALOG.find(p => p.id === pid);
-              if (!meta) return '';
-              return `<div style="left:${24 + idx * 18}%; top:68%;" class="absolute -translate-x-1/2 -translate-y-1/2 flex flex-col items-center"><div class="text-3xl">${meta.emoji}</div><span class="bg-white/90 text-[10px] font-extrabold px-1.5 rounded-full">${meta.name}</span></div>`;
-            }).join('');
+        if (activeIds.length === 0) {
+          petsLayer.innerHTML = `<div class="h-full flex items-center justify-center text-xs font-extrabold text-emerald-950/80">🥚 Visit Pet Shop to adopt your first pet!</div>`;
+        } else {
+          petsLayer.innerHTML = activeIds.map((pid, idx) => {
+            const meta = PET_CATALOG.find(p => p.id === pid);
+            if (!meta) return '';
+            if (!gardenSim.petPositions[pid]) {
+              gardenSim.petPositions[pid] = { x: 24 + idx * 17, y: 68, jumping: false, mood: '' };
+            }
+            const pos = gardenSim.petPositions[pid];
+            const customName = state.petNames[pid] || meta.name.split(' ')[0];
+            return `
+              <div style="left:${pos.x}%; top:${pos.y}%;" class="absolute -translate-x-1/2 -translate-y-1/2 transition-all duration-700 flex flex-col items-center">
+                ${pos.mood ? `<span class="text-sm animate-heart-rise">${pos.mood}</span>` : ''}
+                <div class="text-3xl md:text-4xl ${pos.jumping ? 'animate-pet-jump' : ''}">${meta.emoji}</div>
+                <span class="bg-white/90 text-slate-800 text-[10px] font-extrabold px-1.5 rounded-full shadow-sm">${customName}</span>
+              </div>
+            `;
+          }).join('');
+        }
+      }
+
+      const arena = document.getElementById('mainPetSquadArena');
+      if (arena) {
+        arena.innerHTML = state.ownedPets.map(pid => {
+          const meta = PET_CATALOG.find(p => p.id === pid);
+          if (!meta) return '';
+          const customName = state.petNames[pid] || meta.name;
+          const inGrass = activeIds.includes(pid);
+          return `
+            <div class="bg-white px-2.5 py-1.5 rounded-2xl border border-purple-200 flex items-center gap-2 text-xs shadow-sm">
+              <span class="text-xl">${meta.emoji}</span>
+              <div>
+                <div class="font-extrabold text-purple-950">${customName}</div>
+                <div class="text-[10px] text-slate-500 font-bold">Fav: ${meta.favLabel}</div>
+              </div>
+              <button onclick="openRenamePetModal('${pid}')" class="px-1.5 py-0.5 rounded-lg bg-purple-100 hover:bg-purple-200 text-purple-800 text-[10px] font-extrabold">✏️</button>
+              <button onclick="toggleActiveSquadPet('${pid}')" class="px-1.5 py-0.5 rounded-lg ${inGrass ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-600'} text-[10px] font-extrabold">
+                ${inGrass ? '🌿Grass' : '🏠Rest'}
+              </button>
+            </div>
+          `;
+        }).join('');
       }
     }
 

@@ -125,7 +125,7 @@
       stageIndex: [0, 0, 0, 0, 0, 0, 0, 0], stageCompleted: [0, 0, 0, 0, 0, 0, 0, 0],
       stageSolvedMap: { 0: [], 1: [], 2: [], 3: [], 4: [], 5: [], 6: [], 7: [] },
       attemptLogs: [], speechRate: 0.75, showRefPassage: false, showCurrentQuestionZh: false,
-      longQUserDraft: '', longQGuideRevealed: false, longQFeedbackHtml: ''
+      longQUserDraft: '', longQGuideRevealed: false, longQAnswerViewed: false, longQFeedbackHtml: ''
     };
     const qRuntime = { answeredCorrectly: false, shuffledOptions: [], spellingPool: [], spellingInput: [], unscramblePool: [], unscrambleBuilt: [], proofStep: 1, proofPickedWord: '' };
 
@@ -158,102 +158,169 @@
       { word: 'home', zh: '家', emoji: '🏡', prompt: '20/20 • Spell: We all love helping at ___ .' }
     ];
 
-    const STAGE1_READ_ALOUD = Array.from({ length: 24 }, (_, i) => {
-      const samples = [
-        { title: `${i + 1}/24 • Text 1 (River School)`, text: 'At River School, the pupils are helpful and polite. They help their teachers and classmates every day.', intonationHtml: 'At <span class="bg-amber-200 px-1 rounded">River School</span> <span class="text-rose-600">↗</span>, <span class="text-slate-400">|</span> the pupils are <span class="bg-rose-200 px-1 rounded">helpful and polite</span> <span class="text-sky-700">↘</span>. <span class="text-slate-400">|</span> They help their <span class="bg-amber-200 px-1 rounded">teachers and classmates</span> every day <span class="text-sky-700">↘</span>.', zh: '在河畔學校，學生們既樂於助人又有禮貌，每天幫助老師和同學。' },
-        { title: `${i + 1}/24 • Text 2 (Snow White)`, text: 'Snow White is kind and hard-working. She sweeps the floor, washes the dishes and tidies the house.', intonationHtml: '<span class="bg-amber-200 px-1 rounded">Snow White</span> is <span class="bg-rose-200 px-1 rounded">kind and hard-working</span> <span class="text-sky-700">↘</span>. <span class="text-slate-400">|</span> She <span class="bg-amber-200 px-1 rounded">sweeps the floor</span> <span class="text-rose-600">↗</span>, <span class="bg-amber-200 px-1 rounded">washes the dishes</span> <span class="text-rose-600">↗</span> and <span class="bg-rose-200 px-1 rounded">tidies the house</span> <span class="text-sky-700">↘</span>.', zh: '白雪公主善良又勤勞，她掃地、洗碗和整理房子。' },
-        { title: `${i + 1}/24 • Text 3 (Nancy & Harry)`, text: 'How do you help at home, Nancy? I water the plants and set the table every evening.', intonationHtml: '<span class="bg-amber-200 px-1 rounded">How</span> do you help at home, Nancy <span class="text-sky-700">↘?</span> <span class="text-slate-400">|</span> I <span class="bg-amber-200 px-1 rounded">water the plants</span> and <span class="bg-rose-200 px-1 rounded">set the table</span> every evening <span class="text-sky-700">↘</span>.', zh: 'Nancy，你在家怎樣幫忙？我每天傍晚澆花和擺放餐具。' }
-      ];
-      return samples[i % 3];
-    });
+    const STAGE1_READ_ALOUD = [
+      { title: "1/24 • Text 1 (River School)", text: "At River School, the pupils are helpful and polite. They help their teachers and classmates every day.", intonationHtml: "At River School <span class=\"text-rose-600\">↗</span>, the pupils are helpful and polite <span class=\"text-sky-700\">↘</span>. They help their teachers and classmates every day <span class=\"text-sky-700\">↘</span>.", zh: "在河畔學校，學生們既樂於助人又有禮貌，每天幫助老師和同學。"},
+      { title: "2/24 • Text 2 (Snow White)", text: "Snow White is kind and hard-working. She sweeps the floor, washes the dishes and tidies the house.", intonationHtml: "Snow White is kind and hard-working <span class=\"text-sky-700\">↘</span>. She sweeps the floor <span class=\"text-rose-600\">↗</span>, washes the dishes and tidies the house <span class=\"text-sky-700\">↘</span>.", zh: "白雪公主善良又勤勞。她掃地、洗碗和整理房子。"},
+      { title: "3/24 • Text 3 (Nancy & Harry)", text: "\"How do you help at home, Nancy?\" \"I water the plants and set the table every evening.\"", intonationHtml: "\"How do you help at home <span class=\"text-rose-600\">↗</span>, Nancy <span class=\"text-sky-700\">↘?</span>\" \"I water the plants and set the table every evening <span class=\"text-sky-700\">↘</span>.\"", zh: "「Nancy，你在家怎樣幫忙？」「我每天傍晚澆花和擺放餐具。」"},
+      { title: "4/24 • Text 4 (Harry and Momo)", text: "Harry feeds the dog Momo every evening. He puts clean water in its bowl too.", intonationHtml: "Harry feeds the dog Momo every evening <span class=\"text-sky-700\">↘</span>. He puts clean water in its bowl too <span class=\"text-sky-700\">↘</span>.", zh: "Harry 每天傍晚餵狗 Momo，也在牠的碗裏放清水。"},
+      { title: "5/24 • Text 5 (Mum and Dad)", text: "Mum cooks rice and soup in the kitchen. Dad mops the floor after dinner.", intonationHtml: "Mum cooks rice and soup in the kitchen <span class=\"text-sky-700\">↘</span>. Dad mops the floor after dinner <span class=\"text-sky-700\">↘</span>.", zh: "媽媽在廚房煮飯和湯，爸爸晚飯後拖地。"},
+      { title: "6/24 • Text 6 (Amy)", text: "Amy tidies the classroom after school. She puts the story books on the shelf.", intonationHtml: "Amy tidies the classroom after school <span class=\"text-sky-700\">↘</span>. She puts the story books on the shelf <span class=\"text-sky-700\">↘</span>.", zh: "Amy 放學後整理課室，把故事書放在書架上。"},
+      { title: "7/24 • Text 7 (Ben)", text: "Ben holds the door for his teacher. He says, \"After you, please.\"", intonationHtml: "Ben holds the door for his teacher <span class=\"text-sky-700\">↘</span>. He says <span class=\"text-rose-600\">↗</span>, \"After you <span class=\"text-rose-600\">↗</span>, please <span class=\"text-sky-700\">↘</span>.\"", zh: "Ben 為老師扶着門，說：「請先行。」"},
+      { title: "8/24 • Text 8 (Saturday)", text: "On Saturday, we clean our home together. I sweep the living room and my sister wipes the table.", intonationHtml: "On Saturday <span class=\"text-rose-600\">↗</span>, we clean our home together <span class=\"text-sky-700\">↘</span>. I sweep the living room and my sister wipes the table <span class=\"text-sky-700\">↘</span>.", zh: "星期六我們一起清潔家居。我掃客廳，妹妹抹桌子。"},
+      { title: "9/24 • Text 9 (Grandma)", text: "Grandma folds the clothes neatly. She puts the shirts in the drawer.", intonationHtml: "Grandma folds the clothes neatly <span class=\"text-sky-700\">↘</span>. She puts the shirts in the drawer <span class=\"text-sky-700\">↘</span>.", zh: "祖母把衣服摺得整齊，把襯衫放進抽屜。"},
+      { title: "10/24 • Text 10 (Jack)", text: "Jack cleans the board after the lesson. His classmates say thank you to him.", intonationHtml: "Jack cleans the board after the lesson <span class=\"text-sky-700\">↘</span>. His classmates say thank you to him <span class=\"text-sky-700\">↘</span>.", zh: "Jack 下課後擦黑板，同學向他道謝。"},
+      { title: "11/24 • Text 11 (Tidy Room)", text: "Please put your toys in the box. A tidy room is safe and nice.", intonationHtml: "Please put your toys in the box <span class=\"text-sky-700\">↘</span>. A tidy room is safe and nice <span class=\"text-sky-700\">↘</span>.", zh: "請把玩具放進盒子。整潔的房間既安全又好看。"},
+      { title: "12/24 • Text 12 (Leo)", text: "Leo takes the rubbish to the bin. He washes his hands after that.", intonationHtml: "Leo takes the rubbish to the bin <span class=\"text-sky-700\">↘</span>. He washes his hands after that <span class=\"text-sky-700\">↘</span>.", zh: "Leo 把垃圾拿去垃圾桶，之後洗手。"},
+      { title: "13/24 • Text 13 (Mei)", text: "Mei sets the table for dinner. She puts the bowls, plates and chopsticks on it.", intonationHtml: "Mei sets the table for dinner <span class=\"text-sky-700\">↘</span>. She puts the bowls <span class=\"text-rose-600\">↗</span>, plates and chopsticks on it <span class=\"text-sky-700\">↘</span>.", zh: "Mei 為晚飯擺放餐具，把碗、碟和筷子放在桌上。"},
+      { title: "14/24 • Text 14 (Tom)", text: "Tom waters the plants on the balcony. The green leaves grow well in the sun.", intonationHtml: "Tom waters the plants on the balcony <span class=\"text-sky-700\">↘</span>. The green leaves grow well in the sun <span class=\"text-sky-700\">↘</span>.", zh: "Tom 在露台澆花，綠葉在陽光下生長得很好。"},
+      { title: "15/24 • Text 15 (Seven Beds)", text: "Snow White makes the beds for the seven dwarfs. She sings a happy song while she works.", intonationHtml: "Snow White makes the beds for the seven dwarfs <span class=\"text-sky-700\">↘</span>. She sings a happy song while she works <span class=\"text-sky-700\">↘</span>.", zh: "白雪公主為七個小矮人整理床鋪，工作時唱着快樂的歌。"},
+      { title: "16/24 • Text 16 (The Dwarfs)", text: "The dwarfs come home and see the clean house. They thank Snow White with big smiles.", intonationHtml: "The dwarfs come home and see the clean house <span class=\"text-sky-700\">↘</span>. They thank Snow White with big smiles <span class=\"text-sky-700\">↘</span>.", zh: "小矮人回家看見整潔的房子，笑着向白雪公主道謝。"},
+      { title: "17/24 • Text 17 (Washing the Car)", text: "I help Dad wash the car on Sunday. We use soap, water and a soft cloth.", intonationHtml: "I help Dad wash the car on Sunday <span class=\"text-sky-700\">↘</span>. We use soap <span class=\"text-rose-600\">↗</span>, water and a soft cloth <span class=\"text-sky-700\">↘</span>.", zh: "星期日我幫爸爸洗車，我們用肥皂、水和軟布。"},
+      { title: "18/24 • Text 18 (Sara and the Fish)", text: "Sara feeds the goldfish in the morning. She gives them only a little fish food.", intonationHtml: "Sara feeds the goldfish in the morning <span class=\"text-sky-700\">↘</span>. She gives them only a little fish food <span class=\"text-sky-700\">↘</span>.", zh: "Sara 早上餵金魚，只給牠們一點魚糧。"},
+      { title: "19/24 • Text 19 (Save Electricity)", text: "We turn off the lights when we leave the room. Saving electricity helps the Earth.", intonationHtml: "We turn off the lights when we leave the room <span class=\"text-sky-700\">↘</span>. Saving electricity helps the Earth <span class=\"text-sky-700\">↘</span>.", zh: "我們離開房間時關燈，節省電力幫助地球。"},
+      { title: "20/24 • Text 20 (Peter)", text: "Peter carries the shopping bag for Grandma. The bag is heavy, but he is strong and kind.", intonationHtml: "Peter carries the shopping bag for Grandma <span class=\"text-sky-700\">↘</span>. The bag is heavy <span class=\"text-rose-600\">↗</span>, but he is strong and kind <span class=\"text-sky-700\">↘</span>.", zh: "Peter 為祖母拿購物袋。袋子很重，但他強壯又善良。"},
+      { title: "21/24 • Text 21 (Everyone Helps)", text: "At home, everyone has a job. Helping each other makes the family happy.", intonationHtml: "At home <span class=\"text-rose-600\">↗</span>, everyone has a job <span class=\"text-sky-700\">↘</span>. Helping each other makes the family happy <span class=\"text-sky-700\">↘</span>.", zh: "在家裏每人都有工作，互相幫忙令家人快樂。"},
+      { title: "22/24 • Text 22 (Lily)", text: "Lily wipes the table after lunch. She puts the dirty dishes in the sink.", intonationHtml: "Lily wipes the table after lunch <span class=\"text-sky-700\">↘</span>. She puts the dirty dishes in the sink <span class=\"text-sky-700\">↘</span>.", zh: "Lily 午飯後抹桌子，把髒碗碟放進洗碗槽。"},
+      { title: "23/24 • Text 23 (Ken)", text: "Ken puts his shoes by the door neatly. He hangs his school bag on the hook.", intonationHtml: "Ken puts his shoes by the door neatly <span class=\"text-sky-700\">↘</span>. He hangs his school bag on the hook <span class=\"text-sky-700\">↘</span>.", zh: "Ken 把鞋子整齊地放在門邊，把書包掛在掛鈎上。"},
+      { title: "24/24 • Text 24 (Can You Help?)", text: "\"Can you help me, please?\" asks Mum. \"Yes, I can!\" I say happily.", intonationHtml: "\"Can you help me <span class=\"text-rose-600\">↗</span>, please <span class=\"text-sky-700\">↘?</span>\" asks Mum <span class=\"text-sky-700\">↘</span>. \"Yes <span class=\"text-rose-600\">↗</span>, I can!\" I say happily <span class=\"text-sky-700\">↘</span>.", zh: "「你可以幫我嗎？」媽媽問。「可以！」我開心地說。"}
+    ];
 
-    const STAGE2_UNSCRAMBLE = Array.from({ length: 20 }, (_, i) => {
-      const bank = [
-        { prompt: `${i + 1}/20 • Rearrange:`, zh: '你在家怎樣幫忙？', words: ['How', 'do you', 'help at home', '?'], answer: 'How do you help at home ?' },
-        { prompt: `${i + 1}/20 • Rearrange:`, zh: '我每天掃地和洗碗。', words: ['I', 'sweep the floor', 'and wash the dishes', '.'], answer: 'I sweep the floor and wash the dishes .' },
-        { prompt: `${i + 1}/20 • Rearrange:`, zh: 'Harry 每天早上澆花。', words: ['Harry', 'waters', 'the plants', 'every morning', '.'], answer: 'Harry waters the plants every morning .' },
-        { prompt: `${i + 1}/20 • Rearrange:`, zh: '她摺疊衣服和整理房間。', words: ['She', 'folds the clothes', 'and tidies her room', '.'], answer: 'She folds the clothes and tidies her room .' }
-      ];
-      return bank[i % 4];
-    });
+    const STAGE2_UNSCRAMBLE = [
+      { prompt: "1/20 • Rearrange:", zh: "你在家怎樣幫忙？", words: ["How", "do you", "help at home", "?"], answer: "How do you help at home ?"},
+      { prompt: "2/20 • Rearrange:", zh: "我每天掃地和洗碗。", words: ["I", "sweep the floor", "and wash the dishes", "."], answer: "I sweep the floor and wash the dishes ."},
+      { prompt: "3/20 • Rearrange:", zh: "Harry 每天早上澆花。", words: ["Harry", "waters", "the plants", "every morning", "."], answer: "Harry waters the plants every morning ."},
+      { prompt: "4/20 • Rearrange:", zh: "她摺衣服和整理房間。", words: ["She", "folds the clothes", "and tidies her room", "."], answer: "She folds the clothes and tidies her room ."},
+      { prompt: "5/20 • Rearrange:", zh: "Nancy 每天傍晚擺放餐具。", words: ["Nancy", "sets", "the table", "every evening", "."], answer: "Nancy sets the table every evening ."},
+      { prompt: "6/20 • Rearrange:", zh: "爸爸晚飯後拖廚房地。", words: ["Dad", "mops", "the kitchen floor", "after dinner", "."], answer: "Dad mops the kitchen floor after dinner ."},
+      { prompt: "7/20 • Rearrange:", zh: "媽媽為家人煮湯。", words: ["Mum", "cooks", "soup", "for our family", "."], answer: "Mum cooks soup for our family ."},
+      { prompt: "8/20 • Rearrange:", zh: "Leo 每天傍晚餵狗。", words: ["Leo", "feeds", "the dog", "every evening", "."], answer: "Leo feeds the dog every evening ."},
+      { prompt: "9/20 • Rearrange:", zh: "我們星期六整理客廳。", words: ["We", "tidy", "the living room", "on Saturday", "."], answer: "We tidy the living room on Saturday ."},
+      { prompt: "10/20 • Rearrange:", zh: "Amy 把書放在書架上。", words: ["Amy", "puts", "the books", "on the shelf", "."], answer: "Amy puts the books on the shelf ."},
+      { prompt: "11/20 • Rearrange:", zh: "Jack 下課後擦黑板。", words: ["Jack", "cleans", "the board", "after the lesson", "."], answer: "Jack cleans the board after the lesson ."},
+      { prompt: "12/20 • Rearrange:", zh: "請把垃圾放進垃圾桶。", words: ["Please", "throw", "the rubbish", "in the bin", "."], answer: "Please throw the rubbish in the bin ."},
+      { prompt: "13/20 • Rearrange:", zh: "Mei 在露台澆花。", words: ["Mei", "waters", "the flowers", "on the balcony", "."], answer: "Mei waters the flowers on the balcony ."},
+      { prompt: "14/20 • Rearrange:", zh: "Tom 晚飯前洗手。", words: ["Tom", "washes", "his hands", "before dinner", "."], answer: "Tom washes his hands before dinner ."},
+      { prompt: "15/20 • Rearrange:", zh: "白雪公主為七個小矮人煮晚飯。", words: ["Snow White", "cooks", "dinner", "for the seven dwarfs", "."], answer: "Snow White cooks dinner for the seven dwarfs ."},
+      { prompt: "16/20 • Rearrange:", zh: "我在廚房幫媽媽。", words: ["I", "help", "Mum", "in the kitchen", "."], answer: "I help Mum in the kitchen ."},
+      { prompt: "17/20 • Rearrange:", zh: "祖母整齊地摺襯衫。", words: ["Grandma", "folds", "the shirts", "neatly", "."], answer: "Grandma folds the shirts neatly ."},
+      { prompt: "18/20 • Rearrange:", zh: "Sara 把碗放在桌上。", words: ["Sara", "sets", "the bowls", "on the table", "."], answer: "Sara sets the bowls on the table ."},
+      { prompt: "19/20 • Rearrange:", zh: "我們晚上關燈。", words: ["We", "turn off", "the lights", "at night", "."], answer: "We turn off the lights at night ."},
+      { prompt: "20/20 • Rearrange:", zh: "你可以幫我嗎？", words: ["Can you", "help me", "please", "?"], answer: "Can you help me please ?"}
+    ];
 
     const REFERENCE_PASSAGES = [
-      { id: 'p1', title: 'Text 1: Good Pupils at River School', lines: [{ no: 'L01', en: 'At River School, the pupils are helpful and polite. Jack tidies the classroom and cleans the board.', zh: '在河畔學校，學生樂於助人又有禮貌。Jack 整理課室和擦黑板。' }] },
-      { id: 'p2', title: 'Text 2: Snow White – The Musical', lines: [{ no: 'L02', en: 'Snow White is kind and hard-working. She sweeps the floor, washes the dishes and cooks dinner for the seven dwarfs.', zh: '白雪公主善良又勤勞。她掃地、洗碗並為七個小矮人煮晚飯。' }] },
-      { id: 'p3', title: 'Text 3: Nancy and Harry at Home', lines: [{ no: 'L03', en: 'Nancy waters the plants and sets the table every day. Her brother Harry feeds the dog and folds the clothes.', zh: 'Nancy 每天澆花和擺放餐具。她的哥哥 Harry 餵狗和摺衣服。' }] }
+      { id: "p1", title: "🏫 Text 1: Good Pupils at River School", lines: [{ no: "L01", en: "Jack tidies the classroom and cleans the board on Monday.", zh: "Jack 星期一整理課室和擦黑板。"}, { no: "L02", en: "Amy waters the class plant and puts the story books on the shelf.", zh: "Amy 澆課室的植物，把故事書放在書架上。"}, { no: "L03", en: "Ben holds the door for Miss Lee and carries her bag to the classroom.", zh: "Ben 為李老師扶門，並幫她拿袋到課室。"}, { no: "L04", en: "Sam is a new pupil. Lily shows him the library and plays with him at recess.", zh: "Sam 是新學生。Lily 帶他看圖書館，小息時和他玩。"}, { no: "L05", en: "The pupils say \"please\" and \"thank you\". They queue up quietly outside the music room.", zh: "學生說「請」和「謝謝」，在音樂室外安靜排隊。"}, { no: "L06", en: "After lunch, Ken picks up litter in the playground and puts it in the bin.", zh: "午飯後，Ken 在操場撿垃圾，放進垃圾桶。"}]},
+      { id: "p2", title: "👑 Text 2: Snow White and the Seven Dwarfs", lines: [{ no: "L07", en: "Snow White sweeps the floor and washes the dishes in the dwarfs' small house.", zh: "白雪公主在小矮人的小屋掃地和洗碗。"}, { no: "L08", en: "She makes seven small beds and folds the dwarfs' shirts.", zh: "她整理七張小床，摺小矮人的襯衫。"}, { no: "L09", en: "In the evening, she cooks hot soup and sets the table for dinner.", zh: "傍晚，她煮熱湯，為晚飯擺放餐具。"}, { no: "L10", en: "She feeds the birds by the window and waters the flowers in the garden.", zh: "她在窗邊餵鳥，在花園澆花。"}, { no: "L11", en: "Happy brings Snow White red flowers. Sleepy yawns and says thank you.", zh: "開心果送紅花給白雪公主。瞌睡蟲打呵欠並道謝。"}, { no: "L12", en: "The dwarfs are happy because the house is clean and dinner is ready.", zh: "小矮人很開心，因為房子整潔，晚飯也準備好了。"}]},
+      { id: "p3", title: "🏡 Text 3: Nancy and Harry at Home", lines: [{ no: "L13", en: "Nancy waters the plants on the balcony every morning.", zh: "Nancy 每天早上在露台澆花。"}, { no: "L14", en: "She sets the table and puts the chopsticks by the bowls before dinner.", zh: "她晚飯前擺放餐具，把筷子放在碗旁。"}, { no: "L15", en: "Harry feeds the dog Momo and gives it clean water.", zh: "Harry 餵狗 Momo，給牠清水。"}, { no: "L16", en: "He folds the clothes and puts his shoes by the door.", zh: "他摺衣服，把鞋子放在門邊。"}, { no: "L17", en: "Mum cooks the rice, Dad mops the kitchen, and Grandma wipes the table.", zh: "媽媽煮飯，爸爸拖廚房，祖母抹桌子。"}, { no: "L18", en: "On Saturday, the family cleans the home together and then eats fruit in the living room.", zh: "星期六，一家人一起清潔家居，然後在客廳吃水果。"}]}
     ];
 
     const STAGE3_READING = [
-      ...Array.from({ length: 20 }, (_, i) => {
-        const mc = [
-          { question: `${i + 1}/23. How does Jack help at River School?`, zhQ: 'Jack 在學校怎樣幫忙？', options: ['He tidies the classroom and cleans the board', 'He feeds the dog', 'He cooks dinner', 'He waters the plants'], answer: 'He tidies the classroom and cleans the board', explain: 'Line 01: Jack tidies the classroom and cleans the board.' },
-          { question: `${i + 1}/23. What housework does Snow White do?`, zhQ: '白雪公主做什麼家務？', options: ['Sweeps the floor and washes the dishes', 'Walks the dog', 'Plays computer games', 'Watches TV'], answer: 'Sweeps the floor and washes the dishes', explain: 'Line 02: She sweeps the floor, washes the dishes...' },
-          { question: `${i + 1}/23. How does Nancy help at home?`, zhQ: 'Nancy 在家做什麼家務？', options: ['Waters the plants and sets the table', 'Sweeps the floor', 'Cleans the board', 'Cooks dinner'], answer: 'Waters the plants and sets the table', explain: 'Line 03: Nancy waters the plants and sets the table every day.' },
-          { question: `${i + 1}/23. How does Harry help at home?`, zhQ: 'Harry 在家做什麼家務？', options: ['Feeds the dog and folds the clothes', 'Sets the table', 'Washes the dishes', 'Waters the plants'], answer: 'Feeds the dog and folds the clothes', explain: 'Line 03: Her brother Harry feeds the dog and folds the clothes.' }
-        ];
-        return mc[i % 4];
-      }),
-      {
-        type: 'long', passageTag: '🏫 Text 1: River School (1/3)',
-        question: '21/23 (Long Question). How does Jack help at River School?',
-        zhQ: '長問答：Jack 在河畔學校怎樣幫忙？',
-        modelAnswer: 'Jack tidies the classroom and cleans the board at River School.',
-        howToAnswerEn: 'Check Line 01 ("tidies the classroom and cleans the board"). Keep "-s" on "tidies" and "cleans".',
-        howToAnswerZh: '【三步教點答】① 第 1 行搵到 tidies the classroom and cleans the board。② 寫成完整句子：Jack tidies the classroom and cleans the board.'
-      },
-      {
-        type: 'long', passageTag: '👑 Text 2: Snow White (2/3)',
-        question: '22/23 (Long Question). What does Snow White do for the seven dwarfs?',
-        zhQ: '長問答：白雪公主為七個小矮人做什麼？',
-        modelAnswer: 'Snow White sweeps the floor, washes the dishes and cooks dinner for the seven dwarfs.',
-        howToAnswerEn: 'Check Line 02 ("sweeps the floor, washes the dishes and cooks dinner").',
-        howToAnswerZh: '【三步教點答】① 第 2 行搵到 sweeps the floor, washes the dishes and cooks dinner。② 寫成完整句子就滿分！'
-      },
-      {
-        type: 'long', passageTag: '🏡 Text 3: Nancy & Harry (3/3)',
-        question: '23/23 (Long Question). How do Nancy and Harry help at home?',
-        zhQ: '長問答：Nancy 和 Harry 在家怎樣幫忙？',
-        modelAnswer: 'Nancy waters the plants and sets the table, and Harry feeds the dog and folds the clothes.',
-        howToAnswerEn: 'Check Line 03 for Nancy’s and Harry’s chores.',
-        howToAnswerZh: '【三步教點答】① 第 3 行搵到 Nancy 澆花同擺餐具，Harry 餵狗同摺衫。② 寫成完整句子！'
-      }
+      { question: "1/23. What does Jack do on Monday?", zhQ: "Jack 星期一做什麼？", options: ["He tidies the classroom and cleans the board", "He feeds the dog", "He cooks hot soup", "He waters the flowers"], answer: "He tidies the classroom and cleans the board", explain: "Line 01: Jack tidies the classroom and cleans the board on Monday."},
+      { question: "2/23. What does Amy do at school?", zhQ: "Amy 在學校做什麼？", options: ["She waters the class plant and puts books on the shelf", "She mops the kitchen", "She folds shirts", "She feeds the birds"], answer: "She waters the class plant and puts books on the shelf", explain: "Line 02: Amy waters the class plant and puts the story books on the shelf."},
+      { question: "3/23. Who does Ben help?", zhQ: "Ben 幫助誰？", options: ["Miss Lee", "Sam", "Nancy", "Happy"], answer: "Miss Lee", explain: "Line 03: Ben holds the door for Miss Lee and carries her bag."},
+      { question: "4/23. How does Lily help Sam?", zhQ: "Lily 怎樣幫助 Sam？", options: ["She shows him the library and plays with him", "She cooks dinner for him", "She cleans the board for him", "She gives him clean water"], answer: "She shows him the library and plays with him", explain: "Line 04: Lily shows him the library and plays with him at recess."},
+      { question: "5/23. What do the pupils say?", zhQ: "學生說什麼？", options: ["\"Please\" and \"thank you\"", "\"Good night\"", "\"See you tomorrow\"", "\"Happy birthday\""], answer: "\"Please\" and \"thank you\"", explain: "Line 05: The pupils say \"please\" and \"thank you\"."},
+      { question: "6/23. Where do the pupils queue up quietly?", zhQ: "學生在哪裏安靜排隊？", options: ["Outside the music room", "In the garden", "On the balcony", "By the window"], answer: "Outside the music room", explain: "Line 05: They queue up quietly outside the music room."},
+      { question: "7/23. What does Ken pick up after lunch?", zhQ: "Ken 午飯後撿什麼？", options: ["Litter", "Flowers", "Story books", "Chopsticks"], answer: "Litter", explain: "Line 06: Ken picks up litter in the playground."},
+      { question: "8/23. What does Snow White sweep?", zhQ: "白雪公主掃什麼？", options: ["The floor", "The table", "The shelf", "The door"], answer: "The floor", explain: "Line 07: Snow White sweeps the floor and washes the dishes."},
+      { question: "9/23. How many small beds does Snow White make?", zhQ: "白雪公主整理多少張小床？", options: ["Seven", "Two", "Five", "Ten"], answer: "Seven", explain: "Line 08: She makes seven small beds."},
+      { question: "10/23. Whose shirts does Snow White fold?", zhQ: "白雪公主摺誰的襯衫？", options: ["The dwarfs' shirts", "Miss Lee's shirts", "Harry's shirts", "Sam's shirts"], answer: "The dwarfs' shirts", explain: "Line 08: She folds the dwarfs' shirts."},
+      { question: "11/23. What does Snow White cook in the evening?", zhQ: "白雪公主傍晚煮什麼？", options: ["Hot soup", "Rice", "Noodles", "Fruit"], answer: "Hot soup", explain: "Line 09: In the evening, she cooks hot soup."},
+      { question: "12/23. Where does Snow White feed the birds?", zhQ: "白雪公主在哪裏餵鳥？", options: ["By the window", "In the kitchen", "On the balcony", "In the playground"], answer: "By the window", explain: "Line 10: She feeds the birds by the window."},
+      { question: "13/23. Where does Snow White water the flowers?", zhQ: "白雪公主在哪裏澆花？", options: ["In the garden", "In the library", "In the music room", "In the living room"], answer: "In the garden", explain: "Line 10: She waters the flowers in the garden."},
+      { question: "14/23. What does Happy bring Snow White?", zhQ: "開心果送什麼給白雪公主？", options: ["Red flowers", "A story book", "Clean water", "Hot soup"], answer: "Red flowers", explain: "Line 11: Happy brings Snow White red flowers."},
+      { question: "15/23. What does Sleepy do?", zhQ: "瞌睡蟲做什麼？", options: ["He yawns and says thank you", "He mops the floor", "He carries a bag", "He queues up quietly"], answer: "He yawns and says thank you", explain: "Line 11: Sleepy yawns and says thank you."},
+      { question: "16/23. Where does Nancy water the plants?", zhQ: "Nancy 在哪裏澆花？", options: ["On the balcony", "In the garden", "By the window", "In the playground"], answer: "On the balcony", explain: "Line 13: Nancy waters the plants on the balcony every morning."},
+      { question: "17/23. Where does Nancy put the chopsticks?", zhQ: "Nancy 把筷子放在哪裏？", options: ["By the bowls", "On the shelf", "By the door", "In the bin"], answer: "By the bowls", explain: "Line 14: She puts the chopsticks by the bowls before dinner."},
+      { question: "18/23. Who does Harry feed?", zhQ: "Harry 餵誰？", options: ["The dog Momo", "The birds", "The goldfish", "The dwarfs"], answer: "The dog Momo", explain: "Line 15: Harry feeds the dog Momo."},
+      { question: "19/23. What does Harry give Momo?", zhQ: "Harry 給 Momo 什麼？", options: ["Clean water", "Hot soup", "Red flowers", "Fruit"], answer: "Clean water", explain: "Line 15: He gives it clean water."},
+      { question: "20/23. Where does Harry put his shoes?", zhQ: "Harry 把鞋子放在哪裏？", options: ["By the door", "By the window", "On the table", "On the shelf"], answer: "By the door", explain: "Line 16: He puts his shoes by the door."},
+      { type: 'long', passageTag: "🏫👑🏡 Text 2: Snow White (1/3)", question: "21/23 (Long Question). Why are the seven dwarfs happy when they come home?", zhQ: "長問答：七個小矮人回家時為何開心？", modelAnswer: "The seven dwarfs are happy because the house is clean and dinner is ready.", howToAnswerEn: "Check Line 12: \"because the house is clean and dinner is ready\". Start with \"The seven dwarfs are happy because...\".", howToAnswerZh: "① 第 12 行搵到 because the house is clean and dinner is ready。② 用 The seven dwarfs are happy because... 寫成完整句子。"},
+      { type: 'long', passageTag: "🏡 Text 3: Nancy & Harry (2/3)", question: "22/23 (Long Question). What does Nancy's family do together on Saturday?", zhQ: "長問答：Nancy 一家人星期六一起做什麼？", modelAnswer: "On Saturday, the family cleans the home together and then eats fruit in the living room.", howToAnswerEn: "Check Line 18 for what the family does on Saturday, then write a full sentence.", howToAnswerZh: "① 第 18 行搵到 cleans the home together 同 eats fruit。② 用 On Saturday, the family... 寫成完整句子。"},
+      { type: 'long', passageTag: "🏡 Text 3: Nancy & Harry (3/3)", question: "23/23 (Long Question). How do Mum, Dad and Grandma help at home?", zhQ: "長問答：媽媽、爸爸和祖母在家怎樣幫忙？", modelAnswer: "Mum cooks the rice, Dad mops the kitchen, and Grandma wipes the table.", howToAnswerEn: "Check Line 17: Mum, Dad and Grandma each have a job. Write all three jobs in one sentence.", howToAnswerZh: "① 第 17 行搵到三個人各自嘅工作。② 用 Mum..., Dad..., and Grandma... 寫成一句。"}
     ];
 
-    const STAGE4_PROOFREADING = Array.from({ length: 15 }, (_, i) => {
-      const bank = [
-        { sentence: `${i + 1}/15. Nancy water the plants every day.`, wrongWord: 'water', correctWord: 'waters', choices: ['waters', 'watering', 'watered'], hint: 'Nancy = She -> waters!', explain: 'Correct: Nancy waters the plants every day.' },
-        { sentence: `${i + 1}/15. Harry feed the dog every evening.`, wrongWord: 'feed', correctWord: 'feeds', choices: ['feeds', 'feeding', 'fed'], hint: 'Harry = He -> feeds!', explain: 'Correct: Harry feeds the dog every evening.' },
-        { sentence: `${i + 1}/15. How does you help at home?`, wrongWord: 'does', correctWord: 'do', choices: ['do', 'is', 'are'], hint: 'Use "do" with "you"!', explain: 'Correct: How do you help at home?' }
-      ];
-      return bank[i % 3];
-    });
+    const STAGE4_PROOFREADING = [
+      { sentence: "1/15. Nancy water the plants every day.", wrongWord: "water", correctWord: "waters", choices: ["waters", "watering", "watered"], hint: "Nancy = She，動詞加 s → waters。", explain: "Correct: Nancy waters the plants every day."},
+      { sentence: "2/15. Harry feed the dog every evening.", wrongWord: "feed", correctWord: "feeds", choices: ["feeds", "feeding", "fed"], hint: "Harry = He，動詞加 s → feeds。", explain: "Correct: Harry feeds the dog every evening."},
+      { sentence: "3/15. How does you help at home?", wrongWord: "does", correctWord: "do", choices: ["do", "is", "are"], hint: "主語 you 用 do。", explain: "Correct: How do you help at home?"},
+      { sentence: "4/15. She wash the dishes after dinner.", wrongWord: "wash", correctWord: "washes", choices: ["washes", "washs", "washing"], hint: "wash 以 sh 結尾，加 es → washes。", explain: "Correct: She washes the dishes after dinner."},
+      { sentence: "5/15. Jack tidy the classroom on Monday.", wrongWord: "tidy", correctWord: "tidies", choices: ["tidies", "tidys", "tidying"], hint: "tidy 去 y 加 ies → tidies。", explain: "Correct: Jack tidies the classroom on Monday."},
+      { sentence: "6/15. Mum cook soup in the kitchen.", wrongWord: "cook", correctWord: "cooks", choices: ["cooks", "cooking", "cooked"], hint: "Mum = She，動詞加 s → cooks。", explain: "Correct: Mum cooks soup in the kitchen."},
+      { sentence: "7/15. They helps Mum every day.", wrongWord: "helps", correctWord: "help", choices: ["help", "helping", "helped"], hint: "They 是複數，動詞不加 s → help。", explain: "Correct: They help Mum every day."},
+      { sentence: "8/15. I waters the plants every morning.", wrongWord: "waters", correctWord: "water", choices: ["water", "watering", "watered"], hint: "I 用原形動詞 → water。", explain: "Correct: I water the plants every morning."},
+      { sentence: "9/15. Dad mop the kitchen floor after dinner.", wrongWord: "mop", correctWord: "mops", choices: ["mops", "mopping", "mopped"], hint: "Dad = He，動詞加 s → mops。", explain: "Correct: Dad mops the kitchen floor after dinner."},
+      { sentence: "10/15. Amy put the books on the shelf.", wrongWord: "put", correctWord: "puts", choices: ["puts", "putting", "putted"], hint: "Amy = She，動詞加 s → puts。", explain: "Correct: Amy puts the books on the shelf."},
+      { sentence: "11/15. We sets the table before dinner.", wrongWord: "sets", correctWord: "set", choices: ["set", "setting", "setted"], hint: "We 是複數，動詞不加 s → set。", explain: "Correct: We set the table before dinner."},
+      { sentence: "12/15. Snow White make seven small beds.", wrongWord: "make", correctWord: "makes", choices: ["makes", "making", "maked"], hint: "Snow White = She，動詞加 s → makes。", explain: "Correct: Snow White makes seven small beds."},
+      { sentence: "13/15. Leo and Tom feeds the dog together.", wrongWord: "feeds", correctWord: "feed", choices: ["feed", "feeding", "fed"], hint: "Leo and Tom 是複數，動詞不加 s → feed。", explain: "Correct: Leo and Tom feed the dog together."},
+      { sentence: "14/15. Grandma fold the clothes neatly.", wrongWord: "fold", correctWord: "folds", choices: ["folds", "folding", "folded"], hint: "Grandma = She，動詞加 s → folds。", explain: "Correct: Grandma folds the clothes neatly."},
+      { sentence: "15/15. Ben carry the bag for Miss Lee.", wrongWord: "carry", correctWord: "carries", choices: ["carries", "carrys", "carrying"], hint: "carry 去 y 加 ies → carries。", explain: "Correct: Ben carries the bag for Miss Lee."}
+    ];
 
-    const STAGE5_GRAMMAR = Array.from({ length: 20 }, (_, i) => {
-      const bank = [
-        { prompt: `${i + 1}/20. Nancy ______ the plants every morning.`, zh: 'Nancy 是單數，動詞加 s → waters。', options: ['waters', 'water', 'watering', 'are water'], answer: 'waters', explain: 'Nancy waters the plants.' },
-        { prompt: `${i + 1}/20. How ______ you help at home?`, zh: '主語是 you，助動詞用 do。', options: ['do', 'does', 'is', 'are'], answer: 'do', explain: 'How do you help at home?' },
-        { prompt: `${i + 1}/20. Snow White ______ the dishes every day.`, zh: 'wash 以 sh 結尾，第三人稱單數加 es → washes。', options: ['washes', 'wash', 'washs', 'washing'], answer: 'washes', explain: 'Snow White washes the dishes.' },
-        { prompt: `${i + 1}/20. Jack ______ the classroom after school.`, zh: 'tidy 去 y 加 ies → tidies。', options: ['tidies', 'tidy', 'tidys', 'tidying'], answer: 'tidies', explain: 'Jack tidies the classroom.' }
-      ];
-      return bank[i % 4];
-    });
+    const STAGE5_GRAMMAR = [
+      { prompt: "1/20. Nancy ______ the plants every morning.", zh: "Nancy 是單數，動詞加 s → waters。", options: ["waters", "water", "watering", "are water"], answer: "waters", explain: "Nancy waters the plants every morning."},
+      { prompt: "2/20. How ______ you help at home?", zh: "主語是 you，助動詞用 do。", options: ["do", "does", "is", "are"], answer: "do", explain: "How do you help at home?"},
+      { prompt: "3/20. Snow White ______ the dishes every day.", zh: "wash 以 sh 結尾，加 es → washes。", options: ["washes", "wash", "washs", "washing"], answer: "washes", explain: "Snow White washes the dishes every day."},
+      { prompt: "4/20. Jack ______ the classroom after school.", zh: "tidy 去 y 加 ies → tidies。", options: ["tidies", "tidy", "tidys", "tidying"], answer: "tidies", explain: "Jack tidies the classroom after school."},
+      { prompt: "5/20. Harry ______ the dog every evening.", zh: "Harry 是單數，動詞加 s → feeds。", options: ["feeds", "feed", "feeding", "are feed"], answer: "feeds", explain: "Harry feeds the dog every evening."},
+      { prompt: "6/20. Mum ______ soup for our family.", zh: "Mum 是單數，動詞加 s → cooks。", options: ["cooks", "cook", "cooking", "are cook"], answer: "cooks", explain: "Mum cooks soup for our family."},
+      { prompt: "7/20. They ______ Mum every day.", zh: "They 是複數，動詞不加 s → help。", options: ["help", "helps", "helping", "is help"], answer: "help", explain: "They help Mum every day."},
+      { prompt: "8/20. I ______ the floor every morning.", zh: "I 用原形動詞 → sweep。", options: ["sweep", "sweeps", "sweeping", "is sweep"], answer: "sweep", explain: "I sweep the floor every morning."},
+      { prompt: "9/20. Dad ______ the kitchen after dinner.", zh: "Dad 是單數，動詞加 s → mops。", options: ["mops", "mop", "mopping", "are mop"], answer: "mops", explain: "Dad mops the kitchen after dinner."},
+      { prompt: "10/20. Amy ______ the books on the shelf.", zh: "Amy 是單數，動詞加 s → puts。", options: ["puts", "put", "putting", "are put"], answer: "puts", explain: "Amy puts the books on the shelf."},
+      { prompt: "11/20. We ______ the table before dinner.", zh: "We 是複數，動詞不加 s → set。", options: ["set", "sets", "setting", "is set"], answer: "set", explain: "We set the table before dinner."},
+      { prompt: "12/20. Grandma ______ the clothes neatly.", zh: "Grandma 是單數，動詞加 s → folds。", options: ["folds", "fold", "folding", "are fold"], answer: "folds", explain: "Grandma folds the clothes neatly."},
+      { prompt: "13/20. Leo ______ the rubbish in the bin.", zh: "Leo 是單數，動詞加 s → throws。", options: ["throws", "throw", "throwing", "are throw"], answer: "throws", explain: "Leo throws the rubbish in the bin."},
+      { prompt: "14/20. What ______ Nancy do at home?", zh: "Nancy 是單數，助動詞用 does。", options: ["does", "do", "is", "are"], answer: "does", explain: "What does Nancy do at home?"},
+      { prompt: "15/20. What ______ they do at home?", zh: "they 是複數，助動詞用 do。", options: ["do", "does", "is", "are"], answer: "do", explain: "What do they do at home?"},
+      { prompt: "16/20. She ______ seven small beds.", zh: "She 是單數，動詞加 s → makes。", options: ["makes", "make", "making", "are make"], answer: "makes", explain: "She makes seven small beds."},
+      { prompt: "17/20. Ben ______ the door for Miss Lee.", zh: "Ben 是單數，動詞加 s → holds。", options: ["holds", "hold", "holding", "are hold"], answer: "holds", explain: "Ben holds the door for Miss Lee."},
+      { prompt: "18/20. Tom ______ his hands before dinner.", zh: "wash 以 sh 結尾，加 es → washes。", options: ["washes", "wash", "washs", "washing"], answer: "washes", explain: "Tom washes his hands before dinner."},
+      { prompt: "19/20. The pupils ______ \"please\" and \"thank you\".", zh: "pupils 是複數，動詞不加 s → say。", options: ["say", "says", "saying", "is say"], answer: "say", explain: "The pupils say \"please\" and \"thank you\"."},
+      { prompt: "20/20. Ken ______ litter in the playground.", zh: "Ken 是單數，動詞加 s → picks up。", options: ["picks up", "pick up", "picking up", "are pick up"], answer: "picks up", explain: "Ken picks up litter in the playground."}
+    ];
 
-    const STAGE6_TENSES = Array.from({ length: 20 }, (_, i) => {
-      const bank = [
-        { story: `${i + 1}/20. <span class="bg-amber-200 px-1 rounded font-black">Look!</span> Nancy ______ (water) the plants <span class="bg-amber-200 px-1 rounded font-black">now</span>.`, zh: 'Look! 和 now 用現在進行式 is watering。', options: ['is watering', 'waters', 'water', 'are watering'], answer: 'is watering', explain: 'Look! + now → is watering.' },
-        { story: `${i + 1}/20. <span class="bg-amber-200 px-1 rounded font-black">Every day</span>, Harry ______ (feed) the cute dog.`, zh: 'Every day 表示習慣，Harry 是單數 → feeds。', options: ['feeds', 'is feeding', 'feed', 'are feeding'], answer: 'feeds', explain: 'Every day → feeds.' }
-      ];
-      return bank[i % 2];
-    });
+    const STAGE6_TENSES = [
+      { story: "1/20. <span class=\"bg-amber-200 px-1 rounded font-black\">Look!</span> Nancy ______ (water) the plants <span class=\"bg-amber-200 px-1 rounded font-black\">now</span>.", zh: "Look! 和 now 用現在進行式 is watering。", options: ["is watering", "waters", "water", "are watering"], answer: "is watering", explain: "Look! 和 now 用現在進行式 is watering。"},
+      { story: "2/20. <span class=\"bg-amber-200 px-1 rounded font-black\">Every day</span>, Harry ______ (feed) the cute dog.", zh: "Every day 是習慣，Harry 單數 → feeds。", options: ["feeds", "is feeding", "feed", "are feeding"], answer: "feeds", explain: "Every day 是習慣，Harry 單數 → feeds。"},
+      { story: "3/20. <span class=\"bg-amber-200 px-1 rounded font-black\">Listen!</span> Mum ______ (cook) soup in the kitchen <span class=\"bg-amber-200 px-1 rounded font-black\">now</span>.", zh: "now 用現在進行式 is cooking。", options: ["is cooking", "cooks", "cook", "are cooking"], answer: "is cooking", explain: "now 用現在進行式 is cooking。"},
+      { story: "4/20. <span class=\"bg-amber-200 px-1 rounded font-black\">Every morning</span>, I ______ (sweep) the floor.", zh: "Every morning 是習慣，I 用原形 → sweep。", options: ["sweep", "am sweeping", "sweeps", "is sweeping"], answer: "sweep", explain: "Every morning 是習慣，I 用原形 → sweep。"},
+      { story: "5/20. <span class=\"bg-amber-200 px-1 rounded font-black\">Look!</span> They ______ (tidy) the living room <span class=\"bg-amber-200 px-1 rounded font-black\">now</span>.", zh: "They + now 用 are tidying。", options: ["are tidying", "tidy", "tidies", "is tidying"], answer: "are tidying", explain: "They + now 用 are tidying。"},
+      { story: "6/20. <span class=\"bg-amber-200 px-1 rounded font-black\">On Saturdays</span>, we ______ (clean) our home together.", zh: "On Saturdays 是習慣，we 用原形 → clean。", options: ["clean", "are cleaning", "cleans", "is cleaning"], answer: "clean", explain: "On Saturdays 是習慣，we 用原形 → clean。"},
+      { story: "7/20. <span class=\"bg-amber-200 px-1 rounded font-black\">Look!</span> Grandma ______ (fold) the clothes <span class=\"bg-amber-200 px-1 rounded font-black\">now</span>.", zh: "now 用現在進行式 is folding。", options: ["is folding", "folds", "fold", "are folding"], answer: "is folding", explain: "now 用現在進行式 is folding。"},
+      { story: "8/20. <span class=\"bg-amber-200 px-1 rounded font-black\">Every evening</span>, Dad ______ (mop) the kitchen floor.", zh: "Every evening 是習慣，Dad 單數 → mops。", options: ["mops", "is mopping", "mop", "are mopping"], answer: "mops", explain: "Every evening 是習慣，Dad 單數 → mops。"},
+      { story: "9/20. <span class=\"bg-amber-200 px-1 rounded font-black\">Look!</span> Jack ______ (clean) the board <span class=\"bg-amber-200 px-1 rounded font-black\">now</span>.", zh: "now 用現在進行式 is cleaning。", options: ["is cleaning", "cleans", "clean", "are cleaning"], answer: "is cleaning", explain: "now 用現在進行式 is cleaning。"},
+      { story: "10/20. <span class=\"bg-amber-200 px-1 rounded font-black\">Every Monday</span>, Amy ______ (water) the class plant.", zh: "Every Monday 是習慣，Amy 單數 → waters。", options: ["waters", "is watering", "water", "are watering"], answer: "waters", explain: "Every Monday 是習慣，Amy 單數 → waters。"},
+      { story: "11/20. <span class=\"bg-amber-200 px-1 rounded font-black\">Look!</span> Ben and Tom ______ (carry) the bags <span class=\"bg-amber-200 px-1 rounded font-black\">now</span>.", zh: "Ben and Tom 複數 + now 用 are carrying。", options: ["are carrying", "carry", "carries", "is carrying"], answer: "are carrying", explain: "Ben and Tom 複數 + now 用 are carrying。"},
+      { story: "12/20. <span class=\"bg-amber-200 px-1 rounded font-black\">Every day</span>, the pupils ______ (say) \"please\".", zh: "Every day 是習慣，pupils 複數 → say。", options: ["say", "are saying", "says", "is saying"], answer: "say", explain: "Every day 是習慣，pupils 複數 → say。"},
+      { story: "13/20. <span class=\"bg-amber-200 px-1 rounded font-black\">Look!</span> Snow White ______ (make) the beds <span class=\"bg-amber-200 px-1 rounded font-black\">now</span>.", zh: "now 用現在進行式 is making。", options: ["is making", "makes", "make", "are making"], answer: "is making", explain: "now 用現在進行式 is making。"},
+      { story: "14/20. <span class=\"bg-amber-200 px-1 rounded font-black\">Every night</span>, Sara ______ (set) the table for dinner.", zh: "Every night 是習慣，Sara 單數 → sets。", options: ["sets", "is setting", "set", "are setting"], answer: "sets", explain: "Every night 是習慣，Sara 單數 → sets。"},
+      { story: "15/20. <span class=\"bg-amber-200 px-1 rounded font-black\">Look!</span> I ______ (wash) the dishes <span class=\"bg-amber-200 px-1 rounded font-black\">now</span>.", zh: "I + now 用 am washing。", options: ["am washing", "is washing", "wash", "washes"], answer: "am washing", explain: "I + now 用 am washing。"},
+      { story: "16/20. <span class=\"bg-amber-200 px-1 rounded font-black\">Every Sunday</span>, Mei ______ (help) Mum at home.", zh: "Every Sunday 是習慣，Mei 單數 → helps。", options: ["helps", "is helping", "help", "are helping"], answer: "helps", explain: "Every Sunday 是習慣，Mei 單數 → helps。"},
+      { story: "17/20. <span class=\"bg-amber-200 px-1 rounded font-black\">Look!</span> You ______ (help) Mum <span class=\"bg-amber-200 px-1 rounded font-black\">now</span>.", zh: "You + now 用 are helping。", options: ["are helping", "is helping", "help", "helps"], answer: "are helping", explain: "You + now 用 are helping。"},
+      { story: "18/20. <span class=\"bg-amber-200 px-1 rounded font-black\">Every morning</span>, Ken ______ (put) his shoes by the door.", zh: "Every morning 是習慣，Ken 單數 → puts。", options: ["puts", "is putting", "put", "are putting"], answer: "puts", explain: "Every morning 是習慣，Ken 單數 → puts。"},
+      { story: "19/20. <span class=\"bg-amber-200 px-1 rounded font-black\">Look!</span> The dog ______ (drink) water <span class=\"bg-amber-200 px-1 rounded font-black\">now</span>.", zh: "now 用現在進行式 is drinking。", options: ["is drinking", "drinks", "drink", "are drinking"], answer: "is drinking", explain: "now 用現在進行式 is drinking。"},
+      { story: "20/20. <span class=\"bg-amber-200 px-1 rounded font-black\">Every evening</span>, Nancy and Harry ______ (do) their housework.", zh: "Every evening 是習慣，兩人複數 → do。", options: ["do", "does", "are doing", "is doing"], answer: "do", explain: "Every evening 是習慣，兩人複數 → do。"}
+    ];
 
-    const STAGE7_QUESTION_WORDS = Array.from({ length: 15 }, (_, i) => {
-      const bank = [
-        { prompt: `${i + 1}/15. ______ do you help at home? — I sweep the floor.`, zh: '詢問方式用 How。', options: ['How', 'Where', 'Who', 'When'], answer: 'How', explain: 'How do you help at home?' },
-        { prompt: `${i + 1}/15. ______ feeds the dog every day? — Harry.`, zh: '詢問人物用 Who。', options: ['Who', 'What', 'Where', 'How'], answer: 'Who', explain: 'Who feeds the dog?' },
-        { prompt: `${i + 1}/15. ______ does Nancy do at home? — She sets the table.`, zh: '詢問做什麼用 What。', options: ['What', 'Where', 'Who', 'When'], answer: 'What', explain: 'What does Nancy do?' }
-      ];
-      return bank[i % 3];
-    });
+    const STAGE7_QUESTION_WORDS = [
+      { prompt: "1/15. ______ do you help at home? — I sweep the floor.", zh: "詢問方式用 How。", options: ["How", "Where", "Who", "When"], answer: "How", explain: "How do you help at home? — I sweep the floor."},
+      { prompt: "2/15. ______ feeds the dog every day? — Harry.", zh: "詢問人物用 Who。", options: ["Who", "What", "Where", "How"], answer: "Who", explain: "Who feeds the dog every day? — Harry."},
+      { prompt: "3/15. ______ does Nancy do at home? — She sets the table.", zh: "詢問做什麼用 What。", options: ["What", "Where", "Who", "When"], answer: "What", explain: "What does Nancy do at home? — She sets the table."},
+      { prompt: "4/15. ______ does Nancy water the plants? — On the balcony.", zh: "詢問地點用 Where。", options: ["Where", "When", "Who", "How"], answer: "Where", explain: "Where does Nancy water the plants? — On the balcony."},
+      { prompt: "5/15. ______ does Harry feed the dog? — Every evening.", zh: "詢問時間用 When。", options: ["When", "Where", "Who", "What"], answer: "When", explain: "When does Harry feed the dog? — Every evening."},
+      { prompt: "6/15. ______ cooks soup for the family? — Mum.", zh: "詢問人物用 Who。", options: ["Who", "What", "When", "Where"], answer: "Who", explain: "Who cooks soup for the family? — Mum."},
+      { prompt: "7/15. ______ does Jack clean on Monday? — The board.", zh: "詢問物件用 What。", options: ["What", "Who", "Where", "When"], answer: "What", explain: "What does Jack clean on Monday? — The board."},
+      { prompt: "8/15. ______ does Amy put the books? — On the shelf.", zh: "詢問地點用 Where。", options: ["Where", "Who", "How", "When"], answer: "Where", explain: "Where does Amy put the books? — On the shelf."},
+      { prompt: "9/15. ______ does Ben help Miss Lee? — He holds the door for her.", zh: "詢問方式用 How。", options: ["How", "Who", "When", "Where"], answer: "How", explain: "How does Ben help Miss Lee? — He holds the door for her."},
+      { prompt: "10/15. ______ does the family clean the home together? — On Saturday.", zh: "詢問時間用 When。", options: ["When", "Where", "What", "Who"], answer: "When", explain: "When does the family clean the home together? — On Saturday."},
+      { prompt: "11/15. ______ do we turn off the lights? — To save electricity.", zh: "詢問原因用 Why。", options: ["Why", "Where", "Who", "When"], answer: "Why", explain: "Why do we turn off the lights? — To save electricity."},
+      { prompt: "12/15. ______ beds does Snow White make? — Seven.", zh: "詢問數量用 How many。", options: ["How many", "How", "Where", "Who"], answer: "How many", explain: "How many beds does Snow White make? — Seven."},
+      { prompt: "13/15. ______ does Happy bring Snow White? — Red flowers.", zh: "詢問物件用 What。", options: ["What", "Who", "When", "Where"], answer: "What", explain: "What does Happy bring Snow White? — Red flowers."},
+      { prompt: "14/15. ______ does Ken put the litter? — In the bin.", zh: "詢問地點用 Where。", options: ["Where", "When", "Who", "How"], answer: "Where", explain: "Where does Ken put the litter? — In the bin."},
+      { prompt: "15/15. ______ shows Sam the library? — Lily.", zh: "詢問人物用 Who。", options: ["Who", "What", "Where", "When"], answer: "Who", explain: "Who shows Sam the library? — Lily."}
+    ];
 
     // =========================================================================
     // RUNTIME, AUDIO, LOGIN & RENDERING
@@ -393,13 +460,17 @@
     function getStageTotalCount(s) { return [20, 24, 20, 23, 15, 20, 20, 15][s] || 20; }
     function saveProgress(pushCloud = false) {
       if (!state.studentId) return;
+      for (let i = 0; i < 8; i++) state.stageCompleted[i] = Math.min(getStageTotalCount(i), (state.stageSolvedMap[i] || []).length);
       const doneSum = state.stageCompleted.reduce((a, b) => a + Number(b || 0), 0);
       state.chapterScoresMap[CHAPTER_ID] = doneSum * 15;
       const mapTotal = Object.entries(state.chapterScoresMap).filter(([k]) => !k.endsWith('_meta')).reduce((s, [, v]) => s + Number(v || 0), 0);
       state.score = Math.max(state.score, mapTotal);
       try { localStorage.setItem(STORAGE_CHAPTER_PREFIX + state.studentId, JSON.stringify({ currentStage: state.currentStage, stageIndex: state.stageIndex, stageCompleted: state.stageCompleted, stageSolvedMap: state.stageSolvedMap, attemptLogs: state.attemptLogs.slice(-60) })); } catch (e) {}
       const roster = getGlobalRoster();
-      roster[state.studentId] = { studentId: state.studentId, className: state.className, classNo: state.classNo, studentName: state.studentName, coins: state.coins, totalScore: state.score, ownedPets: state.ownedPets, chapterScoresMap: state.chapterScoresMap, attemptLogs: state.attemptLogs.slice(-60) };
+      const prevEntry = roster[state.studentId] || {};
+      state.ownedPets = [...new Set([...(Array.isArray(prevEntry.ownedPets) ? prevEntry.ownedPets : []), ...state.ownedPets])];
+      state.chapterScoresMap = { ...(prevEntry.chapterScoresMap || {}), ...state.chapterScoresMap };
+      roster[state.studentId] = { ...prevEntry, studentId: state.studentId, className: state.className, classNo: state.classNo, studentName: state.studentName, coins: state.coins, totalScore: state.score, ownedPets: state.ownedPets, chapterScoresMap: state.chapterScoresMap, attemptLogs: state.attemptLogs.slice(-60), updatedAt: Date.now() };
       saveGlobalRoster(roster);
       if (pushCloud && GOOGLE_SHEET_API_URL) {
         fetch(GOOGLE_SHEET_API_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'upsert', chapter: CHAPTER_ID, ...roster[state.studentId], ownedPets: JSON.stringify(state.ownedPets), chapterScoresMap: JSON.stringify(state.chapterScoresMap) }) }).catch(() => {});
@@ -418,7 +489,25 @@
           const name = String(r.studentName || r.name || '').trim();
           if (cls && no && name) {
             const id = `${cls}_${no}_${name.toLowerCase().replace(/\s+/g, '_')}`;
-            roster[id] = { studentId: id, className: cls, classNo: no, studentName: name, coins: Number(r.coins || 0), totalScore: Number(r.totalScore || r.score || 0), ownedPets: typeof r.ownedPets === 'string' ? JSON.parse(r.ownedPets || '[]') : (r.ownedPets || []) };
+            const prev = roster[id] || {};
+            const cloudTs = Number(r.updatedAt || 0), localTs = Number(prev.updatedAt || 0);
+            const cloudNewer = !prev.studentId || (cloudTs > 0 && cloudTs >= localTs);
+            let cloudPets = []; try { cloudPets = typeof r.ownedPets === 'string' ? JSON.parse(r.ownedPets || '[]') : (r.ownedPets || []); } catch (e) {}
+            let cloudChapters = {}; try { cloudChapters = typeof r.chapterScoresMap === 'string' ? JSON.parse(r.chapterScoresMap || '{}') : (r.chapterScoresMap || {}); } catch (e) {}
+            const merged = { ...prev, studentId: id, className: cls, classNo: no, studentName: name,
+              ownedPets: [...new Set([...(Array.isArray(prev.ownedPets) ? prev.ownedPets : []), ...(Array.isArray(cloudPets) ? cloudPets : [])])],
+              chapterScoresMap: { ...(cloudChapters || {}), ...(prev.chapterScoresMap || {}) },
+              updatedAt: Math.max(cloudTs, localTs) };
+            if (cloudNewer) {
+              merged.coins = Number(r.coins || 0);
+              merged.totalScore = Number(r.totalScore || r.score || 0);
+              ['petExp','petLove','petNames','foodBag','items','activeSquad'].forEach(k => { if (r[k] !== undefined && r[k] !== '') { try { merged[k] = typeof r[k] === 'string' && /^[\[{]/.test(r[k].trim()) ? JSON.parse(r[k]) : r[k]; } catch (e) { merged[k] = r[k]; } } });
+              if (id === state.studentId) { state.coins = merged.coins; state.ownedPets = [...merged.ownedPets]; }
+            } else {
+              merged.coins = Number(prev.coins || 0);
+              merged.totalScore = Number(prev.totalScore || 0);
+            }
+            roster[id] = merged;
           }
         });
         saveGlobalRoster(roster);
@@ -431,6 +520,7 @@
       document.getElementById('headerStudentInfo').textContent = `${state.className} (${state.classNo}) ${state.studentName}`;
       document.getElementById('headerScore').textContent = state.score;
       document.getElementById('headerCoins').textContent = state.coins;
+      document.getElementById('headerPetStrip').textContent = state.ownedPets.map(id => (PET_CATALOG.find(p => p.id === id) || {}).emoji || '').join('');
       renderStageTabs(); renderCurrentStage(); renderLeaderboard();
     }
     function renderStageTabs() {
@@ -448,7 +538,7 @@
     function initQuestionRuntime() {
       const s = state.currentStage, q = state.stageIndex[s] || 0;
       qRuntime.answeredCorrectly = false; qRuntime.proofStep = 1; qRuntime.proofPickedWord = '';
-      state.showCurrentQuestionZh = false; state.longQUserDraft = ''; state.longQGuideRevealed = false; state.longQFeedbackHtml = '';
+      state.showCurrentQuestionZh = false; state.longQUserDraft = ''; state.longQGuideRevealed = false; state.longQAnswerViewed = false; state.longQFeedbackHtml = '';
       if (s === 0) {
         const w = STAGE0_VOCAB[q].word.split('');
         qRuntime.spellingPool = shuffleArray([...w, 'e', 'a']).map((ch, idx) => ({ id: idx, ch, used: false }));
@@ -468,27 +558,34 @@
 
     function rewardCorrectAnswer(sIdx, qIdx, explain, zh = '') {
       const tot = getStageTotalCount(sIdx);
-      if (!state.stageSolvedMap[sIdx].includes(qIdx)) state.stageSolvedMap[sIdx].push(qIdx);
-      state.stageCompleted[sIdx] = Math.min(tot, Math.max(state.stageCompleted[sIdx], state.stageSolvedMap[sIdx].length, qIdx + 1));
-      if (!qRuntime.answeredCorrectly) { qRuntime.answeredCorrectly = true; state.coins += 5; saveProgress(true); updateAllUI(); }
-      document.getElementById('feedbackBox').innerHTML = `<div class="p-4 rounded-2xl bg-emerald-50 border-2 border-emerald-400 space-y-2"><div class="font-fredoka font-bold text-emerald-700">🎉 Excellent! (+15 pts • +5 🪙)</div><p class="text-xs font-bold">${explain}</p>${state.showCurrentQuestionZh && zh ? `<p class="text-xs font-extrabold text-emerald-900">🇨🇳 ${zh}</p>` : ''}<button onclick="nextQuestion(${sIdx})" class="px-5 py-2 rounded-2xl bg-emerald-600 text-white font-fredoka font-bold text-sm">Next ➡️</button></div>`;
+      const alreadySolvedBefore = state.stageSolvedMap[sIdx].includes(qIdx);
+      if (!alreadySolvedBefore) state.stageSolvedMap[sIdx].push(qIdx);
+      state.stageCompleted[sIdx] = Math.min(tot, state.stageSolvedMap[sIdx].length);
+      const firstTime = !alreadySolvedBefore && !qRuntime.answeredCorrectly;
+      qRuntime.answeredCorrectly = true;
+      if (firstTime) { state.coins += 5; saveProgress(true); updateAllUI(); }
+      const head = firstTime ? '🎉 Excellent! (+15 pts • +5 🪙)' : '✅ Correct again! (Already done — no extra points or coins 已完成，不重複加分)';
+      document.getElementById('feedbackBox').innerHTML = `<div class="p-4 rounded-2xl bg-emerald-50 border-2 border-emerald-400 space-y-2"><div class="font-fredoka font-bold text-emerald-700">${head}</div><p class="text-xs font-bold">${explain}</p>${state.showCurrentQuestionZh && zh ? `<p class="text-xs font-extrabold text-emerald-900">🇨🇳 ${zh}</p>` : ''}<button onclick="nextQuestion(${sIdx})" class="px-5 py-2 rounded-2xl bg-emerald-600 text-white font-fredoka font-bold text-sm">Next ➡️</button></div>`;
     }
 
+    function completeReadingPractice(qIdx) {
+      document.getElementById('feedbackBox').innerHTML = `<div class="p-4 rounded-2xl bg-sky-50 border-2 border-sky-400 space-y-2"><div class="font-fredoka font-bold text-sky-700">🔊 Good reading practice! 朗讀練習完成（不計分）</div><p class="text-xs font-bold">Read it aloud once more, then go to the next passage. 再大聲讀一次，然後去下一段。</p><button onclick="nextQuestion(1)" class="px-5 py-2 rounded-2xl bg-sky-600 text-white font-fredoka font-bold text-sm">Next ➡️</button></div>`;
+    }
     function renderCurrentStage() {
       const s = state.currentStage, q = state.stageIndex[s] || 0, arena = document.getElementById('stageArena');
       if (s === 0) {
         const it = STAGE0_VOCAB[q];
-        arena.innerHTML = `${renderStageHeaderBar(0, q, 20, 'STAGE 0: VOCAB & SPELLING')}<div class="bg-purple-50 p-4 rounded-3xl text-center space-y-2"><div class="text-5xl">${it.emoji}</div><button onclick="speakEnglish('${it.word}')" class="px-4 py-2 rounded-2xl bg-purple-600 text-white font-extrabold text-sm">🔊 Listen Word</button><h3 class="font-bold text-lg">${it.prompt}</h3>${state.showCurrentQuestionZh ? `<p class="text-xs font-extrabold text-purple-900">🇨🇳 ${it.zh}</p>` : ''}</div><div class="mt-4 flex flex-col items-center space-y-3"><div class="flex gap-1.5">${it.word.split('').map((_, idx) => `<button onclick="qRuntime.spellingInput[${idx}]&&(qRuntime.spellingInput[${idx}].used=false,qRuntime.spellingInput.splice(${idx},1),renderCurrentStage())" class="w-10 h-12 rounded-2xl border-2 font-fredoka font-bold text-xl ${qRuntime.spellingInput[idx] ? 'bg-indigo-600 text-white' : 'bg-white border-dashed border-indigo-400'}">${qRuntime.spellingInput[idx]?.ch || '_'}</button>`).join('')}</div><div class="flex flex-wrap gap-1.5 justify-center">${qRuntime.spellingPool.map(t => `<button onclick="if(!t.used&&qRuntime.spellingInput.length<${it.word.length}){t.used=true;qRuntime.spellingInput.push(t);renderCurrentStage();}" ${t.used ? 'disabled' : ''} class="w-10 h-10 rounded-2xl font-fredoka font-bold ${t.used ? 'opacity-30' : 'bg-amber-100 border-2 border-amber-300'}">${t.ch}</button>`).join('')}</div><button onclick="qRuntime.spellingInput.map(t=>t.ch).join('').toLowerCase()==='${it.word}'?rewardCorrectAnswer(0,${q},'Correct: ${it.word}','${it.zh}'):showToast('💪 Try again!')" class="px-5 py-2 rounded-2xl bg-emerald-600 text-white font-fredoka font-bold">✅ Check</button></div><div id="feedbackBox" class="mt-4"></div>`;
+        arena.innerHTML = `${renderStageHeaderBar(0, q, 20, 'STAGE 0: VOCAB & SPELLING')}<div class="bg-purple-50 p-4 rounded-3xl text-center space-y-2"><div class="text-5xl">${it.emoji}</div><button onclick="speakEnglish('${it.word}')" class="px-4 py-2 rounded-2xl bg-purple-600 text-white font-extrabold text-sm">🔊 Listen Word</button><h3 class="font-bold text-lg">${it.prompt}</h3>${state.showCurrentQuestionZh ? `<p class="text-xs font-extrabold text-purple-900">🇨🇳 ${it.zh}</p>` : ''}</div><div class="mt-4 flex flex-col items-center space-y-3"><div class="flex gap-1.5">${it.word.split('').map((_, idx) => `<button onclick="qRuntime.spellingInput[${idx}]&&(qRuntime.spellingInput[${idx}].used=false,qRuntime.spellingInput.splice(${idx},1),renderCurrentStage())" class="w-10 h-12 rounded-2xl border-2 font-fredoka font-bold text-xl ${qRuntime.spellingInput[idx] ? 'bg-indigo-600 text-white' : 'bg-white border-dashed border-indigo-400'}">${qRuntime.spellingInput[idx]?.ch || '_'}</button>`).join('')}</div><div class="flex flex-wrap gap-1.5 justify-center">${qRuntime.spellingPool.map((t, ti) => `<button onclick="if(!qRuntime.spellingPool[${ti}].used&&qRuntime.spellingInput.length<${it.word.length}){qRuntime.spellingPool[${ti}].used=true;qRuntime.spellingInput.push(qRuntime.spellingPool[${ti}]);renderCurrentStage();}" ${t.used ? 'disabled' : ''} class="w-10 h-10 rounded-2xl font-fredoka font-bold ${t.used ? 'opacity-30' : 'bg-amber-100 border-2 border-amber-300'}">${t.ch}</button>`).join('')}</div><button onclick="qRuntime.spellingInput.map(t=>t.ch).join('').toLowerCase()==='${it.word}'?rewardCorrectAnswer(0,${q},'Correct: ${it.word}','${it.zh}'):showToast('💪 Try again!')" class="px-5 py-2 rounded-2xl bg-emerald-600 text-white font-fredoka font-bold">✅ Check</button></div><div id="feedbackBox" class="mt-4"></div>`;
       } else if (s === 1) {
         const it = STAGE1_READ_ALOUD[q];
-        arena.innerHTML = `${renderStageHeaderBar(1, q, 24, 'STAGE 1: READ ALOUD FULL-PARAGRAPH GUIDE')}<div class="bg-indigo-50 p-4 rounded-3xl space-y-3"><div class="flex justify-between items-center"><span class="font-extrabold text-xs bg-indigo-600 text-white px-3 py-1 rounded-xl">${it.title}</span><div class="flex gap-1.5"><button onclick="speakEnglish('${escapeForJsAttr(it.text)}',0.65)" class="px-3 py-1.5 rounded-xl bg-amber-500 text-white text-xs font-extrabold">🐌 Slow</button><button onclick="speakEnglish('${escapeForJsAttr(it.text)}',0.85)" class="px-3 py-1.5 rounded-xl bg-purple-600 text-white text-xs font-extrabold">🔊 Model</button><button onclick="speakEnglish('${escapeForJsAttr(it.text)}',1.05)" class="px-3 py-1.5 rounded-xl bg-indigo-600 text-white text-xs font-extrabold">🐇 Fluent</button></div></div><div class="bg-white p-3.5 rounded-2xl font-bold text-lg">${it.text}</div><div class="bg-amber-50 p-3.5 rounded-2xl border-2 border-amber-300 space-y-1"><div class="text-xs font-black text-amber-950">🎼 Full-Paragraph Intonation & Stress Guide:</div><p class="font-bold text-base leading-loose bg-white p-2 rounded-xl">${it.intonationHtml}</p></div>${state.showCurrentQuestionZh ? `<div class="p-2 bg-amber-50 rounded-xl text-xs font-extrabold flex justify-between"><span>🇨🇳 ${it.zh}</span><button onclick="speakCantonese('${escapeForJsAttr(it.zh)}')" class="px-2 py-0.5 bg-amber-500 text-white rounded">🔊 聽中文</button></div>` : ''}</div><div class="mt-4 text-center"><button onclick="rewardCorrectAnswer(1,${q},'Great reading practice!','${escapeForJsAttr(it.zh)}')" class="px-6 py-3 rounded-2xl bg-emerald-600 text-white font-fredoka font-bold">✅ Complete Reading Practice</button></div><div id="feedbackBox" class="mt-4"></div>`;
+        arena.innerHTML = `${renderStageHeaderBar(1, q, 24, 'STAGE 1: READ ALOUD FULL-PARAGRAPH GUIDE')}<div class="bg-indigo-50 p-4 rounded-3xl space-y-3"><div class="flex justify-between items-center"><span class="font-extrabold text-xs bg-indigo-600 text-white px-3 py-1 rounded-xl">${it.title}</span><div class="flex gap-1.5"><button onclick="speakEnglish('${escapeForJsAttr(it.text)}',0.65)" class="px-3 py-1.5 rounded-xl bg-amber-500 text-white text-xs font-extrabold">🐌 Slow</button><button onclick="speakEnglish('${escapeForJsAttr(it.text)}',0.85)" class="px-3 py-1.5 rounded-xl bg-purple-600 text-white text-xs font-extrabold">🔊 Model</button><button onclick="speakEnglish('${escapeForJsAttr(it.text)}',1.05)" class="px-3 py-1.5 rounded-xl bg-indigo-600 text-white text-xs font-extrabold">🐇 Fluent</button></div></div><div class="bg-white p-3.5 rounded-2xl font-bold text-lg">${it.text}</div><div class="bg-amber-50 p-3.5 rounded-2xl border-2 border-amber-300 space-y-1"><div class="text-xs font-black text-amber-950">🎼 Full-Paragraph Intonation & Stress Guide:</div><p class="font-bold text-base leading-loose bg-white p-2 rounded-xl">${it.intonationHtml}</p></div>${state.showCurrentQuestionZh ? `<div class="p-2 bg-amber-50 rounded-xl text-xs font-extrabold flex justify-between"><span>🇨🇳 ${it.zh}</span><button onclick="speakCantonese('${escapeForJsAttr(it.zh)}')" class="px-2 py-0.5 bg-amber-500 text-white rounded">🔊 聽中文</button></div>` : ''}</div><div class="mt-4 text-center"><button onclick="completeReadingPractice(${q})" class="px-6 py-3 rounded-2xl bg-emerald-600 text-white font-fredoka font-bold">✅ Complete Reading Practice</button></div><div id="feedbackBox" class="mt-4"></div>`;
       } else if (s === 2) {
         const it = STAGE2_UNSCRAMBLE[q];
-        arena.innerHTML = `${renderStageHeaderBar(2, q, 20, 'STAGE 2: SENTENCE ORDER')}<div class="bg-amber-50 p-4 rounded-3xl space-y-2"><div class="flex justify-between"><h3 class="font-bold">${it.prompt}</h3><button onclick="speakEnglish('${escapeForJsAttr(it.answer)}')" class="px-3 py-1 bg-sky-100 rounded-xl text-xs font-extrabold">🔊 Listen</button></div>${state.showCurrentQuestionZh ? `<p class="text-xs font-extrabold text-amber-900">🇨🇳 ${it.zh}</p>` : ''}</div><div class="mt-4 space-y-3"><div class="min-h-[52px] p-3 rounded-2xl bg-indigo-50 border-2 border-dashed border-indigo-300 flex flex-wrap gap-2">${qRuntime.unscrambleBuilt.map((t, i) => `<button onclick="t.used=false;qRuntime.unscrambleBuilt.splice(${i},1);renderCurrentStage();" class="px-3 py-1.5 rounded-xl bg-indigo-600 text-white font-fredoka font-bold">${t.w}</button>`).join('')}</div><div class="flex flex-wrap gap-2 justify-center">${qRuntime.unscramblePool.map(t => `<button onclick="if(!t.used){t.used=true;qRuntime.unscrambleBuilt.push(t);renderCurrentStage();}" ${t.used ? 'disabled' : ''} class="px-3.5 py-2 rounded-2xl font-fredoka font-bold ${t.used ? 'opacity-30' : 'bg-amber-100 border-2 border-amber-300'}">${t.w}</button>`).join('')}</div><div class="text-center"><button onclick="qRuntime.unscrambleBuilt.map(t=>t.w).join(' ')==='${escapeForJsAttr(it.answer)}'?rewardCorrectAnswer(2,${q},'${escapeForJsAttr(it.answer)}','${escapeForJsAttr(it.zh)}'):showToast('💪 Check order!')" class="px-5 py-2 rounded-2xl bg-emerald-600 text-white font-fredoka font-bold">✅ Check</button></div></div><div id="feedbackBox" class="mt-4"></div>`;
+        arena.innerHTML = `${renderStageHeaderBar(2, q, 20, 'STAGE 2: SENTENCE ORDER')}<div class="bg-amber-50 p-4 rounded-3xl space-y-2"><div class="flex justify-between"><h3 class="font-bold">${it.prompt}</h3><button onclick="speakEnglish('${escapeForJsAttr(it.answer)}')" class="px-3 py-1 bg-sky-100 rounded-xl text-xs font-extrabold">🔊 Listen</button></div>${state.showCurrentQuestionZh ? `<p class="text-xs font-extrabold text-amber-900">🇨🇳 ${it.zh}</p>` : ''}</div><div class="mt-4 space-y-3"><div class="min-h-[52px] p-3 rounded-2xl bg-indigo-50 border-2 border-dashed border-indigo-300 flex flex-wrap gap-2">${qRuntime.unscrambleBuilt.map((t, i) => `<button onclick="qRuntime.unscrambleBuilt[${i}].used=false;qRuntime.unscrambleBuilt.splice(${i},1);renderCurrentStage();" class="px-3 py-1.5 rounded-xl bg-indigo-600 text-white font-fredoka font-bold">${t.w}</button>`).join('')}</div><div class="flex flex-wrap gap-2 justify-center">${qRuntime.unscramblePool.map((t, ti) => `<button onclick="if(!qRuntime.unscramblePool[${ti}].used){qRuntime.unscramblePool[${ti}].used=true;qRuntime.unscrambleBuilt.push(qRuntime.unscramblePool[${ti}]);renderCurrentStage();}" ${t.used ? 'disabled' : ''} class="px-3.5 py-2 rounded-2xl font-fredoka font-bold ${t.used ? 'opacity-30' : 'bg-amber-100 border-2 border-amber-300'}">${t.w}</button>`).join('')}</div><div class="text-center"><button onclick="qRuntime.unscrambleBuilt.map(t=>t.w).join(' ')==='${escapeForJsAttr(it.answer)}'?rewardCorrectAnswer(2,${q},'${escapeForJsAttr(it.answer)}','${escapeForJsAttr(it.zh)}'):showToast('💪 Check order!')" class="px-5 py-2 rounded-2xl bg-emerald-600 text-white font-fredoka font-bold">✅ Check</button></div></div><div id="feedbackBox" class="mt-4"></div>`;
       } else if (s === 3) {
         const it = STAGE3_READING[q];
         const isLong = it.type === 'long';
-        arena.innerHTML = `${renderStageHeaderBar(3, q, 23, 'STAGE 3: READING & LONG QUESTIONS')}<div class="bg-sky-50 p-3 rounded-2xl border border-sky-200 space-y-2"><button onclick="state.showRefPassage=!state.showRefPassage;renderCurrentStage();" class="w-full py-2 rounded-xl bg-sky-600 text-white font-fredoka font-bold text-xs">📜 ${state.showRefPassage ? 'Hide Passages' : 'Open Passages'}</button>${state.showRefPassage ? REFERENCE_PASSAGES.map(p => `<div class="bg-white p-2.5 rounded-xl text-xs"><b>${p.title}</b><p>${p.lines[0].en}</p></div>`).join('') : ''}</div><div class="mt-3 bg-white border-2 border-indigo-100 p-4 rounded-3xl space-y-2"><div class="flex justify-between"><h3 class="font-bold text-lg">${it.question}</h3><button onclick="speakEnglish('${escapeForJsAttr(it.question)}')" class="px-2.5 py-1 bg-indigo-100 rounded-xl text-xs font-extrabold">🔊</button></div>${state.showCurrentQuestionZh ? `<p class="text-xs font-extrabold text-amber-900">🇨🇳 ${it.zhQ}</p>` : ''}</div>${isLong ? `<div class="mt-4 bg-indigo-50 p-4 rounded-3xl space-y-3"><textarea rows="2" oninput="state.longQUserDraft=this.value" placeholder="Type full sentence..." class="w-full rounded-2xl border-2 p-3 text-sm font-bold">${state.longQUserDraft}</textarea><div class="flex gap-2 justify-center"><button onclick="check2BCh1LongQ(${q})" class="px-5 py-2 rounded-2xl bg-emerald-600 text-white font-fredoka font-bold text-sm">✅ 提交並檢查我的答案</button><button onclick="state.longQGuideRevealed=true;renderCurrentStage();rewardCorrectAnswer(3,${q},'Model: ${escapeForJsAttr(it.modelAnswer)}','${escapeForJsAttr(it.howToAnswerZh)}');" class="px-4 py-2 rounded-2xl bg-indigo-600 text-white font-fredoka font-bold text-xs">💡 查看參考答案</button></div>${state.longQFeedbackHtml}${state.longQGuideRevealed ? `<div class="p-3 bg-white rounded-2xl border-2 border-emerald-400 text-xs space-y-1"><div class="font-black text-emerald-700">✅ Model Answer: ${it.modelAnswer}</div><div class="font-bold text-amber-900">${it.howToAnswerZh}</div></div>` : ''}</div>` : `<div class="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-2">${qRuntime.shuffledOptions.map(opt => `<button onclick="opt==='${escapeForJsAttr(it.answer)}'?rewardCorrectAnswer(3,${q},'${escapeForJsAttr(it.explain)}','${escapeForJsAttr(it.zhQ)}'):showToast('💪 Try again!')" class="p-3.5 rounded-2xl border-2 font-bold text-left bg-white hover:bg-indigo-50 border-indigo-200">${opt}</button>`).join('')}</div>`}<div id="feedbackBox" class="mt-4"></div>`;
+        arena.innerHTML = `${renderStageHeaderBar(3, q, 23, 'STAGE 3: READING & LONG QUESTIONS')}<div class="bg-sky-50 p-3 rounded-2xl border border-sky-200 space-y-2"><button onclick="state.showRefPassage=!state.showRefPassage;renderCurrentStage();" class="w-full py-2 rounded-xl bg-sky-600 text-white font-fredoka font-bold text-xs">📜 ${state.showRefPassage ? 'Hide Passages' : 'Open Passages'}</button>${state.showRefPassage ? REFERENCE_PASSAGES.map(p => `<div class="bg-white p-2.5 rounded-xl text-xs"><b>${p.title}</b>${p.lines.map(l => `<p class="mt-1"><span class="text-sky-700 font-black">${l.no}</span> ${l.en}</p>`).join('')}</div>`).join('') : ''}</div><div class="mt-3 bg-white border-2 border-indigo-100 p-4 rounded-3xl space-y-2"><div class="flex justify-between"><h3 class="font-bold text-lg">${it.question}</h3><button onclick="speakEnglish('${escapeForJsAttr(it.question)}')" class="px-2.5 py-1 bg-indigo-100 rounded-xl text-xs font-extrabold">🔊</button></div>${state.showCurrentQuestionZh ? `<p class="text-xs font-extrabold text-amber-900">🇨🇳 ${it.zhQ}</p>` : ''}</div>${isLong ? `<div class="mt-4 bg-indigo-50 p-4 rounded-3xl space-y-3"><textarea rows="2" oninput="state.longQUserDraft=this.value" placeholder="Type full sentence..." class="w-full rounded-2xl border-2 p-3 text-sm font-bold">${state.longQUserDraft}</textarea><div class="flex gap-2 justify-center"><button onclick="check2BCh1LongQ(${q})" class="px-5 py-2 rounded-2xl bg-emerald-600 text-white font-fredoka font-bold text-sm">✅ 提交並檢查我的答案</button><button onclick="state.longQAnswerViewed=true;state.longQGuideRevealed=true;renderCurrentStage();showToast('💡 查看參考答案不計分');" class="px-4 py-2 rounded-2xl bg-indigo-600 text-white font-fredoka font-bold text-xs">💡 查看參考答案</button></div>${state.longQFeedbackHtml}${state.longQGuideRevealed ? `<div class="p-3 bg-white rounded-2xl border-2 border-emerald-400 text-xs space-y-1"><div class="font-black text-emerald-700">✅ Model Answer: ${it.modelAnswer}</div><div class="font-bold text-amber-900">${it.howToAnswerZh}</div></div>` : ''}</div>` : `<div class="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-2">${qRuntime.shuffledOptions.map(opt => `<button onclick="'${escapeForJsAttr(opt)}'==='${escapeForJsAttr(it.answer)}'?rewardCorrectAnswer(3,${q},'${escapeForJsAttr(it.explain)}','${escapeForJsAttr(it.zhQ)}'):showToast('💪 Try again!')" class="p-3.5 rounded-2xl border-2 font-bold text-left bg-white hover:bg-indigo-50 border-indigo-200">${opt}</button>`).join('')}</div>`}<div id="feedbackBox" class="mt-4"></div>`;
       } else {
         const bank = s === 4 ? STAGE4_PROOFREADING : (s === 5 ? STAGE5_GRAMMAR : (s === 6 ? STAGE6_TENSES : STAGE7_QUESTION_WORDS));
         const it = bank[q];
@@ -512,7 +609,9 @@
         state.longQGuideRevealed = true;
         state.longQFeedbackHtml = '<div class="p-3 rounded-2xl bg-emerald-50 border-2 border-emerald-400 text-xs font-extrabold text-emerald-800">🌟 句首大楷、句尾句號及完整句結構都正確！</div>';
         renderCurrentStage();
-        rewardCorrectAnswer(3, qIdx, `Model Answer: ${it.modelAnswer}`, it.howToAnswerZh);
+        if (state.longQAnswerViewed) {
+          document.getElementById('feedbackBox').innerHTML = `<div class="p-4 rounded-2xl bg-sky-50 border-2 border-sky-400 space-y-2"><div class="font-fredoka font-bold text-sky-700">💡 You viewed the model answer, so no points or coins this time. 已查看參考答案，不計分。</div><button onclick="nextQuestion(3)" class="px-5 py-2 rounded-2xl bg-sky-600 text-white font-fredoka font-bold text-sm">Next ➡️</button></div>`;
+        } else rewardCorrectAnswer(3, qIdx, `Model Answer: ${it.modelAnswer}`, it.howToAnswerZh);
       } else {
         const msg = issues.join('；');
         state.longQFeedbackHtml = `<div class="p-3.5 rounded-2xl bg-rose-50 border-2 border-rose-300 text-xs space-y-2"><div class="flex justify-between items-center"><b class="text-rose-800">🔍 需要修改的地方：</b><button onclick="speakCantonese('${escapeForJsAttr(msg)}')" class="px-2.5 py-1 rounded-xl bg-amber-500 text-white font-extrabold">🔊 聽中文批改提示</button></div><div class="font-bold text-rose-900">❌ ${msg}</div></div>`;
@@ -522,7 +621,8 @@
 
     function toggleMobileHeaderDrawer() { document.getElementById('headerDrawer').classList.toggle('hidden'); }
     function setSpeechRate(r) { state.speechRate = r; showToast(`🔊 Speed: ${r}x`); }
-    function openPetShopModal() { document.getElementById('shopCoinsDisplay').textContent = state.coins; document.getElementById('shopBody').innerHTML = `<div class="grid grid-cols-2 gap-2">${PET_CATALOG.map(p => `<div class="p-3 border rounded-2xl text-center"><div class="text-4xl">${p.emoji}</div><div class="font-bold text-xs">${p.name}</div><button onclick="if(state.coins>=${p.cost}){state.coins-=${p.cost};state.ownedPets.push('${p.id}');saveProgress(true);updateAllUI();showToast('🎉 Adopted ${p.name}!');}else showToast('🪙 Need ${p.cost} coins!');" class="mt-1 px-3 py-1 bg-pink-500 text-white rounded-xl text-xs font-extrabold">🪙 ${p.cost}</button></div>`).join('')}</div>`; document.getElementById('petShopModal').classList.remove('hidden'); }
+    function openPetShopModal() { document.getElementById('shopCoinsDisplay').textContent = state.coins; document.getElementById('shopBody').innerHTML = `<div class="grid grid-cols-2 gap-2">${PET_CATALOG.map(p => { const owned = state.ownedPets.includes(p.id); return `<div class="p-3 border rounded-2xl text-center ${owned ? 'bg-emerald-50 border-emerald-300' : ''}"><div class="text-4xl">${p.emoji}</div><div class="font-bold text-xs">${p.name}</div>${owned ? `<button disabled class="mt-1 px-3 py-1 bg-emerald-500 text-white rounded-xl text-xs font-extrabold opacity-90">✅ 已擁有 Owned</button>` : `<button onclick="buyPet('${p.id}')" class="mt-1 px-3 py-1 bg-pink-500 text-white rounded-xl text-xs font-extrabold">🪙 ${p.cost}</button>`}</div>`; }).join('')}</div>`; document.getElementById('petShopModal').classList.remove('hidden'); }
+    function buyPet(id) { const p = PET_CATALOG.find(x => x.id === id); if (!p) return; if (state.ownedPets.includes(id)) { showToast('✅ 已擁有這隻寵物！'); openPetShopModal(); return; } if (state.coins < p.cost) { showToast(`🪙 Need ${p.cost} coins!`); return; } state.coins -= p.cost; state.ownedPets.push(id); saveProgress(true); updateAllUI(); openPetShopModal(); showToast(`🎉 Adopted ${p.name}!`); }
     function renderLeaderboard() {
       const list = Object.values(getGlobalRoster()).sort((a, b) => (b.totalScore || 0) - (a.totalScore || 0));
       document.getElementById('leaderboardList').innerHTML = list.map((s, i) => `<div class="p-2.5 rounded-2xl border flex justify-between text-xs font-extrabold"><span>${i + 1}. ${normalizeClassLabel(s.className)} (${s.classNo}) ${s.studentName}</span><span class="text-indigo-700">${s.totalScore || 0} pts • 🪙 ${s.coins || 0}</span></div>`).join('') || '<div class="text-xs text-slate-400 text-center py-3">No records yet!</div>';

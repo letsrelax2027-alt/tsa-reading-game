@@ -179,7 +179,7 @@
       <!-- Stage Completion Status Banner -->
       <div id="stageCompletionBanner" class="mt-1.5 pt-1 border-t border-slate-100 flex flex-wrap items-center justify-between gap-1 text-[11px]"></div>
 
-      <!-- 8-Stage Single-Row Desktop Navigation (167 Questions Total) -->
+      <!-- 8-Stage Single-Row Desktop Navigation (187 Questions Total) -->
       <nav id="stageNavTabs" class="grid grid-cols-4 md:grid-cols-8 gap-1 pt-1"></nav>
     </header>
 
@@ -395,7 +395,7 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- COMPLETE JAVASCRIPT: FULL 167 QUESTIONS + MOBILE INSTANT VOICE + SMART LONG Q -->
+  <!-- COMPLETE JAVASCRIPT: FULL 187 QUESTIONS + MOBILE INSTANT VOICE + SMART LONG Q -->
   <!-- ===================================================================== -->
   <script>
     const CHAPTER_ID = '2A_Ch5';
@@ -409,7 +409,7 @@
     const STORAGE_ROSTER_KEY = 'english_leap_2a_global_roster_v3';
     const STORAGE_ACTIVE_SESSION_KEY = 'english_leap_ch5_active_session_v1';
 
-    // 8 Stages = 167 Questions Total (20 + 24 + 20 + 43 + 20 + 20 + 20 + 20)
+    // 8 Stages = 187 Questions Total (20 + 24 + 20 + 43 + 20 + 20 + 20 + 20)
     const STAGE_META = [
       { icon: '🔤', label: '0. Vocab (20)' },
       { icon: '🔊', label: '1. Read (24)' },
@@ -863,7 +863,7 @@
       { question: '17/43. How did Jasmine go to school BEFORE she found the bottle?', zhQ: '撿到瓶子前，Jasmine 每天乘什麼交通工具上學？', options: ['By minibus', 'By ferry', 'By tram', 'On foot'], answer: 'By minibus', explain: 'Line 13: Jasmine lives in Tai Po and goes to school by minibus.' },
       { question: '18/43. Where does Jasmine find the old bottle?', zhQ: 'Jasmine 在哪裡撿到舊瓶子？', options: ['On the beach', 'In the river', 'On a school bus', 'In a bucket'], answer: 'On the beach', explain: 'Line 14: One day, she finds an old bottle on the beach.' },
       { question: '19/43. How does Jasmine go to school NOW?', zhQ: '得到精靈的禮物後，Jasmine 現在怎樣去上學？', options: ['She flies to school in the sky', 'She swims across the river', 'She rides a sled', 'She walks on foot'], answer: 'She flies to school in the sky', explain: 'Line 16: Now Jasmine flies to school in the sky!' },
-      { question: '20/43. How does Jasmine feel about her magic carpet ride?', zhQ: 'Jasmine 覺得乘飛毯上學感覺如何？', options: ['Fast and exciting', 'Slow and boring', 'Cold and wet', 'Loud and scary'], answer: 'Fast and exciting', explain: 'Line 16: It is fast and exciting!' },
+      { question: '20/43. How is Jasmine\'s magic carpet ride?', zhQ: 'Jasmine 乘飛毯的旅程是怎樣的？', options: ['Fast and exciting', 'Slow and boring', 'Cold and wet', 'Loud and scary'], answer: 'Fast and exciting', explain: 'Line 16: It is fast and exciting!' },
       { type: 'tf', question: '21/43 (True / False). Mei lives on Peng Chau and goes to school by ferry.', zhQ: '判斷是非：Mei 住在坪洲，乘渡輪上學。', options: ['True', 'False'], answer: 'True', explain: 'Line 02: Mei lives on Peng Chau. She goes to school by ferry.' },
       { type: 'tf', question: '22/43 (True / False). Sita goes to school by sled in India.', zhQ: '判斷是非：Sita 在印度乘雪橇上學。', options: ['True', 'False'], answer: 'False', explain: 'Line 04–05: Tracy rides a sled in Finland; Sita goes to school by tricycle in India.' },
       { type: 'tf', question: '23/43 (True / False). Mosa swims across a river because there is no bridge.', zhQ: '判斷是非：Mosa 游泳過河上學，因為河上沒有橋。', options: ['True', 'False'], answer: 'True', explain: 'Line 10: There is no bridge over the river, so Mosa swims across it.' },
@@ -1348,7 +1348,7 @@
 
       for (let i = 0; i < TOTAL_STAGES; i++) {
         const arr = Array.isArray(state.stageSolvedMap[i]) ? state.stageSolvedMap[i] : [];
-        if (arr.length > Number(state.stageCompleted[i] || 0)) {
+        if (arr.length > 0) {
           state.stageCompleted[i] = Math.min(getStageTotalCount(i), arr.length);
         } else if (Number(state.stageCompleted[i] || 0) > arr.length) {
           const filled = [];
@@ -1518,6 +1518,15 @@
         const cloudChMeta = (state.chapterScoresMap[`${CHAPTER_ID}_meta`] && typeof state.chapterScoresMap[`${CHAPTER_ID}_meta`] === 'object')
           ? state.chapterScoresMap[`${CHAPTER_ID}_meta`]
           : {};
+
+        const mergedSolvedMap = { 0: [], 1: [], 2: [], 3: [], 4: [], 5: [], 6: [], 7: [] };
+        [localCh.stageSolvedMap, cloudChMeta.sm, existing.stageSolvedMap].forEach(src => {
+          if (!src || typeof src !== 'object') return;
+          for (let i = 0; i < TOTAL_STAGES; i++) {
+            if (Array.isArray(src[i])) mergedSolvedMap[i] = Array.from(new Set([...mergedSolvedMap[i], ...src[i].map(Number)]));
+          }
+        });
+        state.stageSolvedMap = mergedSolvedMap;
 
         state.itemPositions = (localCh.itemPositions && typeof localCh.itemPositions === 'object')
           ? { ...localCh.itemPositions }
@@ -1941,8 +1950,8 @@
 
     function completeModelReadAloud(qIdx) {
       const item = STAGE1_READ_ALOUD[qIdx];
-      logQuestionAttempt('Stage 1: Read Aloud', item.title, 'Model Reading Completed', 'Completed', true, item.tip);
-      rewardCorrectAnswer(1, qIdx, 'Great job practicing with the model reading! Tap Next Question to continue.', item.zh);
+      logQuestionAttempt('Stage 1: Read Aloud', item.title, 'Model Reading Completed (no reward)', 'Completed', false, item.tip);
+      rewardCorrectAnswer(1, qIdx, 'Great job practicing with the model reading! Tap Next Question to continue.', item.zh, { noReward: true });
     }
 
     // =========================================================================
@@ -1962,56 +1971,61 @@
       `;
     }
 
-    function rewardCorrectAnswer(sIdx, qIdx, explainText, explainZh = '') {
+    // Anti-farming: hug/garden EXP+love at most once per action per 60s (persisted per student).
+    function claimGardenReward(actionKey, exp, love) {
+      const now = Date.now();
+      const storeKey = 'gardenRewardCooldowns_' + (state.studentId || 'guest');
+      let stamps = {};
+      try { stamps = JSON.parse(localStorage.getItem(storeKey) || '{}') || {}; } catch (e) { stamps = {}; }
+      if (now - Number(stamps[actionKey] || 0) < 60000) return false;
+      stamps[actionKey] = now;
+      try { localStorage.setItem(storeKey, JSON.stringify(stamps)); } catch (e) {}
+      state.petExp += exp;
+      state.petLove += love;
+      return true;
+    }
+
+    function rewardCorrectAnswer(sIdx, qIdx, explainText, explainZh = '', opts = {}) {
       const total = getStageTotalCount(sIdx);
       const isLastQuestionInStage = qIdx + 1 >= total;
-      const nextPos = isLastQuestionInStage ? 0 : qIdx + 1;
-      state.stageIndex[sIdx] = nextPos;
+      state.stageIndex[sIdx] = isLastQuestionInStage ? 0 : qIdx + 1;
 
       if (!state.stageSolvedMap || typeof state.stageSolvedMap !== 'object') {
         state.stageSolvedMap = { 0: [], 1: [], 2: [], 3: [], 4: [], 5: [], 6: [], 7: [] };
       }
       if (!Array.isArray(state.stageSolvedMap[sIdx])) state.stageSolvedMap[sIdx] = [];
       const alreadySolvedBefore = state.stageSolvedMap[sIdx].includes(qIdx);
-      if (!alreadySolvedBefore) {
+      const noReward = !!(opts && opts.noReward); // reading practice / viewing model answer
+      const firstSolve = !noReward && !alreadySolvedBefore;
+      if (firstSolve) {
         state.stageSolvedMap[sIdx].push(qIdx);
         state.stageSolvedMap[sIdx].sort((a, b) => a - b);
       }
+      // Progress/score count solved questions only (never qIdx + 1, so skipping earns nothing).
+      state.stageCompleted[sIdx] = Math.min(total, state.stageSolvedMap[sIdx].length);
 
-      if (!qRuntime.answeredCorrectly) {
-        qRuntime.answeredCorrectly = true;
-        qRuntime.wrongChoice = null;
-        const computedCompleted = isLastQuestionInStage
-          ? Math.max(total, state.stageSolvedMap[sIdx].length)
-          : Math.max(Number(state.stageCompleted[sIdx] || 0), state.stageSolvedMap[sIdx].length, qIdx + 1);
-        state.stageCompleted[sIdx] = Math.min(total, computedCompleted);
-        if (isLastQuestionInStage && state.stageSolvedMap[sIdx].length >= total) {
-          state.stageCompleted[sIdx] = total;
-        }
+      const grantReward = firstSolve && !qRuntime.answeredCorrectly;
+      if (grantReward) {
         state.coins += 5;
         state.petExp += 15;
-        saveProgress(true);
-        updateHeaderAndPetUI();
-        renderStageTabs();
-      } else {
-        if (isLastQuestionInStage) {
-          state.stageCompleted[sIdx] = total;
-        }
-        saveProgress(false);
       }
+      qRuntime.answeredCorrectly = true;
+      qRuntime.wrongChoice = null;
+      saveProgress(grantReward);
+      updateHeaderAndPetUI();
+      renderStageTabs();
 
       const stageFinishedNow = (state.stageCompleted[sIdx] || 0) >= total && isLastQuestionInStage;
-      showToast(stageFinishedNow
-        ? `🏆 Stage ${sIdx} Complete! (+15 pts • +5 🪙)`
-        : '🎉 Excellent! +15 pts • +5 🪙'
-      );
+      showToast(grantReward
+        ? (stageFinishedNow ? `🏆 Stage ${sIdx} Complete! (+15 pts • +5 🪙)` : '🎉 Excellent! +15 pts • +5 🪙')
+        : (noReward ? '📖 Practice done! (No points for reading / viewing the answer)' : '🎉 Correct again! (Already solved — no extra coins/EXP)'));
 
       const fb = document.getElementById('feedbackBox');
       if (fb) {
         fb.innerHTML = `
           <div class="p-4 rounded-2xl bg-emerald-50 border-2 border-emerald-400 text-emerald-950 space-y-2.5 shadow-md animate-pop">
             <div class="font-fredoka font-bold text-base md:text-lg text-emerald-700">
-              ${stageFinishedNow ? `🏆 Stage Clear! All ${total} items completed!` : '🎉 Excellent! (+15 pts • +5 🪙 Coins)'}
+              ${stageFinishedNow && grantReward ? `🏆 Stage Clear! All ${total} items completed!` : (grantReward ? '🎉 Excellent! (+15 pts • +5 🪙 Coins)' : (noReward ? '📖 Well done practising! (No points / coins / EXP for this step)' : '🎉 Correct again! (Already solved — no extra coins/EXP)'))}
             </div>
             <p class="text-xs md:text-sm font-bold text-slate-700">${explainText}</p>
             ${state.showCurrentQuestionZh && explainZh ? `<p class="text-xs font-extrabold text-emerald-900">🇨🇳 ${explainZh}</p>` : ''}
@@ -2426,10 +2440,14 @@
             const mergedItems = Array.from(new Set([...(prev.items || []), ...(norm.items || [])]));
             const prevSc = normalizeStageArray(prev.stageCompleted);
             const normSc = normalizeStageArray(norm.stageCompleted);
+            const prevTime = Date.parse(prev.updatedAt || '') || 0;
+            const normTime = Date.parse(norm.updatedAt || '') || 0;
             roster[norm.studentId] = {
               ...prev,
               ...norm,
-              coins: Math.max(Number(prev.coins || 0), Number(norm.coins || 0)),
+              // Coins follow the newest record so spent coins cannot resurrect via max-merge.
+              coins: normTime >= prevTime ? Number(norm.coins || 0) : Number(prev.coins || 0),
+              updatedAt: normTime >= prevTime ? norm.updatedAt : prev.updatedAt,
               totalScore: Math.max(Number(prev.totalScore || 0), Number(norm.totalScore || 0)),
               petExp: Math.max(Number(prev.petExp || 0), Number(norm.petExp || 0)),
               petLove: Math.max(Number(prev.petLove || 0), Number(norm.petLove || 0)),
@@ -2502,7 +2520,7 @@
         const roster = getGlobalRoster();
         const me = roster[state.studentId];
         if (me) {
-          state.coins = Math.max(state.coins, Number(me.coins || 0));
+          // Coins: local balance wins on refresh (no max-merge, spent coins stay spent).
           state.score = Math.max(state.score, Number(me.totalScore || 0));
           state.petExp = Math.max(state.petExp, Number(me.petExp || 0));
           state.petLove = Math.max(state.petLove, Number(me.petLove || 0));
@@ -2912,8 +2930,7 @@
       updatePetGardenDrawerUI();
       const pondPos = getItemPosition('pond');
       movePetsToward(pondPos.x, Math.min(84, pondPos.y + 4), '😌💤');
-      state.petLove += 2;
-      state.petExp += 10;
+      claimGardenReward('pond', 10, 2);
       saveProgress(true);
       updateHeaderAndPetUI();
     }
@@ -2934,8 +2951,7 @@
       } else {
         movePetsToward(treePos.x, Math.min(84, treePos.y + 14), '🌳✨');
       }
-      state.petExp += 12;
-      state.petLove += 2;
+      claimGardenReward('tree', 12, 2);
       saveProgress(true);
       updateHeaderAndPetUI();
     }
@@ -2956,8 +2972,7 @@
       } else {
         movePetsToward(ePos.x, Math.min(84, ePos.y + 14), '🌿');
       }
-      state.petExp += 12;
-      state.petLove += 2;
+      claimGardenReward('koala', 12, 2);
       saveProgress(true);
       updateHeaderAndPetUI();
     }
@@ -2970,15 +2985,14 @@
         showToast('🥚 Visit Pet Shop to adopt your first pet!');
         return;
       }
-      state.petLove += 1;
-      state.petExp += 5;
+      const hugRewarded = claimGardenReward('hug:' + activeIds.slice().sort().join(','), 5, 1);
       activeIds.forEach(pid => {
         const cur = gardenSim.petPositions[pid] || { x: 45, y: 70 };
         gardenSim.petPositions[pid] = { ...cur, jumping: true, mood: '❤️' };
       });
       saveProgress(true);
       updateHeaderAndPetUI();
-      showToast('🤗 Hugged pets! +1 ❤️ • +5 EXP');
+      showToast(hugRewarded ? '🤗 Hugged pets! +1 ❤️ • +5 EXP' : '🤗 Hugged pets! (EXP again in 1 minute)');
       setTimeout(() => {
         activeIds.forEach(pid => {
           if (gardenSim.petPositions[pid]) {
@@ -2998,8 +3012,7 @@
       const newY = Math.floor(58 + Math.random() * 24);
       state.itemPositions['ball'] = { x: newX, y: newY };
       movePetsToward(newX, newY, '⚽');
-      state.petExp += 8;
-      state.petLove += 1;
+      claimGardenReward('ball', 8, 1);
       saveProgress(true);
       updateHeaderAndPetUI();
     }
@@ -3009,7 +3022,7 @@
       updatePetGardenDrawerUI();
       const bedPos = getItemPosition('bed');
       movePetsToward(bedPos.x, bedPos.y, '💤');
-      state.petLove += 2;
+      claimGardenReward('bed', 0, 2);
       saveProgress(true);
       updateHeaderAndPetUI();
     }
@@ -3211,7 +3224,7 @@
           return;
         }
       }
-      showToast('🏆 All 8 stages (167 items) completed!');
+      showToast('🏆 All 8 stages (187 items) completed!');
     }
 
     function renderStageTabs() {
@@ -3226,7 +3239,7 @@
       if (banner) {
         banner.innerHTML = `
           <div class="flex items-center gap-1.5 flex-wrap">
-            <span class="font-extrabold text-indigo-900">🏁 Progress: Completed <span class="text-emerald-700 font-black">${completedStagesCount} / ${TOTAL_STAGES}</span> Stages (167 Items)</span>
+            <span class="font-extrabold text-indigo-900">🏁 Progress: Completed <span class="text-emerald-700 font-black">${completedStagesCount} / ${TOTAL_STAGES}</span> Stages (187 Items)</span>
           </div>
           ${completedStagesCount < TOTAL_STAGES ? `
             <button type="button" onclick="jumpToNextUnfinishedStage()" class="px-2.5 py-0.5 rounded-lg bg-indigo-100 hover:bg-indigo-200 text-indigo-800 font-extrabold transition">
@@ -3505,6 +3518,7 @@
     function checkStudentLongQuestion(qIdx) {
       const item = STAGE3_READING[qIdx];
       if (!item) return;
+      const guideWasRevealed = !!state.longQGuideRevealed; // copied after viewing model answer earns nothing
       const raw = (state.longQUserDraft || '').trim();
       if (!raw) {
         showToast('✍️ Please type your English sentence in the box first!');
@@ -3586,7 +3600,7 @@
         `;
         logQuestionAttempt('Stage 3: Long Question', item.question, raw, item.modelAnswer, true, 'All key points & grammar correct!');
         renderStage3Reading(qIdx);
-        rewardCorrectAnswer(3, qIdx, `Well done! Model Answer: ${item.modelAnswer}`, item.howToAnswerZh);
+        rewardCorrectAnswer(3, qIdx, `Well done! Model Answer: ${item.modelAnswer}`, item.howToAnswerZh, guideWasRevealed ? { noReward: true } : {});
       } else {
         const errorSummary = issues.map(i => i.titleEn).join(' | ');
         logQuestionAttempt('Stage 3: Long Question', item.question, raw, item.modelAnswer, false, errorSummary);
@@ -3627,9 +3641,9 @@
       if (!item) return;
       state.longQGuideRevealed = true;
       const draft = (state.longQUserDraft || '').trim() || '(Guided Practice Completed)';
-      logQuestionAttempt('Stage 3: Long Question', item.question, draft, item.modelAnswer, true, item.howToAnswerEn);
+      logQuestionAttempt('Stage 3: Long Question', item.question, draft, item.modelAnswer, false, 'Viewed model answer (no reward). ' + item.howToAnswerEn);
       renderStage3Reading(qIdx);
-      rewardCorrectAnswer(3, qIdx, `Model Answer: ${item.modelAnswer}`, item.howToAnswerZh);
+      rewardCorrectAnswer(3, qIdx, `Model Answer: ${item.modelAnswer}`, item.howToAnswerZh, { noReward: true });
     }
 
     function renderStage3Reading(qIdx) {
