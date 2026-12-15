@@ -2303,7 +2303,7 @@
     function completeModelReadAloud(qIdx) {
       const item = STAGE1_READ_ALOUD[qIdx];
       logQuestionAttempt('Stage 1: Read Aloud', item.title, 'Model Reading Completed', 'Completed', true, item.tip);
-      rewardCorrectAnswer(1, qIdx, 'Great job practicing with the British AI voice reading! Tap Next Question to continue.', item.zh, { noReward: true });
+      rewardCorrectAnswer(1, qIdx, 'Great job practicing with the British AI voice reading! Tap Next Question to continue.', item.zh, { noReward: true, countProgress: true });
     }
 
     // =========================================================================
@@ -2445,8 +2445,9 @@ function rewardCorrectAnswer(sIdx, qIdx, explainText, explainZh = '', opts = {})
       if (!Array.isArray(state.stageSolvedMap[sIdx])) state.stageSolvedMap[sIdx] = [];
       const alreadySolvedBefore = state.stageSolvedMap[sIdx].includes(qIdx);
       const noReward = !!(opts && opts.noReward); // reading practice / viewing model answer
+      const countProgress = !!(opts && opts.countProgress); // Stage 1 reading: progress only, no coins/EXP/score
       const firstSolve = !noReward && !alreadySolvedBefore;
-      if (firstSolve) {
+      if ((firstSolve || countProgress) && !alreadySolvedBefore) {
         state.stageSolvedMap[sIdx].push(qIdx);
         state.stageSolvedMap[sIdx].sort((a, b) => a - b);
       }
@@ -2460,7 +2461,7 @@ function rewardCorrectAnswer(sIdx, qIdx, explainText, explainZh = '', opts = {})
       }
       qRuntime.answeredCorrectly = true;
       qRuntime.wrongChoice = null;
-      saveProgress(grantReward);
+      saveProgress(grantReward || (countProgress && !alreadySolvedBefore));
       updateHeaderAndPetUI();
       renderStageTabs();
 
@@ -3915,7 +3916,7 @@ function rewardCorrectAnswer(sIdx, qIdx, explainText, explainZh = '', opts = {})
 
     function recalculateCumulativeTotalScore() {
       const hadAnyMapEntry = state.chapterScoresMap && Object.keys(state.chapterScoresMap).length > 0;
-      const doneSum = (state.stageCompleted || []).reduce((a, b) => a + Number(b || 0), 0);
+      const doneSum = (state.stageCompleted || []).reduce((a, b, i) => a + (i === 1 ? 0 : Number(b || 0)), 0) /* Stage 1 reading counts progress, not score */;
       const currentChapterPts = doneSum * 15;
       if (!state.chapterScoresMap || typeof state.chapterScoresMap !== 'object') {
         state.chapterScoresMap = {};

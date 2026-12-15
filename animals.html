@@ -1321,7 +1321,7 @@
     function completeModelReadAloud(qIdx) {
       const item = STAGE1_READ_ALOUD[qIdx];
       logQuestionAttempt('Stage 1: Read Aloud', item.title, 'Model Reading Completed (no reward)', 'Completed', false, item.tip);
-      rewardCorrectAnswer(1, qIdx, 'Great job practicing with the model reading!', item.zh, { noReward: true });
+      rewardCorrectAnswer(1, qIdx, 'Great job practicing with the model reading!', item.zh, { noReward: true, countProgress: true });
     }
 
     function toggleCurrentQuestionTranslation() { state.showCurrentQuestionZh = !state.showCurrentQuestionZh; renderCurrentStage(); }
@@ -1350,8 +1350,9 @@
       if (!Array.isArray(state.stageSolvedMap[sIdx])) state.stageSolvedMap[sIdx] = [];
       const alreadySolvedBefore = state.stageSolvedMap[sIdx].includes(qIdx);
       const noReward = !!(opts && opts.noReward); // reading practice / viewing model answer
+      const countProgress = !!(opts && opts.countProgress); // Stage 1 reading: progress only, no coins/EXP/score
       const firstSolve = !noReward && !alreadySolvedBefore;
-      if (firstSolve) {
+      if ((firstSolve || countProgress) && !alreadySolvedBefore) {
         state.stageSolvedMap[sIdx].push(qIdx);
         state.stageSolvedMap[sIdx].sort((a, b) => a - b);
       }
@@ -1360,7 +1361,7 @@
       const grantReward = firstSolve && !qRuntime.answeredCorrectly;
       if (grantReward) { state.coins += 5; state.petExp += 15; }
       qRuntime.answeredCorrectly = true; qRuntime.wrongChoice = null;
-      saveProgress(grantReward); updateHeaderAndPetUI(); renderStageTabs();
+      saveProgress(grantReward || (countProgress && !alreadySolvedBefore)); updateHeaderAndPetUI(); renderStageTabs();
       const heading = grantReward
         ? '🎉 Excellent! (+15 pts • +5 🪙 Coins)'
         : (noReward ? '📖 Well done practising! (No points / coins / EXP for this step)' : '🎉 Correct again! (Already solved — no extra coins/EXP)');
@@ -1872,7 +1873,7 @@
       return [STAGE0_VOCAB.length, STAGE1_READ_ALOUD.length, STAGE2_UNSCRAMBLE.length, STAGE3_READING.length, STAGE4_PROOFREADING.length, STAGE5_GRAMMAR.length, STAGE6_TENSES.length, STAGE7_QUESTION_WORDS.length][sIdx] || 20;
     }
     function recalculateCumulativeTotalScore() {
-      const doneSum = (state.stageCompleted || []).reduce((a, b) => a + Number(b || 0), 0);
+      const doneSum = (state.stageCompleted || []).reduce((a, b, i) => a + (i === 1 ? 0 : Number(b || 0)), 0) /* Stage 1 reading counts progress, not score */;
       state.chapterScoresMap[CHAPTER_ID] = doneSum * 15;
       state.chapterScoresMap[`${CHAPTER_ID}_meta`] = { cs: state.currentStage, sc: state.stageCompleted, si: state.stageIndex, sm: state.stageSolvedMap };
       const mapTotal = Object.entries(state.chapterScoresMap).filter(([k]) => !k.endsWith('_meta')).reduce((sum, [, v]) => sum + Number(v || 0), 0);
