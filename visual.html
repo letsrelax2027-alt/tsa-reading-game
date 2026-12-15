@@ -28,17 +28,12 @@
   button:focus-visible,input:focus-visible{outline:4px solid var(--amber); outline-offset:2px}
   .wrap{max-width:1280px;margin:0 auto;padding:20px clamp(14px,3vw,36px) 48px}
   .hidden{display:none !important}
-  .gicon{display:inline-flex;flex:0 0 auto}
-  .gicon svg{display:block}
   .hero{background:var(--paper);border-radius:28px;padding:clamp(22px,4vw,48px);box-shadow:0 6px 24px rgba(35,32,74,.10)}
   h1{font-size:clamp(40px,7vw,76px);font-weight:900;margin:0 0 6px;letter-spacing:.02em}
   .subtitle{font-size:clamp(20px,3vw,30px);font-weight:700;color:var(--purple);margin:0 0 22px;line-height:1.5}
   .howto{font-size:clamp(19px,2.6vw,27px);line-height:1.65;margin:0 0 8px}
   .howto li{margin-bottom:10px}
   .howto ol{margin:0;padding-left:1.4em}
-  .group-chips{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0}
-  .chip{display:inline-flex;align-items:center;gap:10px;font-size:clamp(20px,3vw,30px);font-weight:900;padding:12px 22px;border-radius:999px;background:#f4f2ff;border:3px solid var(--gc)}
-  .chip .gicon svg{width:44px;height:44px}
   .scoring{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:22px 0}
   .scoring div{border-radius:16px;padding:16px 18px;font-size:clamp(17px,2.2vw,22px);line-height:1.5}
   .scoring b{font-size:1.35em}
@@ -60,11 +55,6 @@
   .id-field input.missing{border-color:var(--bad);background:var(--bad-bg)}
   .id-error{color:var(--bad);font-size:clamp(18px,2.4vw,24px);font-weight:900;min-height:1.5em;margin:4px 0}
   .id-note{font-size:clamp(17px,2.3vw,23px);line-height:1.6;color:var(--muted);font-weight:700}
-  .group-pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:8px 0 4px}
-  .group-btn{border:4px solid var(--gc);background:#fff;border-radius:18px;padding:12px 6px;font-size:clamp(19px,2.5vw,27px);font-weight:900;color:var(--ink);line-height:1.3}
-  .group-btn .gicon{display:flex;justify-content:center;margin-bottom:6px}
-  .group-btn .gicon svg{width:54px;height:54px}
-  .group-btn.selected{background:var(--gc);color:var(--on,#fff)}
   .back-btn{border:3px solid #c9c3ea;background:#fff;color:var(--muted);border-radius:16px;font-size:clamp(17px,2.3vw,22px);font-weight:900;padding:12px 22px;margin-bottom:16px}
   .progress-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:6px}
   .progress-label{font-size:clamp(22px,3.4vw,36px);font-weight:900}
@@ -122,8 +112,6 @@
   @media(min-width:960px){.student-list{grid-template-columns:1fr 1fr}}
   .student-row{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;border:3px solid #e3def7;border-radius:16px;padding:12px 16px;font-size:clamp(17px,2.3vw,24px);font-weight:700;line-height:1.4}
   .student-row .s-who{font-weight:900}
-  .student-row .s-group{display:inline-flex;align-items:center;gap:6px;border:3px solid var(--gc);border-radius:999px;padding:2px 14px 2px 6px;font-size:.82em;font-weight:900}
-  .student-row .s-group .gicon svg{width:30px;height:30px}
   .student-row .s-choice{margin-left:auto;background:#ece4ff;color:var(--purple-dark);border-radius:999px;padding:4px 18px;font-weight:900;white-space:nowrap}
   .student-row .s-score{font-weight:900;white-space:nowrap}
   .empty-box{border:3px dashed #c9c3ea;border-radius:16px;padding:22px;text-align:center;font-size:clamp(18px,2.5vw,26px);font-weight:700;color:var(--muted);line-height:1.6;margin-top:16px}
@@ -138,11 +126,9 @@
   .ghost-btn{border:3px solid #c9c3ea;background:#fff;color:var(--muted);border-radius:18px;font-size:clamp(17px,2.3vw,22px);font-weight:900;padding:14px 22px}
   .summary-grid{display:grid;grid-template-columns:1fr;gap:18px;margin-top:18px}
   @media(min-width:960px){ .summary-grid{grid-template-columns:1fr 1fr} }
-  .group-card{background:var(--paper);border-radius:var(--radius);padding:clamp(18px,3vw,30px);border-top:14px solid var(--gc,#c9c3ea);box-shadow:0 6px 24px rgba(35,32,74,.10)}
-  .group-card h3{margin:0 0 4px;font-size:clamp(24px,3.4vw,36px);font-weight:900;line-height:1.4}
-  .group-card h3 .gicon{vertical-align:-.28em;margin-right:.25em}
-  .group-card h3 .gicon svg{width:1.35em;height:1.35em}
-  .group-total{font-size:clamp(19px,2.6vw,26px);font-weight:900;color:var(--purple-dark);margin:0 0 14px}
+  .result-card{background:var(--paper);border-radius:var(--radius);padding:clamp(18px,3vw,30px);border-top:14px solid #c9c3ea;box-shadow:0 6px 24px rgba(35,32,74,.10)}
+  .result-card h3{margin:0 0 4px;font-size:clamp(24px,3.4vw,36px);font-weight:900;line-height:1.4}
+  .result-total{font-size:clamp(19px,2.6vw,26px);font-weight:900;color:var(--purple-dark);margin:0 0 14px}
   .q-line{font-size:clamp(17px,2.3vw,22px);line-height:1.55;padding:10px 0;border-top:2px dashed #e3def7}
   .q-line .q-tag{font-weight:900}
   .q-line .q-score{font-weight:900;float:right}
@@ -164,13 +150,12 @@
       <p class="subtitle">看圖畫，選一句最生動的描寫！（共 4 題，由淺入深）<br>學生一人一機自己做，老師在白板一起對答案。</p>
       <div class="howto">
         <ol>
-          <li>學生在自己的機填班別、學號、姓名，逐題選答案再按「提交答案」。</li>
+          <li>學生在自己的機填班別、姓名、學號，逐題選答案再按「提交答案」。</li>
           <li>提交後答案鎖定，看不到對錯，靜靜等老師對答案。</li>
           <li>老師在白板看全班選了甚麼，解釋完才叫學生按「老師說可以下一題」。</li>
           <li>不比拼、不排名，只看分數，知道哪句答得好、哪句要改善。</li>
         </ol>
       </div>
-      <div class="group-chips" id="start-chips"></div>
       <div class="scoring">
         <div class="s10"><b>10 分</b>　最佳<br>有顏色、形狀、動作、比喻，畫面生動</div>
         <div class="s5"><b>5 分</b>　普通<br>有描寫，但不夠具體</div>
@@ -193,16 +178,12 @@
         <label class="id-field" for="id-cls">班別 <small>例如 3A</small>
           <input id="id-cls" maxlength="16" autocomplete="off" autocapitalize="characters" placeholder="3A">
         </label>
-        <label class="id-field" for="id-num">學號 <small>例如 12（07 即是 7）</small>
-          <input id="id-num" maxlength="12" autocomplete="off" inputmode="numeric" placeholder="12">
-        </label>
         <label class="id-field" for="id-name">姓名 <small>你的名字</small>
           <input id="id-name" maxlength="40" autocomplete="off" autocapitalize="characters" placeholder="MARY">
         </label>
-        <div>
-          <p class="step-title" style="margin-top:8px">你是屬於哪一組？<span style="color:var(--muted);font-size:.72em">（可以不選）</span></p>
-          <div class="group-pick" id="group-pick"></div>
-        </div>
+        <label class="id-field" for="id-num">學號 <small>例如 12（07 即是 7）</small>
+          <input id="id-num" maxlength="12" autocomplete="off" inputmode="numeric" placeholder="12">
+        </label>
         <p class="id-error" id="id-error" role="alert"></p>
         <button class="big-btn" type="submit">開始做第 1 題</button>
       </form>
@@ -330,47 +311,6 @@
 </main>
 
 <script>
-var GROUPS = [
-  { id:"orange", name:"合作戰士－琪琪",   color:"#f5821f", on:"#3d1e00", emblem:"#ffffff", icon:"heart" },
-  { id:"yellow", name:"積極戰士－多多",   color:"#f2c200", on:"#3d2e00", emblem:"#6b4e00", icon:"bolt" },
-  { id:"green",  name:"智慧小幫手－森森", color:"#2ca44a", on:"#ffffff", emblem:"#ffffff", icon:"robot" },
-  { id:"blue",   name:"堅毅戰士－歡歡",   color:"#2470d8", on:"#ffffff", emblem:"#ffffff", icon:"star" },
-  { id:"white",  name:"解難戰士－樂樂",   color:"#cfc9e4", on:"#23204a", emblem:"#6c3fd4", icon:"search" }
-];
-function groupIcon(g){
-  var emblem = "";
-  if (g.icon === "robot"){
-    return '<span class="gicon" aria-hidden="true"><svg viewBox="0 0 64 64">' +
-      '<line x1="32" y1="6" x2="32" y2="16" stroke="' + g.color + '" stroke-width="5" stroke-linecap="round"/>' +
-      '<circle cx="32" cy="6" r="5" fill="' + g.color + '" stroke="rgba(0,0,0,.25)" stroke-width="2"/>' +
-      '<rect x="4" y="28" width="8" height="16" rx="4" fill="' + g.color + '" stroke="rgba(0,0,0,.25)" stroke-width="2"/>' +
-      '<rect x="52" y="28" width="8" height="16" rx="4" fill="' + g.color + '" stroke="rgba(0,0,0,.25)" stroke-width="2"/>' +
-      '<rect x="11" y="15" width="42" height="40" rx="12" fill="' + g.color + '" stroke="rgba(0,0,0,.25)" stroke-width="3"/>' +
-      '<circle cx="24" cy="33" r="5.5" fill="#fff"/><circle cx="40" cy="33" r="5.5" fill="#fff"/>' +
-      '<circle cx="24" cy="33" r="2.4" fill="#17351f"/><circle cx="40" cy="33" r="2.4" fill="#17351f"/>' +
-      '<path d="M24 44 Q32 50 40 44" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>' +
-      '</svg></span>';
-  }
-  if (g.icon === "heart")
-    emblem = '<path d="M32 46 C19 35 15 28 19.5 21.5 C23.5 16 30 17.5 32 23 C34 17.5 40.5 16 44.5 21.5 C49 28 45 35 32 46 Z" fill="' + g.emblem + '"/>';
-  else if (g.icon === "bolt")
-    emblem = '<path d="M37 11 L19 37 H29.5 L25 53 L46 26 H35 Z" fill="' + g.emblem + '"/>';
-  else if (g.icon === "star")
-    emblem = '<polygon points="32,13 37.5,25.5 51,27 41,36 44,49.5 32,42.5 20,49.5 23,36 13,27 26.5,25.5" fill="' + g.emblem + '"/>';
-  else if (g.icon === "search")
-    emblem = '<circle cx="28" cy="28" r="11" fill="none" stroke="' + g.emblem + '" stroke-width="6"/>' +
-             '<line x1="36" y1="36" x2="47" y2="47" stroke="' + g.emblem + '" stroke-width="7" stroke-linecap="round"/>';
-  return '<span class="gicon" aria-hidden="true"><svg viewBox="0 0 64 64">' +
-    '<path d="M32 3 L55 11 V30 C55 46 45 57 32 61 C19 57 9 46 9 30 V11 Z" fill="' + g.color + '" stroke="rgba(0,0,0,.25)" stroke-width="3" stroke-linejoin="round"/>' +
-    emblem + '</svg></span>';
-}
-function groupNameHTML(g){
-  var parts = g.name.split("－");
-  return parts[0] + "<br>－" + parts[1];
-}
-function groupById(id){ for (var i=0;i<GROUPS.length;i++) if (GROUPS[i].id===id) return GROUPS[i]; return null; }
-function groupByName(name){ for (var i=0;i<GROUPS.length;i++) if (name && name.indexOf(GROUPS[i].name)>=0) return GROUPS[i]; return null; }
-
 var QUESTIONS = [
   {
     title:"花園種花", level:"第 1 題 · 最容易",
@@ -493,9 +433,6 @@ function readMagic(qi){
   window.speechSynthesis.speak(u);
 }
 
-$("start-chips").innerHTML = GROUPS.map(function(g){
-  return '<span class="chip" style="--gc:'+g.color+'">'+groupIcon(g)+g.name+'</span>';
-}).join("");
 $("scene-strip").innerHTML = QUESTIONS.map(function(q,i){
   return '<figure><img src="'+q.img+'" alt="'+esc(q.alt)+'"><figcaption>第 '+(i+1)+' 題 · '+q.title+'</figcaption></figure>';
 }).join("");
@@ -506,48 +443,31 @@ $("btn-teacher").addEventListener("click", function(){
 });
 
 var identity = null;
-var pickedGroupId = null;
 var sQ = 0, sSelected = null;
 var sAnswers = [null,null,null,null];
 
-function renderGroupPick(){
-  $("group-pick").innerHTML = GROUPS.map(function(g){
-    return '<button type="button" class="group-btn'+(pickedGroupId===g.id?" selected":"")+
-      '" style="--gc:'+g.color+';--on:'+g.on+'" data-group="'+g.id+'" aria-pressed="'+(pickedGroupId===g.id)+'">'+
-      groupIcon(g)+groupNameHTML(g)+'</button>';
-  }).join("");
-  Array.prototype.forEach.call($("group-pick").children, function(btn){
-    btn.addEventListener("click", function(){
-      var id = btn.getAttribute("data-group");
-      pickedGroupId = (pickedGroupId === id) ? null : id;
-      renderGroupPick();
-    });
-  });
-}
-renderGroupPick();
 $("btn-id-back").addEventListener("click", function(){ showScreen("start"); });
 $("id-form").addEventListener("submit", function(ev){
   ev.preventDefault();
   var v = { cls:normCls($("id-cls").value), num:normNum($("id-num").value), name:normName($("id-name").value) };
   var missing = null;
-  [["id-cls",v.cls],["id-num",v.num],["id-name",v.name]].forEach(function(pair){
+  [["id-cls",v.cls],["id-name",v.name],["id-num",v.num]].forEach(function(pair){
     $(pair[0]).classList.toggle("missing", !pair[1]);
     if (!pair[1] && !missing) missing = $(pair[0]);
   });
   if (missing){
-    $("id-error").textContent = "請填好班別、學號、姓名三格（emoji 不計）。";
+    $("id-error").textContent = "請填好班別、姓名、學號三格（emoji 不計）。";
     missing.focus();
     return;
   }
   $("id-error").textContent = "";
-  identity = { cls:v.cls, num:v.num, name:v.name, groupId:pickedGroupId };
+  identity = { cls:v.cls, num:v.num, name:v.name };
   sQ = 0; sAnswers = [null,null,null,null];
   renderStudentQuestion();
 });
 function whoText(){
   if (!identity) return "";
-  var g = groupById(identity.groupId);
-  return identity.cls + " · " + identity.num + "號 · " + identity.name + (g ? " · " + g.name : "");
+  return identity.cls + " · " + identity.name + " · " + identity.num + "號";
 }
 function renderStudentQuestion(){
   var q = QUESTIONS[sQ];
@@ -589,12 +509,11 @@ $("s-btn-submit").addEventListener("click", function(){
 function starsFor(score){ return score>=10 ? 3 : score>=5 ? 2 : score>=2 ? 1 : 0; }
 function sendRecord(qi){
   var ans = sAnswers[qi], q = QUESTIONS[qi];
-  var g = groupById(identity.groupId);
   var rec = {
     cls: identity.cls, num: identity.num, name: identity.name,
     year: "視覺描寫",
     text: "第" + (qi+1) + "題 " + q.title,
-    mode: "Visual Writing | Q" + (qi+1) + " | Choice " + ans.letter + " | Group " + (g ? g.name : "未選組別"),
+    mode: "Visual Writing | Q" + (qi+1) + " | Choice " + ans.letter,
     score: ans.score,
     stars: starsFor(ans.score),
     correct: (ans.score >= 10 ? "1" : "0") + " / 1"
@@ -653,18 +572,16 @@ function renderStudentSummary(){
       '<span class="q-choice">你選了 '+ans.letter+'（'+opt.label+'）：'+esc(opt.full)+'</span><br>' +
       esc(opt.feedback) + '</div>';
   }).join("");
-  var g = groupById(identity.groupId);
   $("s-summary-subtitle").textContent = whoText() + "，總分 " + total + " 分（共 40 分）。";
   $("s-summary-grid").innerHTML =
-    '<div class="group-card" style="--gc:'+(g ? g.color : "#c9c3ea")+'">' +
-    '<h3>' + (g ? groupIcon(g) : "") + esc(identity.name) + (g ? "（" + g.name + "）" : "") + '</h3>' +
-    '<p class="group-total">總分：' + total + ' 分（共 40 分）</p>' +
+    '<div class="result-card">' +
+    '<h3>' + esc(identity.cls) + ' · ' + esc(identity.name) + ' · ' + esc(identity.num) + '號</h3>' +
+    '<p class="result-total">總分：' + total + ' 分（共 40 分）</p>' +
     lines + verdictHTML(picks) + '</div>';
 }
 $("s-btn-restart").addEventListener("click", function(){
-  identity = null; pickedGroupId = null; sQ = 0; sAnswers = [null,null,null,null];
+  identity = null; sQ = 0; sAnswers = [null,null,null,null];
   $("id-cls").value = ""; $("id-num").value = ""; $("id-name").value = "";
-  renderGroupPick();
   showScreen("start");
 });
 
@@ -771,12 +688,9 @@ function renderTeacherOptionsAndStats(){
     $("t-student-list").innerHTML = '<div class="empty-box">暫時未有學生提交這一題。<br>學生提交後，這裏會顯示每位學生的選擇。</div>';
   } else {
     $("t-student-list").innerHTML = '<div class="student-list">' + rows.map(function(r){
-      var g = groupByName(r.group);
       var opt = optionOf(tQ, r.choice);
       return '<div class="student-row">' +
-        '<span class="s-who">'+esc(r.cls)+' · '+esc(r.num)+'號 · '+esc(r.name)+'</span>' +
-        (g ? '<span class="s-group" style="--gc:'+g.color+'">'+groupIcon(g)+g.name+'</span>'
-           : '<span class="s-group" style="--gc:#c9c3ea">未選組別</span>') +
+        '<span class="s-who">'+esc(r.cls)+' · '+esc(r.name)+' · '+esc(r.num)+'號</span>' +
         '<span class="s-choice">選 '+esc(r.choice)+'</span>' +
         '<span class="s-score">'+(tRevealed && opt ? opt.score+" 分（"+opt.label+"）" : "分數待對答案")+'</span>' +
         '</div>';
@@ -861,7 +775,6 @@ function visualRecordsFromCSV(text){
     var qm = mode.match(/Q\s*([1-4])/i) || cell(row, idx.text).match(/第\s*([1-4])\s*題/);
     var cm = mode.match(/Choice\s*([A-C])/i);
     if (!qm || !cm) return;
-    var gm = mode.match(/Group\s*(.+)$/i);
     var score = parseFloat(cell(row, idx.score).replace(/[^0-9.\-]/g,""));
     out.push({
       rowIndex: ri,
@@ -871,7 +784,6 @@ function visualRecordsFromCSV(text){
       name: normName(cell(row, idx.name)) || cell(row, idx.name),
       qi: parseInt(qm[1],10)-1,
       choice: cm[1].toUpperCase(),
-      group: gm ? gm[1].trim() : "",
       score: isNaN(score) ? null : score
     });
   });
@@ -934,11 +846,10 @@ function renderTeacherSummary(){
   var byStudent = {};
   rows.forEach(function(r){
     var key = r.cls + "|" + r.num;
-    if (!byStudent[key]) byStudent[key] = { cls:r.cls, num:r.num, name:r.name, group:r.group, answers:{} };
+    if (!byStudent[key]) byStudent[key] = { cls:r.cls, num:r.num, name:r.name, answers:{} };
     var st = byStudent[key];
     st.answers[r.qi] = r;
     if (r.name) st.name = r.name;
-    if (r.group && r.group !== "未選組別") st.group = r.group;
   });
   var students = sortStudents(Object.keys(byStudent).map(function(k){ return byStudent[k]; }));
   if (teacherLoadState === "error"){
@@ -966,14 +877,12 @@ function renderTeacherSummary(){
         '<span class="q-score">'+score+' 分</span><br>' +
         '<span class="q-choice">選了 '+esc(r.choice)+(opt ? "（"+opt.label+"）："+esc(opt.text) : "")+'</span></div>';
     }).join("");
-    var g = groupByName(st.group);
     var verdict = answered === 0
       ? '<div class="verdict"><p class="issue"><b>未有記錄</b>　這位學生未有作答。</p></div>'
       : verdictHTML(picks);
-    return '<div class="group-card" style="--gc:'+(g ? g.color : "#c9c3ea")+'">' +
-      '<h3>' + (g ? groupIcon(g) : "") + esc(st.cls) + ' · ' + esc(st.num) + '號 · ' + esc(st.name) +
-      (g ? '<br><span style="font-size:.72em">' + g.name + '</span>' : "") + '</h3>' +
-      '<p class="group-total">總分：' + total + ' 分（共 40 分）</p>' +
+    return '<div class="result-card">' +
+      '<h3>' + esc(st.cls) + ' · ' + esc(st.name) + ' · ' + esc(st.num) + '號</h3>' +
+      '<p class="result-total">總分：' + total + ' 分（共 40 分）</p>' +
       lines + verdict + '</div>';
   }).join("");
 }
