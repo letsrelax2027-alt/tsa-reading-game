@@ -268,6 +268,8 @@
 
               </div>
 
+              <p id="cloud-send-status" class="text-xs font-bold text-slate-500 mb-3"></p>
+
               <!-- Per-option breakdown -->
               <div id="fb-breakdown" class="space-y-2.5 mb-5">
                 <!-- Populated dynamically -->
@@ -351,10 +353,16 @@
                 <span>老師檢視：學生學習情況總覽</span>
               </h2>
               <p class="text-sm text-slate-500 mt-1">
-                按作答先後記錄每位學生的分數、各題錯因（太簡單／不切合圖畫）及學習建議（不設排名）。
+                全班即時看：學生每答一題，答案即傳到雲端；這裡每 10 秒自動更新，顯示每位學生（只用學號）每題答案、分數、各題錯因及學習建議（不設排名）。
               </p>
             </div>
             <div class="flex flex-wrap items-center gap-2.5">
+              <label class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm font-bold text-slate-700">
+                <input id="teacher-today-only" type="checkbox" checked> 只看今天
+              </label>
+              <button id="teacher-refresh-btn" type="button" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold transition shadow-sm">
+                🔄 立即更新
+              </button>
               <button id="export-csv-btn" type="button" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold transition shadow-sm">
                 📥 匯出學習紀錄 (CSV)
               </button>
@@ -366,6 +374,8 @@
               </button>
             </div>
           </div>
+
+          <p id="teacher-cloud-status" class="text-sm font-bold text-slate-500 mb-4">正在讀取雲端記錄…</p>
 
           <!-- Class Overview Stats -->
           <div id="teacher-stats-cards" class="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-6">
@@ -401,7 +411,7 @@
           <div id="teacher-empty-state" class="text-center py-12 bg-slate-50 rounded-2xl border border-dashed border-slate-300">
             <div class="text-4xl mb-2">📝</div>
             <p class="text-slate-600 font-bold">暫時未有學生作答紀錄</p>
-            <p class="text-slate-400 text-sm mt-1">當學生輸入學號並完成 4 題遊戲後，學習情況會自動顯示在這裡。</p>
+            <p class="text-slate-400 text-sm mt-1">學生輸入學號作答後，每題答案會即時傳到這裡（每 10 秒自動更新），不用等完成全部 4 題。</p>
           </div>
 
           <div id="teacher-table-wrap" class="hidden overflow-x-auto">
@@ -441,7 +451,7 @@
   <div id="confirm-modal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-100">
       <h3 class="text-lg font-black text-slate-800 mb-2">確定清除全部紀錄？</h3>
-      <p class="text-sm text-slate-600 mb-6">清除後將無法復原目前已儲存的學生作答成績與分析。建議先匯出 CSV 備份。</p>
+      <p class="text-sm text-slate-600 mb-6">這會清除本機記錄，並把雲端現有記錄在本機隱藏（新提交的答案仍會即時顯示），方便開始新一班。雲端試算表本身不會被刪除。建議先匯出 CSV 備份。</p>
       <div class="flex justify-end gap-3">
         <button id="cancel-clear-btn" type="button" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition">取消</button>
         <button id="confirm-clear-btn" type="button" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm transition">確定清除</button>
@@ -652,7 +662,12 @@
       answeredCurrent: false,
       speechLang: "zh-HK",
       sfxEnabled: true,
-      records: [],
+      records: [],        // 老師頁顯示用（雲端 + 本機合併，按學號一列）
+      localRecords: [],   // 本機完成記錄（localStorage）
+      cloudRows: [],      // 雲端逐題記錄
+      cloudLoadedAt: null,
+      cloudLoadState: "idle",
+      cloudHiddenBefore: 0,
       audioCtx: null
     };
 
@@ -661,26 +676,278 @@
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
-          if (Array.isArray(parsed)) state.records = parsed;
+          if (Array.isArray(parsed)) state.localRecords = parsed;
         }
+        state.cloudHiddenBefore = Number(localStorage.getItem(STORAGE_KEY + "_hidden_before") || 0) || 0;
       } catch (e) {
-        state.records = [];
+        state.localRecords = [];
       }
-      updateRecordBadge();
+      mergeDisplayRecords();
     }
 
     function saveRecords() {
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state.records));
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state.localRecords));
       } catch (e) {
         // Ignore storage errors in restricted environments
       }
-      updateRecordBadge();
+      mergeDisplayRecords();
     }
 
     function updateRecordBadge() {
       document.getElementById("record-count-badge").textContent = String(state.records.length);
     }
+
+    // =========================================================
+    // 2b. 全班即時看：與 visual.html 同一張 Google Form / Sheet
+    // 每答一題即提交學號／題目／選擇／分數；老師頁讀雲端 CSV 自動更新。
+    // Mode 用 "Visual Gemini" 標記，與正式版／練習版記錄分開。
+    // =========================================================
+    const CLOUD_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSet5uPXlConlyCtbrwF2hOk5fLqWe8ffkfrSHwl_Xy9z0TgSA/formResponse";
+    const CLOUD_ENTRY = { cls: "entry.1269248525", num: "entry.820672522", name: "entry.1124144116",
+                          year: "entry.1255802091", text: "entry.323614185", mode: "entry.1925668462",
+                          score: "entry.318811169", stars: "entry.648636217", correct: "entry.177238084" };
+    const CLOUD_CSV_URL = "https://docs.google.com/spreadsheets/d/1EGVMZ-xUCYBrPgxv_OkrgK4uwT_lnX5n_Nkfbwnd0Yg/export?format=csv";
+    const PENDING_KEY = STORAGE_KEY + "_pending";
+    let cloudPollTimer = null;
+    let flushingPending = false;
+
+    function normStudentNum(v) {
+      return String(v == null ? "" : v).normalize("NFKC").replace(/[^0-9]/g, "").replace(/^0+(?=\d)/, "");
+    }
+
+    function setCloudSendStatus(msg) {
+      const el = document.getElementById("cloud-send-status");
+      if (el) el.textContent = msg;
+    }
+
+    function queueCloudRecord(rec) {
+      try {
+        const q = JSON.parse(localStorage.getItem(PENDING_KEY) || "[]");
+        q.push(rec);
+        localStorage.setItem(PENDING_KEY, JSON.stringify(q.slice(-40)));
+      } catch (e) {}
+      flushPendingCloud();
+    }
+
+    function flushPendingCloud() {
+      if (flushingPending) return;
+      let q = [];
+      try { q = JSON.parse(localStorage.getItem(PENDING_KEY) || "[]"); } catch (e) {}
+      if (!q.length) return;
+      flushingPending = true;
+      const rec = q[0];
+      const body = new URLSearchParams();
+      for (const k in CLOUD_ENTRY) body.append(CLOUD_ENTRY[k], String(rec[k] == null ? "" : rec[k]));
+      fetch(CLOUD_FORM_URL, { method: "POST", mode: "no-cors", body: body, keepalive: true })
+        .then(() => {
+          try {
+            const cur = JSON.parse(localStorage.getItem(PENDING_KEY) || "[]");
+            cur.shift();
+            localStorage.setItem(PENDING_KEY, JSON.stringify(cur));
+          } catch (e) {}
+          setCloudSendStatus("✓ 答案已傳送給老師，老師白板即時看到。");
+          flushingPending = false;
+          flushPendingCloud();
+        })
+        .catch(() => {
+          flushingPending = false;
+          setCloudSendStatus("答案暫未傳到老師那裏（網絡問題），會自動再傳，請繼續下一題。");
+        });
+    }
+
+    function sendCloudAnswer(q, chosen) {
+      const pts = chosen.isCorrect ? 25 : 0;
+      setCloudSendStatus("正在傳送答案給老師…");
+      queueCloudRecord({
+        cls: "", num: normStudentNum(state.studentId), name: "",
+        year: "視覺描寫",
+        text: "第" + q.id + "題 " + q.title,
+        mode: "Visual Gemini | Q" + q.id + " | Choice " + chosen.key,
+        score: pts,
+        stars: chosen.isCorrect ? 3 : 0,
+        correct: (chosen.isCorrect ? "1" : "0") + " / 1"
+      });
+    }
+
+    function parseCSVRows(text) {
+      const rows = []; let row = [], field = "", inQuotes = false;
+      text = String(text == null ? "" : text).replace(/^\uFEFF/, "");
+      for (let i = 0; i < text.length; i++) {
+        const c = text[i];
+        if (inQuotes) {
+          if (c === '"') { if (text[i + 1] === '"') { field += '"'; i++; } else inQuotes = false; }
+          else field += c;
+        } else if (c === '"' && field === "") inQuotes = true;
+        else if (c === ",") { row.push(field); field = ""; }
+        else if (c === "\n" || c === "\r") {
+          if (c === "\r" && text[i + 1] === "\n") i++;
+          row.push(field); field = "";
+          if (row.length > 1 || row[0] !== "") rows.push(row);
+          row = [];
+        } else field += c;
+      }
+      if (field !== "" || row.length) { row.push(field); if (row.length > 1 || row[0] !== "") rows.push(row); }
+      return rows;
+    }
+
+    function parseRecordDateTime(raw) {
+      if (!raw) return null;
+      const s = String(raw).trim();
+      let m = s.match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})(?:[ T](\d{1,2}):(\d{2})(?::(\d{2}))?\s*(AM|PM)?)?/i);
+      if (m) {
+        let hh = +(m[4] || 0);
+        if (/pm/i.test(m[7] || "") && hh < 12) hh += 12;
+        if (/am/i.test(m[7] || "") && hh === 12) hh = 0;
+        return new Date(+m[1], +m[2] - 1, +m[3], hh, +(m[5] || 0), +(m[6] || 0));
+      }
+      m = s.match(/^(\d{1,2})[/-](\d{1,2})[/-](\d{4})(?:[ T](\d{1,2}):(\d{2})(?::(\d{2}))?\s*(AM|PM)?)?/i);
+      if (m) {
+        let a = +m[1], b = +m[2], hh = +(m[4] || 0);
+        if (/pm/i.test(m[7] || "") && hh < 12) hh += 12;
+        if (/am/i.test(m[7] || "") && hh === 12) hh = 0;
+        if (b > 12 && a <= 12) return new Date(+m[3], a - 1, b, hh, +(m[5] || 0), +(m[6] || 0));
+        return new Date(+m[3], b - 1, a, hh, +(m[5] || 0), +(m[6] || 0));
+      }
+      const d = new Date(s);
+      return isNaN(d.getTime()) ? null : d;
+    }
+
+    function cloudRowsFromCSV(text) {
+      const rows = parseCSVRows(text);
+      if (rows.length < 2) return [];
+      const headers = rows[0].map(h => String(h || "").trim().toLowerCase());
+      const idxOf = pred => headers.findIndex(pred);
+      const idx = {
+        ts: idxOf(h => h.indexOf("timestamp") >= 0 || h.indexOf("時間") >= 0 || h.indexOf("日期") >= 0),
+        num: idxOf(h => h.indexOf("學號") >= 0 || h.indexOf("number") >= 0),
+        text: idxOf(h => h.indexOf("文章") >= 0 || h === "text" || h.indexOf("passage") >= 0),
+        mode: idxOf(h => h.indexOf("模式") >= 0 || h === "mode"),
+        score: idxOf(h => (h.indexOf("得分") >= 0 && h.indexOf("總") < 0) || h === "score")
+      };
+      const cell = (row, i) => (i >= 0 && row[i] != null ? String(row[i]).trim() : "");
+      const out = [];
+      rows.slice(1).forEach((row, ri) => {
+        const mode = cell(row, idx.mode);
+        if (!/visual\s*gemini/i.test(mode)) return;
+        const qm = mode.match(/Q\s*([1-4])/i) || cell(row, idx.text).match(/第\s*([1-4])\s*題/);
+        const cm = mode.match(/Choice\s*([A-D])/i);
+        const num = normStudentNum(cell(row, idx.num));
+        if (!qm || !cm || !num) return;
+        const score = parseFloat(cell(row, idx.score).replace(/[^0-9.\-]/g, ""));
+        out.push({ rowIndex: ri, ts: cell(row, idx.ts), when: parseRecordDateTime(cell(row, idx.ts)),
+                   num: num, qi: parseInt(qm[1], 10) - 1, choice: cm[1].toUpperCase(),
+                   score: isNaN(score) ? null : score });
+      });
+      return out;
+    }
+
+    function isTodayDate(d) {
+      if (!d) return true;
+      const now = new Date();
+      return d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth() && d.getDate() === now.getDate();
+    }
+
+    // 把雲端逐題記錄（每位學生每題取最新一筆）與本機記錄合併成老師表格一列一位學生
+    function mergeDisplayRecords() {
+      const todayOnlyEl = document.getElementById("teacher-today-only");
+      const todayOnly = !todayOnlyEl || todayOnlyEl.checked;
+      const byStudent = {};
+      const ensure = num => {
+        if (!byStudent[num]) byStudent[num] = { studentId: num, answersByQ: {}, latestWhen: null, timestamp: "" };
+        return byStudent[num];
+      };
+      // 本機記錄先放（雲端未同步到時仍看到），每位學生取最新一次
+      const latestLocal = {};
+      state.localRecords.forEach(r => {
+        const num = normStudentNum(r.studentId);
+        if (!num) return;
+        if (state.cloudHiddenBefore && r.id && r.id <= state.cloudHiddenBefore) return;
+        if (!latestLocal[num] || (r.id || 0) > (latestLocal[num].id || 0)) latestLocal[num] = r;
+      });
+      Object.values(latestLocal).forEach(r => {
+        const st = ensure(normStudentNum(r.studentId));
+        (r.answers || []).forEach(a => { st.answersByQ[a.questionId - 1] = a; });
+        st.timestamp = r.timestamp || "";
+      });
+      // 雲端覆蓋同一題（最新答案為準）
+      const latestCloud = {};
+      state.cloudRows.forEach(r => {
+        if (todayOnly && !isTodayDate(r.when)) return;
+        if (state.cloudHiddenBefore && r.when && r.when.getTime() <= state.cloudHiddenBefore) return;
+        const key = r.num + "|" + r.qi;
+        if (!latestCloud[key] || r.rowIndex > latestCloud[key].rowIndex) latestCloud[key] = r;
+      });
+      Object.values(latestCloud).forEach(r => {
+        const q = QUESTIONS[r.qi];
+        const opt = q ? q.options.find(o => o.key === r.choice) : null;
+        if (!q || !opt) return;
+        const st = ensure(r.num);
+        st.answersByQ[r.qi] = { questionId: q.id, title: q.title, chosenKey: opt.key,
+                                isCorrect: opt.isCorrect, errorType: opt.errorType, chosenText: opt.fillText };
+        if (r.when && (!st.latestWhen || r.when > st.latestWhen)) {
+          st.latestWhen = r.when;
+          st.timestamp = r.when.toLocaleTimeString("zh-HK", { hour: "2-digit", minute: "2-digit" });
+        }
+      });
+      state.records = Object.values(byStudent)
+        .map(st => {
+          const answers = Object.keys(st.answersByQ).sort((a, b) => a - b).map(k => st.answersByQ[k]);
+          const correctCount = answers.filter(a => a.isCorrect).length;
+          const analysis = buildAnalysis(answers);
+          return { studentId: st.studentId, timestamp: st.timestamp, score: correctCount * 25,
+                   correctCount: correctCount, answers: answers,
+                   strengths: analysis.strengths, improvements: analysis.improvements };
+        })
+        .filter(r => r.answers.length > 0)
+        .sort((a, b) => (parseInt(a.studentId, 10) || 0) - (parseInt(b.studentId, 10) || 0));
+      updateRecordBadge();
+    }
+
+    function updateTeacherCloudStatus() {
+      const el = document.getElementById("teacher-cloud-status");
+      if (!el) return;
+      const done = state.records.filter(r => r.answers.length >= QUESTIONS.length).length;
+      if (state.cloudLoadState === "loading" && !state.cloudLoadedAt) {
+        el.textContent = "正在讀取雲端記錄…";
+      } else if (state.cloudLoadState === "error") {
+        el.textContent = "⚠️ 未能讀取雲端記錄，請檢查網絡，再按「立即更新」。（以下只顯示本機記錄）";
+      } else {
+        el.textContent = "☁️ 全班即時看：已作答 " + state.records.length + " 人（完成全部 4 題 " + done +
+          " 人），每 10 秒自動更新" + (state.cloudLoadedAt ? "，最後讀取 " + state.cloudLoadedAt : "") + "。";
+      }
+    }
+
+    function loadCloudRecords(quiet) {
+      if (!quiet) state.cloudLoadState = "loading";
+      updateTeacherCloudStatus();
+      return fetch(CLOUD_CSV_URL + "&_=" + Date.now(), { cache: "no-store" })
+        .then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.text(); })
+        .then(text => {
+          state.cloudRows = cloudRowsFromCSV(text);
+          state.cloudLoadState = "ok";
+          const now = new Date();
+          state.cloudLoadedAt = now.toLocaleTimeString("zh-HK", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+        })
+        .catch(() => { state.cloudLoadState = "error"; })
+        .then(() => {
+          mergeDisplayRecords();
+          updateTeacherCloudStatus();
+          if (!views.teacher.classList.contains("hidden")) renderTeacherDashboard();
+        });
+    }
+
+    function startCloudPolling() {
+      stopCloudPolling();
+      loadCloudRecords();
+      cloudPollTimer = setInterval(() => {
+        if (!views.teacher.classList.contains("hidden")) loadCloudRecords(true);
+      }, 10000);
+    }
+    function stopCloudPolling() {
+      if (cloudPollTimer) { clearInterval(cloudPollTimer); cloudPollTimer = null; }
+    }
+
 
     // =========================================================
     // 3. Sound Effects (Web Audio API) & Speech Synthesis (TTS)
@@ -828,6 +1095,7 @@
 
     function showView(name) {
       stopSpeech();
+      if (name !== "teacher") stopCloudPolling();
       Object.entries(views).forEach(([k, el]) => {
         if (k === name) el.classList.remove("hidden");
         else el.classList.add("hidden");
@@ -946,6 +1214,7 @@
         errorType: chosen.errorType,
         chosenText: chosen.fillText
       });
+      sendCloudAnswer(q, chosen);
 
       document.getElementById("game-score").textContent = String(state.score);
 
@@ -1045,7 +1314,7 @@
       });
 
       if (strengths.length === 0) {
-        strengths.push("勇敢完成全部 4 題視覺描寫挑戰，踏出了觀察與寫作的好一步！");
+        strengths.push("勇敢作答視覺描寫挑戰，踏出了觀察與寫作的好一步！");
       }
       if (improvements.length === 0) {
         improvements.push("四題表現非常出色！之後寫作時可繼續多運用顏色、比喻與人物動作描寫。");
@@ -1069,7 +1338,7 @@
         strengths,
         improvements
       };
-      state.records.push(record);
+      state.localRecords.push(record);
       saveRecords();
 
       // Render Summary View
@@ -1135,7 +1404,8 @@
         return;
       }
 
-      const avg = Math.round(state.records.reduce((acc, r) => acc + r.score, 0) / total);
+      const completed = state.records.filter(r => r.answers.length >= QUESTIONS.length);
+      const avg = completed.length ? Math.round(completed.reduce((acc, r) => acc + r.score, 0) / completed.length) : null;
       let simpleErr = 0;
       let mismatchErr = 0;
       state.records.forEach(r => {
@@ -1145,7 +1415,7 @@
         });
       });
 
-      document.getElementById("stat-avg-score").textContent = `${avg} 分`;
+      document.getElementById("stat-avg-score").textContent = avg === null ? "-" : `${avg} 分`;
       document.getElementById("stat-simple-err").textContent = `${simpleErr} 次`;
       document.getElementById("stat-mismatch-err").textContent = `${mismatchErr} 次`;
 
@@ -1161,8 +1431,9 @@
           else if (found.errorType === "mismatch") mismatchCount++;
           else simpleCount++;
         });
-        const pct = Math.round((rightCount / total) * 100);
-        return { q, rightCount, simpleCount, mismatchCount, pct };
+        const answeredCount = rightCount + simpleCount + mismatchCount;
+        const pct = answeredCount ? Math.round((rightCount / answeredCount) * 100) : 0;
+        return { q, rightCount, simpleCount, mismatchCount, pct, answeredCount };
       });
 
       const bestStat = [...qStats].sort((a, b) => b.pct - a.pct)[0];
@@ -1191,7 +1462,7 @@
       `;
 
       const qBars = document.getElementById("teacher-q-bars");
-      qBars.innerHTML = qStats.map(({ q, rightCount, simpleCount, mismatchCount, pct }) => {
+      qBars.innerHTML = qStats.map(({ q, rightCount, simpleCount, mismatchCount, pct, answeredCount }) => {
         const isGood = pct >= 75;
         const statusBadge = isGood
           ? `<span class="px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 text-[11px] font-bold">答得好</span>`
@@ -1204,7 +1475,7 @@
               ${statusBadge}
             </div>
             <div class="flex items-center justify-between text-xs text-slate-600 font-semibold mb-1">
-              <span>答對：${rightCount}/${total} 人</span>
+              <span>答對：${rightCount}/${answeredCount} 人</span>
               <span class="${isGood ? "text-emerald-700" : "text-amber-700"} font-bold">${pct}%</span>
             </div>
             <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden mb-2">
@@ -1236,7 +1507,7 @@
               ${r.studentId}
               <div class="text-xs font-normal text-slate-400">${r.timestamp}</div>
             </td>
-            <td class="py-3 px-4 font-black text-indigo-700 whitespace-nowrap">${r.score} / 100</td>
+            <td class="py-3 px-4 font-black text-indigo-700 whitespace-nowrap">${r.score} / 100${r.answers.length < QUESTIONS.length ? `<div class="text-xs font-bold text-slate-400">已答 ${r.answers.length}/4 題</div>` : ""}</td>
             ${qCells}
             <td class="py-3 px-4 text-xs text-emerald-900 min-w-[200px]">
               ${r.strengths.map(s => `<div>• ${s}</div>`).join("")}
@@ -1364,6 +1635,14 @@
       }
       renderTeacherDashboard();
       showView("teacher");
+      startCloudPolling();
+    });
+
+    document.getElementById("teacher-refresh-btn").addEventListener("click", () => loadCloudRecords());
+    document.getElementById("teacher-today-only").addEventListener("change", () => {
+      mergeDisplayRecords();
+      renderTeacherDashboard();
+      updateTeacherCloudStatus();
     });
 
     document.getElementById("back-to-game-btn").addEventListener("click", () => {
@@ -1373,7 +1652,7 @@
     document.getElementById("export-csv-btn").addEventListener("click", exportTeacherCSV);
 
     document.getElementById("clear-records-btn").addEventListener("click", () => {
-      if (state.records.length === 0) return;
+      if (state.records.length === 0 && state.localRecords.length === 0) return;
       document.getElementById("confirm-modal").classList.remove("hidden");
     });
 
@@ -1382,9 +1661,12 @@
     });
 
     document.getElementById("confirm-clear-btn").addEventListener("click", () => {
-      state.records = [];
+      state.localRecords = [];
+      state.cloudHiddenBefore = Date.now();
+      try { localStorage.setItem(STORAGE_KEY + "_hidden_before", String(state.cloudHiddenBefore)); } catch (e) {}
       saveRecords();
       renderTeacherDashboard();
+      updateTeacherCloudStatus();
       document.getElementById("confirm-modal").classList.add("hidden");
     });
 
@@ -1409,6 +1691,8 @@
 
     // Boot
     loadRecords();
+    flushPendingCloud();
+    window.addEventListener("online", flushPendingCloud);
   </script>
 </body>
 </html>
