@@ -486,6 +486,158 @@ h1{font-size:clamp(34px,6vw,54px);margin:8px 0 6px;line-height:1.15}
 @media(max-width:860px){.optrow{flex-wrap:wrap}.opt{flex:1 1 100%;flex-wrap:wrap;gap:10px}.opt-say{margin-left:auto}.eoptrow{flex-wrap:wrap}.eopt{flex:1 1 100%}.eopt-say{margin-left:auto}.opt-main{flex:1 1 150px}.eopt{flex-wrap:wrap;gap:10px}.eopt-main{flex:1 1 140px}.cols>*{min-width:0}.card{min-width:0}.tool{max-width:100%;white-space:normal}.qtools .tool{flex:1 1 100%}.modecards>*{min-width:0}.passage-pic .pic-scene{flex:0 1 auto;overflow:hidden}.passage-pic .pic-cap{min-width:0}.pictile{min-width:0}.pictile .pic-word{overflow-wrap:anywhere}.opt{min-width:0}.eopt{min-width:0}.sheet{max-width:100%}}
 @media(max-width:560px){.picgrid{gap:8px}.pictile{min-height:116px;padding:9px}.pictile .pic-word{font-size:16px}.opt-pic{min-width:60px;min-height:54px;font-size:30px}.opt-pic.big{min-width:68px;min-height:64px;font-size:34px}.passage-pic{gap:8px;padding:12px;flex-wrap:wrap}.passage-pic .pic-scene{font-size:40px;letter-spacing:3px;white-space:normal;flex:1 1 100%}.passage-pic .pic-cap{flex:1 1 100%}.passage-pic .pic-cap{font-size:17px}}
 
+
+/* ===== Exam mode: real TSA paper layout (black on white) ===== */
+.sheet{background:transparent;border:0;box-shadow:none;padding:0;max-width:920px;color:#111;font-family:Georgia,"Times New Roman","Songti TC","PMingLiU","PingFang TC",serif}
+.exam-title-block{text-align:center;margin:6px 0 14px;color:#111}
+.exam-title-block .exam-year{font-size:clamp(21px,3.4vw,28px);font-weight:700;letter-spacing:.4px}
+.exam-title-block .exam-reading{font-size:clamp(26px,4.6vw,38px);font-weight:700;letter-spacing:2px;margin-top:2px}
+.exam-title-block .exam-title-zh{font-size:17px;margin-top:4px;font-family:"PingFang TC","Microsoft JhengHei",sans-serif}
+.exam-paper-wrap{position:relative;padding-left:32px}
+.exam-margin-note{position:absolute;left:2px;top:330px;transform:rotate(180deg);writing-mode:vertical-rl;white-space:nowrap;font-size:13px;letter-spacing:.6px;color:#111}
+.exam-frame{border:2.5px solid #111;background:#fff;padding:clamp(16px,4vw,38px) clamp(14px,4vw,40px) clamp(18px,4vw,34px)}
+.sheet .part-head{font-size:clamp(22px,3.6vw,27px);font-weight:700;margin:0 0 4px}
+.sheet .part-scenario{font-style:italic;font-size:clamp(19px,3vw,23px);line-height:1.45;margin:0}
+.sheet .part-instruction{font-size:clamp(19px,3vw,23px);line-height:1.45;margin:2px 0 14px}
+.sheet .exam-title{text-align:center;font-size:clamp(23px,3.8vw,29px);font-weight:700;margin:8px 0 14px;text-decoration:underline;text-underline-offset:5px}
+/* Poster / notice: grey frame, white card inside */
+.sheet .poster{background:#cfcfcf;border:0;padding:clamp(10px,2.6vw,20px);margin:10px 0 18px}
+.sheet .poster-inner{background:#fff;padding:clamp(14px,3.4vw,28px) clamp(12px,3.4vw,30px)}
+.sheet .poster .pline{font-size:clamp(18px,2.9vw,22px);line-height:1.55;margin:5px 0;font-family:Arial,Helvetica,"PingFang TC","Microsoft JhengHei",sans-serif}
+.sheet .poster-banner{text-align:center;border-bottom:2px solid #111;padding-bottom:12px;margin-bottom:14px}
+.sheet .poster-banner .pline:first-child{font-size:clamp(23px,4.2vw,32px);font-weight:700;text-align:center}
+.sheet .poster-banner .pline:nth-child(2){font-size:clamp(20px,3.6vw,27px);font-weight:700;font-style:italic;text-align:center}
+.sheet .poster-meta{margin:0 0 6px}
+.sheet .poster-meta .pline{margin:3px 0}
+.sheet .poster-meta .pline.cont{padding-left:3.4em}
+.sheet .poster-meta b{display:inline-block;min-width:3.2em}
+.sheet .poster-section{font-weight:700;font-size:clamp(20px,3.2vw,24px);border-top:2px solid #111;padding-top:10px;margin:14px 0 12px;font-family:Arial,Helvetica,"PingFang TC",sans-serif}
+.activity-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.activity-grid.four{grid-template-rows:repeat(2,auto);grid-auto-flow:column}
+.activity-box{border:2px solid #111;border-radius:20px 24px 18px 26px/24px 18px 26px 20px;padding:14px 10px 12px;text-align:center;min-width:0}
+.activity-box .pline{text-align:center;margin:2px 0}
+.activity-box .activity-name{font-weight:700;font-size:clamp(18px,3vw,23px)}
+.activity-box .activity-place{font-size:clamp(16px,2.7vw,20px)}
+.activity-pic{font-size:clamp(44px,8vw,64px);line-height:1.25;filter:grayscale(1) contrast(1.15);margin-top:6px}
+.sheet .poster-foot{text-align:center;font-weight:700;margin-top:16px}
+.sheet .poster-rows .pline{border-bottom:1px solid #bbb;padding:7px 2px}
+.sheet .poster .passage-pic{border:2px solid #111;border-radius:0;background:#fff;margin:0 0 14px;padding:12px;justify-content:center;text-align:center;flex-direction:column;gap:6px}
+.sheet .passage-pic .pic-scene{filter:grayscale(1) contrast(1.15);font-size:clamp(44px,8vw,62px);white-space:normal}
+.sheet .passage-pic .pic-cap{color:#111;font-family:Georgia,"Times New Roman","PingFang TC",serif;font-size:16px;font-weight:400}
+.sheet .passage-pic .pic-cap small{color:#333;font-size:15px;font-weight:400}
+/* Passage box with right-hand line numbers */
+.passage-wrap{display:grid;grid-template-columns:minmax(0,1fr) 28px;gap:4px;margin:6px 0 18px}
+.sheet .passage-box{border:2px solid #111;background:#fff;padding:clamp(14px,3.4vw,26px) clamp(12px,3.4vw,28px);font-size:clamp(19px,3vw,23px);line-height:1.8;min-width:0}
+.sheet .passage-box .passage-pic{float:right;width:min(210px,46%);margin:0 0 10px 16px;padding:10px 8px;background:#fff;border:2px solid #111;border-radius:0;flex-direction:column;gap:6px;text-align:center;justify-content:center}
+.sheet .passage-box .passage-pic .pic-scene{font-size:clamp(38px,7vw,54px)}
+.sheet .exam-para{margin:0 0 14px;text-indent:2em}
+.sheet .exam-para.no-indent{text-indent:0}
+.sheet .exam-para.signoff{text-align:right;text-indent:0;margin-bottom:0;line-height:1.6}
+.line-numbers{position:relative;font-size:16px;color:#111}
+.line-numbers span{position:absolute;right:0;transform:translateY(-50%)}
+.line-numbers span:first-child{transform:none;top:0}
+.sheet .ev-span{border-radius:2px;padding:0 1px}
+.sheet .ev-span.evidence,.sheet .pline.evidence{background:#b2f2bb;outline:2.5px solid #2b8a3e}
+.sheet .reading{background:#fff3bf;outline:3px solid #e6b800;border-radius:4px}
+/* Help buttons inside the paper stay monochrome; main tools are above the paper */
+.sheet .zhbtn{background:#fff;border:1.5px solid #111;color:#111;border-radius:999px;font-family:"PingFang TC","Microsoft JhengHei",sans-serif;font-weight:700}
+.sheet .zhbtn.on{background:#111;color:#fff}
+.sheet .passage-box .zhbtn,.sheet .poster .zhbtn{font-size:15px;padding:0;width:30px;height:30px;min-height:30px;border-radius:50%;margin:0 2px;vertical-align:middle;white-space:nowrap;line-height:1}
+.sheet .zh-under{color:#111;background:#f1f1f1;border-radius:4px;font-family:"PingFang TC","Microsoft JhengHei",sans-serif;font-size:18px;line-height:1.55;padding:6px 10px;margin:4px 0 8px;text-indent:0;text-align:left}
+.sheet .poster .zh-under{font-size:17px}
+.sheet .readq{background:#fff;border:1.5px solid #111;color:#111;border-radius:999px;padding:8px 14px;font-size:16px;font-weight:700;min-height:44px;font-family:"PingFang TC","Microsoft JhengHei",sans-serif}
+.sheet .eq-head .zhbtn{font-size:16px;padding:8px 14px;min-height:44px}
+/* Questions */
+.sheet .choose-line{font-weight:700;font-size:clamp(19px,3vw,23px);margin:18px 0 4px}
+.sheet .choose-line-zh{font-size:16px;margin:0 0 8px;font-family:"PingFang TC","Microsoft JhengHei",sans-serif}
+.sheet .eq{border-top:0;margin:24px 0;padding:0}
+.sheet .qtype{background:#fff;border:1.5px solid #111;color:#111;border-radius:3px;padding:2px 9px;font-size:14px;font-weight:700;font-family:"PingFang TC","Microsoft JhengHei",sans-serif;margin:0 0 4px 2.2em}
+.sheet .eq-head{align-items:flex-start}
+.sheet .eq .qtext{font-size:clamp(20px,3.2vw,24px);font-weight:400;line-height:1.55;padding-left:2em;text-indent:-2em;margin:0}
+.sheet .eq .qtext .qnum{font-weight:700}
+.exam-blank{display:inline-block;min-width:104px;border-bottom:2px solid #111;height:.9em;vertical-align:baseline;margin:0 3px}
+.exam-indent{display:inline-block;width:1.7em}
+.sheet .exam-q-zh{margin:6px 0 4px 2em;background:#f1f1f1}
+.sheet .eopts{display:grid;grid-template-columns:1fr 1fr;gap:8px 26px;margin:12px 0 0 2em}
+.sheet .eopts.one{grid-template-columns:1fr}
+.sheet .eoptrow{display:flex;gap:6px;align-items:center;min-width:0}
+.sheet .eopt{flex:1;min-width:0;display:flex;flex-wrap:nowrap;gap:10px;align-items:center;text-align:left;background:#fff;border:2px solid transparent;border-radius:6px;padding:9px 8px;font-size:clamp(19px,3vw,22px);line-height:1.45;min-height:52px;font-family:inherit;color:#111}
+.sheet .eopt .radio{flex:0 0 19px;width:19px;height:19px;border:2px solid #111;border-radius:50%;display:block;background:#fff}
+.sheet .eopt .eopt-letter{flex:0 0 auto;font-weight:400}
+.sheet .eopt-main{flex:1 1 auto;min-width:0}
+.sheet .eopt.sel{border-color:transparent;background:#f4f4f4}
+.sheet .eopt.sel .radio{background:#111}
+.sheet .eopt.correct{background:#e3f6e8;border-color:#2b8a3e}
+.sheet .eopt.correct .radio{background:#2b8a3e;border-color:#2b8a3e}
+.sheet .eopt.wrong{background:#fdecec;border-color:#c92a2a}
+.sheet .eopt.wrong .radio{background:#c92a2a;border-color:#c92a2a}
+.sheet .eopt .opt-zh{color:#111;background:#f1f1f1;border-radius:4px;padding:3px 8px;font-size:17px}
+.sheet .eopt-say,.sheet .eopt-zhbtn{flex:0 0 42px;width:42px;height:42px;min-height:42px;border-radius:50%;background:#fff;border:1.5px solid #111;color:#111;font-size:19px;line-height:1;padding:0;font-family:"PingFang TC","Microsoft JhengHei",sans-serif}
+.sheet .eopt-zhbtn.on{background:#111;color:#fff}
+/* Picture choices: four square frames, circle + letter below (as in the paper) */
+.sheet .eopts.pic-opts{grid-template-columns:1fr 1fr;gap:18px 26px;margin-left:2em}
+.sheet .eopts.pic-opts .eoptrow{align-items:flex-start}
+.sheet .eopts.pic-opts .eopt{flex-direction:column;align-items:stretch;gap:8px;padding:6px}
+.pic-frame{border:2px solid #111;background:#fff;min-height:clamp(118px,26vw,176px);display:flex;align-items:center;justify-content:center;padding:12px 8px}
+.pic-frame .pic-emo{font-size:clamp(58px,13vw,92px);line-height:1.15;filter:grayscale(1) contrast(1.15);text-align:center}
+.pic-frame .pic-emo.pic-big{font-size:clamp(72px,16vw,112px)}
+.pic-frame .pic-emo.pic-small{font-size:clamp(42px,9vw,64px)}
+.pic-under{display:flex;gap:9px;align-items:center;justify-content:center;font-size:20px;text-align:center;flex-wrap:wrap}
+.sheet .eopts.pic-opts .eopt-main{flex:0 1 auto;font-size:18px}
+.sheet .wordpic{background:transparent;border-bottom:2.5px dotted #111;border-radius:0;padding:0 2px;font-weight:inherit}
+.sheet .wordpic .wp-emo{filter:grayscale(1) contrast(1.15)}
+.wordpics-off .sheet .wordpic{border-bottom-color:transparent}
+.exam-end{text-align:center;font-size:17px;letter-spacing:1.5px;margin:30px 0 2px}
+.exam-footer{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;margin-top:14px;color:#111;font-size:14px}
+.exam-footer .exam-code{justify-self:start;white-space:nowrap}
+.exam-footer .exam-page{justify-self:center;font-size:17px}
+.go-next{justify-self:end;display:inline-flex;align-items:center;gap:7px;border:1.5px solid #111;background:#fff;padding:5px 9px 5px 12px;font-size:14px;white-space:nowrap;position:relative}
+.go-next::after{content:"";border-left:13px solid #111;border-top:8px solid transparent;border-bottom:8px solid transparent;margin-right:-2px}
+.sheet .explain-panel.exam-explain{background:#fff;border:2px solid #111;border-radius:0;margin:12px 0 0 2em}
+.sheet .explain-title{color:#111}
+.sheet .listen-again{background:#111;border-radius:6px;box-shadow:none}
+.sheet .reviewbtn{background:#fff;border:1.5px solid #111;color:#111;border-radius:999px;margin-left:2em}
+@media(max-width:640px){
+ .exam-paper-wrap{padding-left:24px}
+ .exam-margin-note{font-size:11px;left:0}
+ .sheet .eopts{margin-left:.4em;gap:6px 12px}
+ .sheet .eopts.pic-opts{margin-left:.4em;gap:14px 12px}
+ .sheet .eq .qtext{padding-left:1.7em;text-indent:-1.7em}
+ .sheet .exam-q-zh,.sheet .explain-panel.exam-explain{margin-left:.4em}
+ .sheet .reviewbtn{margin-left:.4em}
+ .sheet .qtype{margin-left:1.9em}
+ .exam-blank{min-width:76px}
+ .sheet .passage-box .passage-pic{float:none;width:auto;margin:0 0 14px}
+ .activity-grid{gap:10px}
+ .exam-footer{grid-template-columns:1fr auto}
+ .go-next{grid-column:1/-1;justify-self:end}
+ .sheet .eopt-say,.sheet .eopt-zhbtn{flex-basis:38px;width:38px;height:38px;min-height:38px;font-size:17px}
+ .sheet .eoptrow{flex-wrap:wrap}
+ .sheet .eopt{flex:1 1 100%}
+ .sheet .eopt-say{margin-left:auto}
+ .sheet .eq-head .readq,.sheet .eq-head .zhbtn{flex:1 1 140px;font-size:15px;padding:8px 8px}
+ .exam-margin-note{top:300px}
+}
+@media print{
+ .top,.playhead,.modebar,.exam-tools,.examfoot,#scorebar{display:none!important}
+ body{background:#fff}
+ .wrap{padding:0}
+}
+
+
+/* Cloze: type one word */
+.cloze-type-form{margin-top:18px}
+.cloze-type-label{display:block;font-size:22px;font-weight:900;margin-bottom:10px;line-height:1.4}
+.cloze-type-row{display:flex;gap:12px;flex-wrap:wrap}
+.cloze-input{flex:1 1 200px;min-width:0;font:inherit;font-size:32px;font-weight:900;color:var(--ink);text-align:center;padding:14px 16px;border:4px dashed var(--green);border-radius:18px;background:#e6fcf5;min-height:76px}
+.cloze-input:focus{outline:4px solid var(--yellow);border-style:solid;background:#fff}
+.cloze-input.correct{border-style:solid;background:#d3f9d8;color:#0b5d33}
+.cloze-input.wrong{border-color:var(--red);background:#ffe3e3}
+.cloze-check{flex:1 1 180px;background:var(--green);color:#fff;border-radius:999px;padding:16px 22px;font-size:26px;font-weight:900;box-shadow:0 5px 0 #157347;min-height:76px}
+.cloze-check:active{transform:translateY(3px);box-shadow:none}
+.cloze-check:disabled{opacity:.55;box-shadow:none}
+.cloze-type-note{font-size:19px;font-weight:800;color:var(--muted);line-height:1.55;margin:12px 0 0}
+
 </style>
 </head>
 <body>
@@ -1142,9 +1294,10 @@ function explanationFor(q,exam,chosen,attempt){
  }
  /* Long / cloze: why wrong + how to answer, step by step. */
  var cloze=isClozeQ(q),reveal=!!exam||(attempt||0)>=2;
- var chosenOk=chosen!=null&&q.options&&q.options[chosen]!=null;
- var chosenEn=chosenOk?q.options[chosen]:'';
- var chosenZh=chosenOk?((q.options_zh&&q.options_zh[chosen])||chosenEn):'';
+ var typedCloze=q.type==='cloze'&&typeof chosen==='string'&&chosen!=='';
+ var chosenOk=typedCloze||(chosen!=null&&q.options&&q.options[chosen]!=null);
+ var chosenEn=typedCloze?chosen:(chosenOk?q.options[chosen]:'');
+ var chosenZh=typedCloze?chosen:(chosenOk?((q.options_zh&&q.options_zh[chosen])||chosenEn):'');
  var correctEn=q.options[q.answer];
  var correctZh=(q.options_zh&&q.options_zh[q.answer])||correctEn;
  var keywords=questionKeywords(q).join(', ');
@@ -1152,8 +1305,8 @@ function explanationFor(q,exam,chosen,attempt){
  var overlap=chosenOk&&explainWords(chosenEn).some(function(w){return evWords[w.toLowerCase()];});
  var zh=[],en=[];
  if(chosenOk){
-  zh.push('你選了「'+chosenZh+'」。');
-  en.push('You chose “'+chosenEn+'”.');
+  zh.push(typedCloze?'你打了「'+chosenZh+'」。':'你選了「'+chosenZh+'」。');
+  en.push(typedCloze?'You typed “'+chosenEn+'”.':'You chose “'+chosenEn+'”.');
  }else if(exam){
   zh.push('你未回答這一題。');
   en.push('You did not answer this question.');
@@ -1198,18 +1351,21 @@ function explanationFor(q,exam,chosen,attempt){
  }
  zh.push('2. 在文章找有關的證據句。');
  en.push('2. Find the evidence sentence in the text.');
- if(cloze){
+ if(typedCloze){
+  zh.push('3. 把你打的字放進空格，讀完整句。');
+  en.push('3. Put the word you typed in the blank and read the whole sentence.');
+ }else if(cloze){
   zh.push('3. 把選項放進空格，讀完整句。');
   en.push('3. Put each option in the blank and read the whole sentence.');
  }else{
   zh.push('3. 把每個選項和證據句的意思配對。');
   en.push('3. Match each option with the meaning of the evidence sentence.');
  }
- zh.push('4. 選意思最配合的一個。');
- en.push('4. Choose the option that matches best.');
+ zh.push(typedCloze?'4. 打意思最配合的一個字。':'4. 選意思最配合的一個。');
+ en.push(typedCloze?'4. Type the one word that matches best.':'4. Choose the option that matches best.');
  if(!exam){
-  zh.push(reveal?'現在按正確答案。':'再試一次。');
-  en.push(reveal?'Now tap the correct answer.':'Try again.');
+  zh.push(reveal?(typedCloze?'現在打正確答案。':'現在按正確答案。'):'再試一次。');
+  en.push(reveal?(typedCloze?'Now type the correct answer.':'Now tap the correct answer.'):'Try again.');
  }
  return {zh:zh.join('\n'),en:en.join('\n')};
 }
@@ -1309,6 +1465,7 @@ function completedCount(){
    texts, and for every picture question (needs_picture): each option
    A-D gets its own picture, so no option is singled out. */
 var PIC_PHRASES=[
+ [/paper cutting/i,'✂️'],[/rope skipping/i,'🪢'],[/fan dance/i,'🪭'],[/food model/i,'🍣'],
  [/long hair/i,'👩‍🦰'],[/short hair/i,'👩'],[/red clothes/i,'🔴👕'],
  [/book cover/i,'📕'],[/contents page|contents/i,'📑'],[/postcard/i,'✉️🌴'],
  [/marine park/i,'🌊🐬'],[/seashell/i,'🐚'],[/fan-shaped/i,'🪭🐚'],
@@ -1412,6 +1569,7 @@ var PIC_WORDS={
 function picStem(w){
  w=String(w||'').toLowerCase().replace(/’/g,"'");
  if(/ies$/.test(w)&&w.length>4)return w.slice(0,-3)+'y';
+ if(/oes$/.test(w)&&w.length>5)return w.slice(0,-2);
  if(/(ches|shes|sses|xes|zes)$/.test(w))return w.slice(0,-2);
  if(/ing$/.test(w)&&w.length>5){var b=w.slice(0,-3);if(/(.)\1$/.test(b))b=b.slice(0,-1);return b;}
  if(/ed$/.test(w)&&w.length>4)return w.slice(0,-2);
@@ -1534,9 +1692,9 @@ function modeBarHTML(compact){
   +card('support','','🌈✅ 選擇題＋長問題','MCQ &amp; Long Questions · 支援模式 Support',
     c.texts+' 篇文章 texts · '+c.questions+' 題 questions<br>📏 '+c.long+' 題長問題 long · 🖼️ '+c.pic+' 題圖畫題 picture questions<br>朗讀、翻譯和圖畫提示 Read-aloud, translation and picture hints')
   +card('exam','','📝 考試模式','Exam Mode · 選擇題＋長問題 MCQ &amp; Long',
-    c.texts+' 篇文章 texts · '+c.questions+' 題 questions<br>試卷排版，附圖畫 Exam paper layout, with pictures')
+    c.texts+' 篇文章 texts · '+c.questions+' 題 questions<br>真試卷格式：白紙黑字、圓圈選項、黑白圖畫 Real paper format: black on white, circle options, black-and-white pictures')
   +card('cloze','cloze-card','🧩 填充（額外練習）','Cloze · Extra practice',
-    c.clozeTexts+' 篇填充 cloze texts · '+c.clozeBlanks+' 個空格 blanks<br>每格只填一個字 One word for each blank<br>不會取代選擇題 Does not replace MCQ')
+    c.clozeTexts+' 篇填充 cloze texts · '+c.clozeBlanks+' 個空格 blanks<br>自己打字，每格只打一個字 Type one word for each blank<br>不會取代選擇題 Does not replace MCQ')
   +'</div></section>';
 }
 function textThumbHTML(t){
@@ -1568,7 +1726,7 @@ function showHome(){closeMenu();if(!requireGate())return;stopSpeak();cur=null;pl
   +'<button class="actionbtn teacherbtn" onclick="showTeacherLogin()">👩‍🏫 教師後台<small>Teacher</small></button>'
   +'</div>'
   +modeBarHTML(false)
-  +'<h1>選擇年份 Choose a year 👇</h1><p class="sub">小三英文閱讀 Primary 3 English Reading · '+(S.mode==='cloze'?'🧩 填充 Cloze（額外練習 Extra practice）：每篇文章有 5 個空格，每格只填一個字，答案可以在文章裏找到。選擇題和長問題在上面的 🌈✅ 選擇題＋長問題。Each text has 5 blanks. Fill in one word for each blank. The answer word can be found in the passage. MCQ and long questions are in 🌈✅ MCQ &amp; Long Questions above.':S.mode==='exam'?'📝 考試模式 Exam Mode：選擇題＋長問題，試卷排版，附文章圖畫和圖畫選擇題，提供翻譯和朗讀幫助 MCQ and long questions in exam paper layout, with passage pictures and picture choices, plus translation and read-aloud help':'🌈✅ 選擇題＋長問題 MCQ &amp; Long Questions（支援模式 Support Mode）：附文章圖畫、海報圖畫和圖畫選擇題，提供朗讀和翻譯幫助 With passage pictures, poster pictures and picture choices, plus read-aloud and translation help')+'</p>'
+  +'<h1>選擇年份 Choose a year 👇</h1><p class="sub">小三英文閱讀 Primary 3 English Reading · '+(S.mode==='cloze'?'🧩 填充 Cloze（額外練習 Extra practice）：每篇文章有 5 個空格，自己打字填一個字（大小寫不計），答案可以在文章裏找到。選擇題和長問題在上面的 🌈✅ 選擇題＋長問題。Each text has 5 blanks. Type one word for each blank (capital letters do not matter). The answer word can be found in the passage. MCQ and long questions are in 🌈✅ MCQ &amp; Long Questions above.':S.mode==='exam'?'📝 考試模式 Exam Mode：選擇題＋長問題，真 TSA 試卷格式（白紙黑字、圓圈選項、黑白圖畫），朗讀和翻譯按鈕在試卷上方 MCQ and long questions in a real TSA paper format (black on white, circle options, black-and-white pictures), with read-aloud and translation buttons above the paper':'🌈✅ 選擇題＋長問題 MCQ &amp; Long Questions（支援模式 Support Mode）：附文章圖畫、海報圖畫和圖畫選擇題，提供朗讀和翻譯幫助 With passage pictures, poster pictures and picture choices, plus read-aloud and translation help')+'</p>'
    +'<p class="articles-line">✅ 文章都在遊戲內：共 '+DATA.length+' 年、'+counts.texts+' 篇文章（同一年重複的只顯示一次）。每個年份按鈕下面都寫了該年的篇數。All the texts are still in the game: '+counts.texts+' texts over '+DATA.length+' years (repeated texts in the same year are shown once). Each year button shows how many texts that year has.</p>'
    +'<details class="howto"><summary>🎮 遊戲簡介 How to play <span class="howto-hint">有需要才按展開 Tap only if you need it</span></summary><div class="howto-body"><ol><li>先選擇練習：🌈✅ 選擇題＋長問題、📝 考試模式，或 🧩 填充（額外練習）；然後選擇年份和文章。First choose your practice: 🌈✅ MCQ &amp; Long Questions, 📝 Exam Mode, or 🧩 Cloze (extra practice). Then choose a year and a text.</li><li>閱讀文章，回答問題。文章上面有圖畫，海報和通告有圖畫框，圖畫選擇題的 A、B、C、D 每個選項都有圖。There is a picture above each passage, posters and notices are shown in a picture frame, and every A, B, C and D picture choice has its own picture.每一句、每一題和每個選項旁邊都有 🔊 朗讀和 🌐 翻譯按鈕，只翻譯你需要的地方；也可以按「全部翻譯」。支援模式中，比較深的字旁邊有小圖，按一下生字便可看中文意思和聽讀音；按「🖼️ 生字圖」可以開關圖片。Read the text and answer the questions. Every line, question and option has its own 🔊 Read Aloud and 🌐 Translation button, so you can translate only what you need, or press Show All. In Support Mode, harder words have a small picture beside them: tap the word to see its Chinese meaning and hear it. Press 🖼️ 生字圖 Word Pictures to turn the pictures on or off.</li><li>答對問題，得到星星分數；到 🎁 獎品店 Prize Shop 購買 👾 怪物寵物，餵牠們吃東西便可升級。Earn star points for correct answers, then buy 👾 monster pets in the Prize Shop and feed them to level up.</li><li>到 🌿 大草地 Grassland 看寵物走來走去，選擇食物放在草地上餵牠們，還可以購買滑梯和山洞！Visit the 🌿 Grassland to watch your pets walk around, put food on the grass to feed them, and buy a slide and a cave!</li><li>按 🏆 排名榜 Leaderboard，看看同班和全級同學的成績和怪物寵物。Press 🏆 Leaderboard to see the scores and monster pets of your class and grade.</li></ol><p class="score-line">⭐ 第一次答對得 10 分 Correct first time: 10 points · 看過提示後答對得 5 分 Correct after a hint: 5 points<br>🧩 填充題和 📏 長問題答錯時，會顯示為甚麼錯和怎樣答；按「🔊 聽解釋」才會播出中英文解釋。For 🧩 cloze and 📏 long questions, a wrong answer shows why it is wrong and how to answer. Press 🔊 聽解釋 to hear the explanation in Chinese and English.<br>✍️ Why 問題答對後，要用 It is because 或 It was because 寫原因，寫得正確有獎分 ⭐5。After a correct Why answer, write the reason starting with It is because or It was because to earn a ⭐5 bonus.</p><div class="year-counts"><h3>📚 每年有幾篇文章 How many texts each year</h3><div class="yc-grid">'+yearCountsHTML+'</div><p>以上是遊戲內實際顯示的篇數；同一年在不同試卷重複出現的文章只顯示一次，所以不會重複做。2016、2017 年小三是試行／研究試卷，考評局沒有提供，所以沒有這兩年。These are the texts shown in the game. A text repeated across papers in the same year is shown only once. There are no 2016 or 2017 texts because those were tryout / research papers and were not provided.</p></div></div></details><div class="years">';
  DATA.slice().reverse().forEach(function(d){
@@ -2085,7 +2243,7 @@ function clozeList(year){
 function showClozeYear(y){
  var list=clozeList(y);
  var h='<button class="back" onclick="showHome()">⬅ 年份 Years</button><h1>🧩 '+y+' 年填充 Year '+y+' Cloze（額外練習 Extra practice）</h1>'+modeBarHTML(true)
-  +'<p class="sub">✅ 選擇題和長問題在上面的 🌈✅ 選擇題＋長問題。MCQ and long questions are in 🌈✅ MCQ &amp; Long Questions above.<br>選擇一篇文章 Choose a cloze text · 共 '+list.length+' 篇 '+list.length+' texts（重複文章只顯示一次 Repeated texts are shown once）<br>每篇 5 個空格，每格只填一個字，答案可以在文章裏找到。5 blanks in each text. Fill in one word for each blank. The answer word can be found in the passage.</p><div class="texts">';
+  +'<p class="sub">✅ 選擇題和長問題在上面的 🌈✅ 選擇題＋長問題。MCQ and long questions are in 🌈✅ MCQ &amp; Long Questions above.<br>選擇一篇文章 Choose a cloze text · 共 '+list.length+' 篇 '+list.length+' texts（重複文章只顯示一次 Repeated texts are shown once）<br>每篇 5 個空格，自己打字填一個字（大小寫不計），答案可以在文章裏找到。5 blanks in each text. Type one word for each blank (capital letters do not matter). The answer word can be found in the passage.</p><div class="texts">';
  list.forEach(function(item,ci){
   var pr=S.progress[item.key];
   var st=pr?('★★★'.slice(0,pr.stars)+'☆☆☆'.slice(0,3-pr.stars)):'☆☆☆';
@@ -2099,7 +2257,7 @@ function openCloze(y,ci){
  var item=clozeList(y)[ci];if(!item)return;
  cur={year:y,ui:ci,paper:item.paper,cloze:item.cloze,
   text:{title:item.displayTitle,
-   intro:'🧩 填充練習 Cloze Practice：按一個空格，再選一個字填入。答案可以在文章裏找到。Tap a blank, then choose one word. The answer word can be found in the passage.',
+   intro:'🧩 填充練習 Cloze Practice：按一個空格，自己打字填一個字，再按「檢查」。大小寫不計，答案可以在文章裏找到。Tap a blank, type one word, then press Check. Capital letters do not matter. The answer word can be found in the passage.',
    lines:item.cloze.passage_lines,questions:[]},
   sources:item.sources,key:item.key,
   displayTitle:'P3 Cloze '+item.displayTitle,isCloze:true};
@@ -2138,7 +2296,7 @@ function startCloze(){
  wordPictures=true;
  play={qi:0,hint:false,earned:0,firstTry:0,answered:false,allZh:false,readToken:0,
   wrongAttempts:0,lastWrong:null,cloze:true,filled:{},
-  blankState:cur.cloze.blanks.map(function(){return {hint:false,attempts:0,lastWrong:null,wrong:[]};})};
+  blankState:cur.cloze.blanks.map(function(){return {hint:false,attempts:0,lastWrongText:null,wrong:[]};})};
  var h=playHead()+'<div class="cols"><section class="card"><p class="intro">'+esc(t.intro)+'</p>'+passagePicHTML(t);
  h+='<div class="tools"><button class="tool" onclick="readAll()">🔊 朗讀全文 Read all</button><button class="tool orange" onclick="supportStopRead()">⏹ 停止 Stop</button><button class="tool green zh-all-btn" aria-pressed="false" onclick="toggleAllZh()">🌐 全部翻譯 Show All</button>'+wordPicToggleHTML()+'</div><div id="lines">';
  t.lines.forEach(function(l,i){
@@ -2160,68 +2318,88 @@ function selectBlank(i){
  if(!play||!play.cloze)return;
  supportStopRead();
  play.qi=i;
- renderClozeQ();
+ renderClozeQ(true);
  document.getElementById('qcard').scrollIntoView({block:'nearest',behavior:'smooth'});
 }
-function renderClozeQ(){
+function renderClozeQ(focusInput){
  var blank=cur.cloze.blanks[play.qi],q=clozeQuestion(play.qi),st=play.blankState[play.qi];
- play.hint=st.hint;play.wrongAttempts=st.attempts;play.lastWrong=st.lastWrong;
+ play.hint=st.hint;play.wrongAttempts=st.attempts;play.lastWrong=st.lastWrongText||null;
  play.answered=!!play.filled[play.qi];
  document.querySelectorAll('.line.evidence').forEach(function(el){el.classList.remove('evidence');});
  var h='<div class="qprog">空格 Blank '+(play.qi+1)+' / '+cur.cloze.blanks.length+'</div><div class="dots">';
  cur.cloze.blanks.forEach(function(_,i){h+='<span class="dot '+(play.filled[i]?'done':i===play.qi?'now':'')+'"></span>';});
- h+='</div><span class="qtype cloze">🧩 填充題 Cloze · 只填一個字 One word only</span>'
-  +'<div class="qtext">'+esc(q.q)+'</div>'
+ h+='</div><span class="qtype cloze">🧩 填充題 Cloze · 自己打一個字 Type one word</span>'
+  +'<div class="qtext">'+esc(q.q).replace(/____ \(\d+\)/g,'________')+'</div>'
   +'<p class="qzh zhitem" id="cqzh" style="display:'+(play.allZh?'block':'none')+'">'+esc(q.q_zh)+'</p>'
-  +'<p style="font-size:21px;font-weight:800;line-height:1.55">在文章裏找答案字，選一個字填入空格 ('+blank.n+')。<br><span lang="en">Find the answer word in the passage. Choose one word for blank ('+blank.n+').</span></p>'
+  +'<p style="font-size:21px;font-weight:800;line-height:1.55">在文章裏找答案字，自己打字填入空格 ('+blank.n+')，再按「檢查」。<br><span lang="en">Find the answer word in the passage. Type one word for blank ('+blank.n+'), then press Check.</span></p>'
   +'<div class="qtools"><button class="tool" onclick="readClozeSentence()">🔊 讀這一句 Read this sentence</button>'
   +'<button class="zhbtn'+(play.allZh?' on':'')+'" data-zh="cqzh" aria-pressed="'+(play.allZh?'true':'false')+'" onclick="toggleZhItem(this)">🌐 翻譯這一句 Translate this sentence</button></div>'
-  +'<div class="opts">';
- q.options.forEach(function(o,i){
-  var oz=(q.options_zh&&q.options_zh[i])||'';
-  var cls='opt'+(play.filled[play.qi]&&i===q.answer?' correct':'')+(st.wrong.indexOf(i)>=0?' wrong':'');
-  var dis=(play.filled[play.qi]||st.wrong.indexOf(i)>=0)?' disabled':'';
-  h+='<div class="optrow"><button class="'+cls+'" id="copt'+i+'" onclick="answerCloze('+i+')"'+dis+'><span class="letter">'+'ABCD'[i]+'</span>'+optionPicHTML(o,false,false)+'<span class="opt-main">'+esc(o)+(oz?'<span class="opt-zh zhitem" id="cozh'+i+'" style="display:'+(play.allZh?'block':'none')+'">'+esc(oz)+'</span>':'')+'</span></button>'
-   +'<button class="opt-say" aria-label="朗讀選項 '+'ABCD'[i]+' Read option '+'ABCD'[i]+'" title="朗讀選項 '+'ABCD'[i]+' Read option '+'ABCD'[i]+'" onclick="readClozeOption('+i+')">🔊</button>'
-   +(oz?'<button class="zhbtn opt-zhbtn'+(play.allZh?' on':'')+'" data-zh="cozh'+i+'" aria-pressed="'+(play.allZh?'true':'false')+'" aria-label="翻譯選項 '+'ABCD'[i]+' Translation for option '+'ABCD'[i]+'" title="翻譯選項 '+'ABCD'[i]+' Translation for option '+'ABCD'[i]+'" onclick="toggleZhItem(this)">🌐</button>':'')
-   +'</div>';
- });
+  +'<form class="cloze-type-form" onsubmit="return checkCloze(event)">'
+  +'<label class="cloze-type-label" for="clozeInput">✍️ 打一個英文字 Type one English word</label>'
+  +'<div class="cloze-type-row"><input class="cloze-input'+(play.filled[play.qi]?' correct':'')+'" id="clozeInput" type="text" lang="en" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="one word" value="'+(play.filled[play.qi]?esc(play.filled[play.qi]):'')+'"'+(play.filled[play.qi]?' disabled':'')+' aria-label="空格 '+blank.n+' 的答案 Answer for blank '+blank.n+'">'
+  +'<button type="submit" class="cloze-check" id="clozeCheckBtn"'+(play.filled[play.qi]?' disabled':'')+'>✔ 檢查 Check</button></div>'
+  +'<p class="cloze-type-note">大小寫不計，例如 Christmas 和 christmas 都可以。Capital letters do not matter: Christmas and christmas are both OK.</p></form>';
  var allFilled=cur.cloze.blanks.every(function(_,i){return play.filled[i];});
- h+='</div><div class="feedback" id="fb"></div>'
+ h+='<div class="feedback" id="fb"></div>'
   +'<button class="next'+(play.filled[play.qi]?' show':'')+'" id="nextBtn" onclick="nextCloze()">'+(allFilled?'完成 Finish 🎉':'下一個空格 Next blank ➡')+'</button>';
  document.getElementById('qcard').innerHTML=h;
  if(play.filled[play.qi]){
   var fb=document.getElementById('fb');
   fb.className='feedback show good';
   fb.innerHTML='🎉 這個空格填對了！This blank is correct: <b>'+esc(play.filled[play.qi])+'</b>';
+ }else if(st.attempts>0&&st.lastWrongText){
+  showClozeWrong(q,st,false);
  }
  syncZhBtns();syncBlankButtons();
+ if(focusInput&&!play.filled[play.qi]){
+  var input=document.getElementById('clozeInput');
+  if(input)input.focus();
+ }
 }
 function readClozeSentence(){
  supportStopRead();var token=play.readToken,q=clozeQuestion(play.qi);
  speak(q.q,function(){});
 }
-function readClozeOption(i){
- supportStopRead();var token=play.readToken,q=clozeQuestion(play.qi);
- var el=document.getElementById('copt'+i);if(el)el.classList.add('reading');
- speak('ABCD'[i]+'. '+q.options[i],function(){
-  if(play&&play.readToken===token&&el)el.classList.remove('reading');
+function showClozeWrong(q,st,scroll){
+ document.querySelectorAll('.line.evidence').forEach(function(el){el.classList.remove('evidence');});
+ var first=null;
+ q.evidence.forEach(function(li){
+  var el=document.getElementById('line'+li);
+  if(el){el.classList.add('evidence');if(!first)first=el;}
  });
+ var fb=document.getElementById('fb');
+ fb.className='feedback show hint';
+ fb.innerHTML='<div style="margin-bottom:10px">✘ 不對，再試一次。Not correct. Try again.'
+  +(st.attempts>=2?'<br>正確答案是 The correct answer is: <b>'+esc(q.options[q.answer])+'</b>':'')
+  +'<br>👀 綠色的是原文出處。The green sentence is where the answer comes from.</div>'
+  +explanationHTML(q,'listenExplain(this)',false,st.lastWrongText,st.attempts);
+ if(scroll)fb.scrollIntoView({block:'center',behavior:'smooth'});
 }
-function answerCloze(i){
- if(play.answered)return;
+function checkCloze(event){
+ if(event)event.preventDefault();
+ if(!play||!play.cloze||play.answered)return false;
  supportStopRead();
- var q=clozeQuestion(play.qi),st=play.blankState[play.qi],fb=document.getElementById('fb');
- if(i===q.answer){
+ var input=document.getElementById('clozeInput'),fb=document.getElementById('fb');
+ var typed=input.value.trim().replace(/[.!?,;:]+$/,'').trim();
+ if(!typed||/\s/.test(typed)||!/^[A-Za-z][A-Za-z'-]*$/.test(typed)){
+  fb.className='feedback show hint';
+  fb.innerHTML='✍️ 請打一個英文字。Please type one English word.';
+  input.focus();input.select();
+  return false;
+ }
+ var q=clozeQuestion(play.qi),st=play.blankState[play.qi];
+ var answer=q.options[q.answer];
+ if(typed.toLowerCase()===answer.toLowerCase()){
   play.answered=true;
   var pts=st.hint?5:10;
   if(!st.hint)play.firstTry++;
   play.earned+=pts;S.points+=pts;save();confetti();
-  play.filled[play.qi]=q.options[i];
-  document.getElementById('copt'+i).classList.add('correct');
-  q.options.forEach(function(_,j){document.getElementById('copt'+j).disabled=true;});
+  play.filled[play.qi]=answer;
+  input.value=answer;input.disabled=true;input.classList.remove('wrong');input.classList.add('correct');
+  document.getElementById('clozeCheckBtn').disabled=true;
+  document.querySelectorAll('.line.evidence').forEach(function(el){el.classList.remove('evidence');});
   fb.className='feedback show good';
-  fb.innerHTML='🎉 答對了！Correct! +⭐'+pts+'<br>答案字「'+esc(q.options[i])+'」可以在文章裏找到。The answer word “'+esc(q.options[i])+'” can be found in the passage.';
+  fb.innerHTML='🎉 答對了！Correct! +⭐'+pts+'<br>答案字「'+esc(answer)+'」可以在文章裏找到。The answer word “'+esc(answer)+'” can be found in the passage.';
   var allFilled=cur.cloze.blanks.every(function(_,j){return play.filled[j];});
   var nextBtn=document.getElementById('nextBtn');
   nextBtn.textContent=allFilled?'完成 Finish 🎉':'下一個空格 Next blank ➡';
@@ -2229,27 +2407,21 @@ function answerCloze(i){
   syncBlankButtons();
   speak('Correct! Well done!');
  }else{
-  st.hint=true;st.attempts++;st.lastWrong=i;
-  if(st.wrong.indexOf(i)<0)st.wrong.push(i);
-  play.hint=true;play.wrongAttempts=st.attempts;play.lastWrong=i;
-  var b=document.getElementById('copt'+i);b.classList.add('wrong');b.disabled=true;
-  document.querySelectorAll('.line.evidence').forEach(function(el){el.classList.remove('evidence');});
-  var first=null;
-  q.evidence.forEach(function(li){
-   var el=document.getElementById('line'+li);
-   if(el){el.classList.add('evidence');if(!first)first=el;}
-  });
-  fb.className='feedback show hint';
-  fb.innerHTML=explanationHTML(q,'listenExplain(this)',false,i,st.attempts);
-  fb.scrollIntoView({block:'center',behavior:'smooth'});
+  st.hint=true;st.attempts++;st.lastWrongText=typed;
+  if(st.wrong.indexOf(typed.toLowerCase())<0)st.wrong.push(typed.toLowerCase());
+  play.hint=true;play.wrongAttempts=st.attempts;play.lastWrong=typed;
+  input.classList.add('wrong');
+  showClozeWrong(q,st,true);
+  input.focus();input.select();
  }
+ return false;
 }
 function nextCloze(){
  supportStopRead();
  var total=cur.cloze.blanks.length;
  for(var step=1;step<=total;step++){
   var i=(play.qi+step)%total;
-  if(!play.filled[i]){play.qi=i;renderClozeQ();
+  if(!play.filled[i]){play.qi=i;renderClozeQ(true);
    document.getElementById('qcard').scrollIntoView({block:'start',behavior:'smooth'});return;}
  }
  finishCloze();
@@ -2273,24 +2445,159 @@ function finishCloze(){
 }
 /* ---------- EXAM MODE ---------- */
 function isPoster(t){return /poster|notice|menu|timetable|table|card|sign|list|advertisement|book cover|postcard|invitation|leaflet|brochure|contents|coupon|reply slip|photo/i.test((t.intro||'')+' '+(t.title||''));}
+function examPartLabel(t){
+ var m=String(t.intro||'').match(/^\s*Part\s*([0-9]+[A-Z]?)\s*[:.]/i);
+ return m?m[1].toUpperCase():String(t.part);
+}
+function examIntroHTML(t){
+ var intro=String(t.intro||'').replace(/^\s*Part\s*[0-9]+[A-Z]?\s*[:.]\s*/i,'');
+ var parts=intro.match(/[^.!?]+[.!?]+["”']?/g)||[intro];
+ parts=parts.map(function(x){return x.trim();}).filter(Boolean);
+ var last=parts.length?parts[parts.length-1]:'';
+ var instruction=/^(Read|Look|Choose|Tick|Answer|Listen)\b/i.test(last)?last:'';
+ var scenario=instruction?parts.slice(0,-1).join(' '):parts.join(' ');
+ var h='';
+ if(scenario)h+='<p class="part-scenario">'+esc(scenario)+'</p>';
+ if(instruction)h+='<p class="part-instruction">'+esc(instruction)+'</p>';
+ else if(scenario)h+='<div style="height:10px"></div>';
+ return h;
+}
+function examBlankHTML(text){
+ return esc(text).replace(/_{2,}/g,'<span class="exam-blank" role="img" aria-label="空格 blank"></span>')
+  .replace(/\s+(?=[1-4]\))/g,'<br><span class="exam-indent"></span>');
+}
+function examZhBtn(id,label){
+ return ' <button class="zhbtn" data-zh="'+id+'" aria-pressed="false" aria-label="'+label+'" title="'+label+'" onclick="toggleZhItem(this)">🌐</button>';
+}
+function examPosterLine(t,i,cls){
+ var l=t.lines[i];
+ return '<div class="pline '+(cls||'')+'" id="eline'+i+'">'+decorateWords(l.en,i)+examZhBtn('ezh'+i,'翻譯這一句 Translation for this line')
+  +'<div class="zh-under zhitem" id="ezh'+i+'" style="display:none">'+esc(l.zh)+'</div></div>';
+}
+function examPosterHTML(t){
+ var lines=t.lines,section=-1,i;
+ for(i=0;i<lines.length;i++){if(/^(Activities|Shows|Events|Programmes|Programs)\s*:$/i.test(lines[i].en.trim())){section=i;break;}}
+ var h='<div class="poster"><div class="poster-inner">';
+ if(section>=0){
+  /* Card / poster with an activities (or shows) grid, as in the paper */
+  h+='<div class="poster-banner">'+examPosterLine(t,0)+(lines[1]?examPosterLine(t,1):'')+'</div>';
+  h+='<div class="poster-meta">';
+  for(i=2;i<section;i++){
+   var en=lines[i].en,colon=en.indexOf(':');
+   if(colon>0&&colon<14){
+    h+='<div class="pline" id="eline'+i+'"><b>'+esc(en.slice(0,colon+1))+'</b> '+decorateWords(en.slice(colon+1).trim(),i)
+     +examZhBtn('ezh'+i,'翻譯這一句 Translation for this line')
+     +'<div class="zh-under zhitem" id="ezh'+i+'" style="display:none">'+esc(lines[i].zh)+'</div></div>';
+   }else h+=examPosterLine(t,i,'cont');
+  }
+  var boxCount=0;for(var bi=section+1;bi<lines.length;bi++){if(/^Place\s*:/i.test(lines[bi].en))continue;if(/^(Get|Come|Join|Please|Free)\b/i.test(lines[bi].en)&&bi>section+1)break;boxCount++;}
+  h+='</div><div class="poster-section">'+esc(lines[section].en)+'</div><div class="activity-grid'+(boxCount===4?' four':'')+'">';
+  i=section+1;
+  while(i<lines.length){
+   if(/^Place\s*:/i.test(lines[i].en)){i++;continue;}
+   if(/^(Get|Come|Join|Please|Free)\b/i.test(lines[i].en)&&i>section+1)break;
+   var name=lines[i].en,place=(i+1<lines.length&&/^Place\s*:/i.test(lines[i+1].en))?i+1:-1;
+   var em=picEmojis(name,2);if(!em.length)em=['🖼️'];
+   h+='<div class="activity-box">'+examPosterLine(t,i,'activity-name')
+    +(place>=0?examPosterLine(t,place,'activity-place'):'')
+    +'<div class="activity-pic" aria-hidden="true">'+esc(em.join(''))+'</div></div>';
+   i+=place>=0?2:1;
+  }
+  h+='</div>';
+  for(;i<lines.length;i++)h+=examPosterLine(t,i,'poster-foot');
+ }else{
+  h+=passagePicHTML(t);
+  var rows=/timetable|contents|menu|table|list/i.test((t.intro||'')+' '+(t.title||''));
+  h+='<div class="'+(rows?'poster-rows':'')+'">';
+  lines.forEach(function(l,idx){h+=examPosterLine(t,idx,idx<2?'poster-head-line':'');});
+  h+='</div>';
+ }
+ return h+'</div></div>';
+}
+function examPassageHTML(t){
+ var paras=[],curPara=[];
+ function flush(){if(curPara.length){paras.push(curPara);curPara=[];}}
+ t.lines.forEach(function(l,i){
+  var en=l.en.trim();
+  var greeting=/^Dear\b/i.test(en),signoff=/^(Your friend|Love|Best wishes|From|Yours)\b/i.test(en);
+  var speaker=/^[A-Z][A-Za-z ]{0,18}:/.test(en);
+  if(greeting||signoff||speaker){flush();paras.push([i]);return;}
+  curPara.push(i);
+  if(curPara.length>=4)flush();
+ });
+ flush();
+ var h='<h3 class="exam-title">'+esc(t.title)+'</h3><div class="passage-wrap"><div class="passage-box">'+passagePicHTML(t);
+ paras.forEach(function(para){
+  var first=t.lines[para[0]].en.trim();
+  var signoff=/^(Your friend|Love|Best wishes|From|Yours)\b/i.test(first);
+  var noIndent=signoff||/^Dear\b/i.test(first)||/^[A-Z][A-Za-z ]{0,18}:/.test(first);
+  h+='<p class="exam-para'+(signoff?' signoff':noIndent?' no-indent':'')+'">';
+  para.forEach(function(i){
+   var l=t.lines[i],text=l.en;
+   if(signoff&&para.length===1&&text.indexOf(',')>0)text=text.replace(/,\s*/,',<br>');
+   h+='<span class="ev-span" id="eline'+i+'">'+(signoff&&para.length===1?text.split('<br>').map(function(x){return decorateWords(x,i);}).join('<br>'):decorateWords(text,i))+'</span>'
+    +examZhBtn('ezh'+i,'翻譯這一句 Translation for this line')
+    +'<span class="zh-under zhitem" id="ezh'+i+'" style="display:none">'+esc(l.zh)+'</span> ';
+  });
+  h+='</p>';
+ });
+ h+='</div><div class="line-numbers" aria-hidden="true">';
+ var nums=t.lines.length>=12?[1,5,10,15]:(t.lines.length>=8?[1,5,10]:(t.lines.length>=4?[1,5]:[1]));
+ var tops=[0,30,62,94];
+ nums.forEach(function(n,idx){h+='<span style="top:'+tops[idx]+'%">'+n+'</span>';});
+ return h+'</div></div>';
+}
+function examOptionsHTML(q,qi){
+ var pic=!!q.needs_picture;
+ var longest=0;q.options.forEach(function(o){longest=Math.max(longest,String(o).length);});
+ var cls=pic?'pic-opts':(longest>26?'one':'');
+ var h='<div class="eopts '+cls+'">';
+ q.options.forEach(function(o,i){
+  var oz=(q.options_zh&&q.options_zh[i])||'';
+  var zhSpan=oz?'<span class="zh-under opt-zh zhitem" id="eozh'+qi+'-'+i+'" style="display:none">'+esc(oz)+'</span>':'';
+  var inner;
+  if(pic){
+   var em=picEmojis(o,3);if(!em.length)em=['🖼️'];
+   inner='<span class="pic-frame"><span class="pic-emo'+picSizeClass(o)+'" aria-hidden="true">'+esc(em.join(''))+'</span></span>'
+    +'<span class="pic-under"><span class="radio" aria-hidden="true"></span><span class="eopt-letter">'+'ABCD'[i]+'.</span>'
+    +'<span class="eopt-main">'+examBlankHTML(o)+zhSpan+'</span></span>';
+  }else{
+   inner='<span class="radio" aria-hidden="true"></span><span class="eopt-letter">'+'ABCD'[i]+'.</span>'
+    +'<span class="eopt-main">'+examBlankHTML(o)+zhSpan+'</span>';
+  }
+  h+='<div class="eoptrow"><button class="eopt" id="eopt'+qi+'-'+i+'" aria-label="選項 '+'ABCD'[i]+' Option '+'ABCD'[i]+': '+esc(o)+'" onclick="examPick('+qi+','+i+')">'+inner+'</button>'
+   +'<button class="eopt-say" aria-label="朗讀選項 '+'ABCD'[i]+' Read option '+'ABCD'[i]+'" title="朗讀選項 '+'ABCD'[i]+' Read option '+'ABCD'[i]+'" onclick="examReadOption('+qi+','+i+')">🔊</button>'
+   +(oz?'<button class="zhbtn eopt-zhbtn" data-zh="eozh'+qi+'-'+i+'" aria-pressed="false" aria-label="翻譯選項 '+'ABCD'[i]+' Translation for option '+'ABCD'[i]+'" title="翻譯選項 '+'ABCD'[i]+' Translation for option '+'ABCD'[i]+'" onclick="toggleZhItem(this)">🌐</button>':'')
+   +'</div>';
+ });
+ return h+'</div>';
+}
 function startExam(){var t=cur.text;
  wordPictures=false;
  play={sel:{},checked:false,allZh:false,earned:0,readToken:0};
- var h=playHead()+'<div id="scorebar"></div><div class="exam-tools" role="group" aria-label="考試支援 Exam help"><button class="tool exam-tool" onclick="examReadAll()">🔊 朗讀文章 Read passage</button><button class="tool green exam-tool zh-all-btn" aria-pressed="false" onclick="toggleAllZh()">🌐 全部翻譯 Show All</button><button class="tool orange exam-tool" onclick="examStopRead()">⏹ 停止 Stop</button>'+wordPicToggleHTML('exam-tool')+'</div><div class="sheet"><div class="exam-head"><div class="yr">'+cur.year+' 小三英文 Primary 3 English</div><div class="sch">試卷 Paper '+esc(sourcePapers(cur))+' · 閱讀理解 Reading</div></div>';
- h+='<h2>第 '+t.part+' 部分 Part '+t.part+'</h2><p class="eintro">'+esc(t.intro)+'</p>';
- if(isPoster(t)){h+='<div class="poster">'+passagePicHTML(t);t.lines.forEach(function(l,i){h+='<div class="pline" id="eline'+i+'">'+decorateWords(l.en,i)+' <button class="zhbtn" data-zh="ezh'+i+'" aria-pressed="false" aria-label="翻譯這一句 Translation for this line" title="翻譯這一句 Translation for this line" onclick="toggleZhItem(this)">🌐 翻譯</button><div class="zh-under zhitem" id="ezh'+i+'" style="display:none">'+esc(l.zh)+'</div></div>';});h+='</div>';}
- else{h+=passagePicHTML(t)+'<div class="passage"><strong>'+esc(t.title)+'</strong><br>';
-  t.lines.forEach(function(l,i){var br=/^[A-Z][A-Za-z ]{0,18}:/.test(l.en)||l.en.length<28;
-   h+=(br&&i>0?'<br>':'')+'<span class="ev-span" id="eline'+i+'">'+decorateWords(l.en,i)+'</span> <button class="zhbtn" data-zh="ezh'+i+'" aria-pressed="false" aria-label="翻譯這一句 Translation for this line" title="翻譯這一句 Translation for this line" onclick="toggleZhItem(this)">🌐 翻譯</button> <span class="zh-under zhitem" id="ezh'+i+'" style="display:none">'+esc(l.zh)+'</span>'+(br?'<br>':' ');});
-  h+='</div>';}
- t.questions.forEach(function(q,qi){h+='<div class="eq" id="eq'+qi+'">'+questionTypeHTML(q)+'<div class="eq-head"><div class="qtext">'+(qi+1)+'. '+esc(q.q)+'</div><button class="readq" aria-label="Read question '+(qi+1)+' 讀第'+(qi+1)+'題" onclick="examReadQ('+qi+')">🔊 讀題目和選項 Read question and options</button>'+(q.q_zh?'<button class="zhbtn" data-zh="eqzh'+qi+'" aria-pressed="false" onclick="toggleZhItem(this)">🌐 翻譯這一題 Translate this question</button>':'')+'</div>';
-  if(q.q_zh)h+='<div class="zh-under exam-q-zh zhitem" id="eqzh'+qi+'" style="display:none">'+esc(q.q_zh)+'</div>';
-  if(q.needs_picture)h+=picturePanelHTML(q);
-  h+='<div class="eopts">';q.options.forEach(function(o,i){var oz=(q.options_zh&&q.options_zh[i])||'';
-   h+='<div class="eoptrow"><button class="eopt" id="eopt'+qi+'-'+i+'" onclick="examPick('+qi+','+i+')"><span class="radio">'+'ABCD'[i]+'</span>'+examOptionPicHTML(o,!!q.needs_picture,!!q.needs_picture)+'<span class="eopt-main">'+esc(o)+(oz?'<span class="zh-under opt-zh zhitem" id="eozh'+qi+'-'+i+'" style="display:none">'+esc(oz)+'</span>':'')+'</span></button>'
-    +'<button class="eopt-say" aria-label="朗讀選項 '+'ABCD'[i]+' Read option '+'ABCD'[i]+'" title="朗讀選項 '+'ABCD'[i]+' Read option '+'ABCD'[i]+'" onclick="examReadOption('+qi+','+i+')">🔊</button>'+(oz?'<button class="zhbtn eopt-zhbtn" data-zh="eozh'+qi+'-'+i+'" aria-pressed="false" aria-label="翻譯選項 '+'ABCD'[i]+' Translation for option '+'ABCD'[i]+'" title="翻譯選項 '+'ABCD'[i]+' Translation for option '+'ABCD'[i]+'" onclick="toggleZhItem(this)">🌐</button>':'')+'</div>';});
-  h+='</div><div id="review'+qi+'"></div></div>';});
- h+='</div><div class="examfoot" id="examfoot"><p style="font-size:21px;font-weight:800">完成全部題目後，按「提交並檢查答案」。Finish all the questions, then submit and check your answers.</p><button class="checkbtn" onclick="examCheck()">✔ 提交並檢查答案 Submit and check answers</button></div>';
+ var part=examPartLabel(t);
+ var paper=(sourcePapers(cur).split(' / ')[0]||'3ERW1');
+ var page=(t.part>=1&&t.part<=4)?t.part+1:2;
+ var h=playHead()+'<div id="scorebar"></div>'
+  +'<div class="exam-tools" role="group" aria-label="考試支援 Exam help"><button class="tool exam-tool" onclick="examReadAll()">🔊 朗讀文章 Read passage</button><button class="tool green exam-tool zh-all-btn" aria-pressed="false" onclick="toggleAllZh()">🌐 全部翻譯 Show All</button><button class="tool orange exam-tool" onclick="examStopRead()">⏹ 停止 Stop</button>'+wordPicToggleHTML('exam-tool')+'</div>'
+  +'<div class="sheet"><div class="exam-title-block"><div class="exam-year">'+cur.year+' Primary 3 English Language</div><div class="exam-reading">Reading</div><div class="exam-title-zh">小三英文閱讀</div></div>'
+  +'<div class="exam-paper-wrap"><div class="exam-margin-note" aria-hidden="true">Please do not write in the margin. 請勿在此書寫。</div>'
+  +'<div class="exam-frame"><h2 class="part-head">Part '+esc(part)+'</h2>'+examIntroHTML(t);
+ h+=isPoster(t)?examPosterHTML(t):examPassageHTML(t);
+ h+='<p class="choose-line">Choose the best answer by blackening the circle.</p><p class="choose-line-zh">選擇最佳答案，塗黑圓圈。</p>';
+ t.questions.forEach(function(q,qi){
+  h+='<div class="eq" id="eq'+qi+'">'+questionTypeHTML(q)
+   +'<div class="eq-head"><div class="qtext"><span class="qnum">'+(qi+1)+'.</span> '+examBlankHTML(q.q)+'</div>'
+   +'<button class="readq" aria-label="Read question '+(qi+1)+' 讀第'+(qi+1)+'題" onclick="examReadQ('+qi+')">🔊 讀題目和選項 Read question and options</button>'
+   +(q.q_zh?'<button class="zhbtn" data-zh="eqzh'+qi+'" aria-pressed="false" onclick="toggleZhItem(this)">🌐 翻譯這一題 Translate this question</button>':'')
+   +'</div>';
+  if(q.q_zh)h+='<div class="zh-under exam-q-zh zhitem" id="eqzh'+qi+'" style="display:none">'+examBlankHTML(q.q_zh)+'</div>';
+  h+=examOptionsHTML(q,qi)+'<div id="review'+qi+'"></div></div>';
+ });
+ h+='<div class="exam-end">— END OF PART '+esc(part)+' — 本部分完 —</div></div>'
+  +'<div class="exam-footer"><span class="exam-code">'+cur.year+'-TSA-ENG-'+esc(paper)+'-'+page+'</span><span class="exam-page">'+page+'</span><span class="go-next">Go on to the next page</span></div>'
+  +'</div></div>'
+  +'<div class="examfoot" id="examfoot"><p style="font-size:21px;font-weight:800">完成全部題目後，按「提交並檢查答案」。Finish all the questions, then submit and check your answers.</p><button class="checkbtn" onclick="examCheck()">✔ 提交並檢查答案 Submit and check answers</button></div>';
  app.innerHTML=h;applyWordPictures();window.scrollTo({top:0,behavior:"instant"});
 }
 function examPick(qi,i){if(play.checked)return;play.sel[qi]=i;
