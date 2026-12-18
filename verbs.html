@@ -1,0 +1,2294 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>動詞大冒險 Verb Adventure</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme: light dark;
+  --bg:#dff3ff; --bg2:#fff7d6; --card:#ffffff; --ink:#17324f; --muted:#4d6a86;
+  --line:#17324f; --blue:#1e88e5; --blue-d:#1565c0; --green:#22a55b; --green-bg:#dff7e8;
+  --red:#e23b3b; --red-bg:#ffe3e3; --yellow:#ffc531; --orange:#ff8a3d; --purple:#7c5cd6;
+  --pink:#ef5da8; --teal:#0fa3a3; --chip:#eaf4ff; --mark:#ffe58a; --shadow:rgba(23,50,79,.9);
+  --radius:20px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0d1b2e; --bg2:#14273f; --card:#1a3049; --ink:#f2f8ff; --muted:#a9c2da;
+    --line:#7fb2dd; --chip:#23405f; --mark:#8a6d1a; --green-bg:#14402a; --red-bg:#4d1f26;
+    --shadow:rgba(0,0,0,.7);
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; color:var(--ink);
+  font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+  background:
+    radial-gradient(ellipse 90% 42% at 50% 108%, rgba(60,190,110,.35), transparent 70%),
+    linear-gradient(180deg,var(--bg) 0%,var(--bg2) 100%);
+  min-height:100vh;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px}
+.en{font-family:"Fredoka","Noto Sans TC",sans-serif}
+.en-sub{display:block;margin-top:4px;font-family:"Fredoka","Noto Sans TC",sans-serif;font-weight:600;color:var(--muted);font-size:.94em;line-height:1.5}
+.pill .lbl{font-size:.85rem}
+.navbtn .en{font-size:.88em;font-weight:700;opacity:.85}
+.bigbtn .en{font-size:.9em;font-weight:700;opacity:.9}
+.hero p.en-hero{font-family:"Fredoka","Noto Sans TC",sans-serif;font-size:1.02rem;margin-top:6px}
+.q-zh-meaning{margin:10px 0 0;background:var(--chip);border:2.5px dashed var(--teal);border-radius:14px;padding:10px 14px;font-size:1.12rem;font-weight:700;line-height:1.65}
+.q-zh-meaning b{color:var(--teal)}
+.rules li .en-sub{margin:0 0 8px}
+.friend .status{display:block;font-size:.82rem;margin-top:2px}
+.verb-phrase{margin-top:10px;font-weight:700;color:var(--muted);font-size:1.02rem}
+.verb-phrase .en{color:var(--ink);font-weight:600}
+.wrap{max-width:1080px;margin:0 auto;padding:14px 16px 48px}
+
+/* ---------- top reward bar ---------- */
+.topbar{
+  position:sticky;top:0;z-index:30;
+  background:color-mix(in srgb,var(--card) 92%,transparent);
+  backdrop-filter:blur(8px);
+  border-bottom:3px solid var(--line);
+}
+.topbar-in{max-width:1080px;margin:0 auto;padding:8px 16px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pill{
+  display:inline-flex;align-items:center;gap:6px;font-weight:900;font-size:1.05rem;
+  background:var(--chip);border:2.5px solid var(--line);border-radius:999px;padding:4px 14px;min-height:40px;
+}
+.pill .n{font-family:"Fredoka",sans-serif;font-size:1.15rem}
+.navbtns{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.navbtn{
+  border:2.5px solid var(--line);background:var(--card);border-radius:999px;
+  padding:6px 16px;font-weight:900;font-size:1rem;box-shadow:0 3px 0 var(--shadow);
+}
+.navbtn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--shadow)}
+.navbtn.on{background:var(--yellow);color:#17324f}
+
+/* ---------- hero ---------- */
+.hero{text-align:center;padding:26px 6px 8px}
+.hero h1{margin:0;font-size:clamp(2.2rem,7vw,3.6rem);font-weight:900;letter-spacing:.02em;line-height:1.15}
+.hero h1 .en{color:var(--blue);display:block;font-size:.62em;font-weight:700}
+.hero p{margin:10px auto 0;max-width:640px;font-size:1.12rem;font-weight:700;color:var(--muted);line-height:1.6}
+.hero-animals{font-size:2rem;letter-spacing:.35em;margin-top:8px}
+
+/* timeline explainer */
+.timeline-card{
+  margin:22px auto 6px;max-width:860px;background:var(--card);border:3px solid var(--line);
+  border-radius:var(--radius);box-shadow:0 5px 0 var(--shadow);padding:18px 20px 14px;
+}
+.timeline-card h2{margin:0 0 4px;font-size:1.3rem;font-weight:900;text-align:center}
+.timeline-card .sub{text-align:center;color:var(--muted);font-weight:700;margin:0 0 14px}
+.tl-track{position:relative;display:flex;justify-content:space-between;margin:26px 8px 6px}
+.tl-track::before{content:"";position:absolute;left:4%;right:4%;top:17px;height:6px;border-radius:3px;
+  background:linear-gradient(90deg,var(--purple),var(--green) 55%,var(--orange))}
+.tl-point{position:relative;text-align:center;width:31%}
+.tl-dot{width:40px;height:40px;margin:0 auto;border-radius:50%;border:3px solid var(--line);
+  display:grid;place-items:center;font-size:1.25rem;background:var(--card);position:relative;z-index:1}
+.tl-point b{display:block;margin-top:6px;font-size:1.05rem}
+.tl-point span{display:block;color:var(--muted);font-weight:700;font-size:.92rem;line-height:1.45}
+.tl-point .eg{font-family:"Fredoka",sans-serif;color:var(--ink);font-size:1rem;margin-top:2px}
+
+/* ---------- level map ---------- */
+.map-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:30px 2px 14px}
+.map-head h2{margin:0;font-size:1.7rem;font-weight:900}
+.map-head p{margin:0;color:var(--muted);font-weight:700}
+.levels{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.level-card{
+  text-align:left;background:var(--card);border:3px solid var(--line);border-radius:var(--radius);
+  box-shadow:0 5px 0 var(--shadow);padding:16px;position:relative;width:100%;
+  transition:transform .12s ease;
+}
+.level-card:hover{transform:translateY(-3px)}
+.level-card:active{transform:translateY(1px);box-shadow:0 2px 0 var(--shadow)}
+.lv-top{display:flex;align-items:center;gap:12px}
+.lv-num{
+  flex:none;width:58px;height:58px;border-radius:18px;border:3px solid var(--line);
+  display:grid;place-items:center;font-family:"Fredoka",sans-serif;font-weight:700;font-size:1.7rem;color:#fff;
+}
+.lv-badge{margin-left:auto;font-size:1.9rem}
+.level-card h3{margin:12px 0 2px;font-size:1.28rem;font-weight:900;line-height:1.3}
+.level-card h3 .en{display:block;font-size:.95rem;color:var(--muted);font-weight:600}
+.level-card p{margin:6px 0 10px;color:var(--muted);font-weight:700;line-height:1.55;font-size:.98rem}
+.tag{display:inline-block;font-size:.85rem;font-weight:900;border:2px solid var(--line);
+  border-radius:999px;padding:2px 10px;background:var(--chip);margin-right:6px}
+.lv-prog{margin-top:12px}
+.lv-prog .bar{height:14px;border:2.5px solid var(--line);border-radius:999px;overflow:hidden;background:var(--chip)}
+.lv-prog .fill{height:100%;width:0;background:repeating-linear-gradient(45deg,var(--green) 0 10px,#2fbf71 10px 20px);transition:width .4s ease}
+.lv-meta{display:flex;justify-content:space-between;margin-top:6px;font-weight:900;font-size:.95rem}
+.lv-stars{letter-spacing:.15em;color:#f5a623}
+.lv-stars .off{color:var(--muted);opacity:.45}
+
+/* animal friends strip */
+.friends{margin-top:26px;background:var(--card);border:3px solid var(--line);border-radius:var(--radius);
+  box-shadow:0 5px 0 var(--shadow);padding:16px 20px}
+.friends h2{margin:0 0 4px;font-size:1.3rem;font-weight:900}
+.friends p{margin:0 0 12px;color:var(--muted);font-weight:700}
+.friend-row{display:flex;gap:10px;flex-wrap:wrap}
+.friend{flex:1 1 104px;text-align:center;border:2.5px dashed var(--muted);border-radius:16px;padding:10px 4px;opacity:.55}
+.friend.got{border-style:solid;border-color:var(--line);background:var(--chip);opacity:1}
+.friend .face{font-size:2.3rem;line-height:1.2}
+.friend b{display:block;font-size:.95rem}
+.friend span{font-size:.85rem;font-weight:700;color:var(--muted)}
+
+/* ---------- game ---------- */
+.game-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0 12px}
+.game-head h2{margin:0;font-size:1.5rem;font-weight:900}
+.bigbtn{
+  border:3px solid var(--line);border-radius:999px;padding:8px 22px;font-weight:900;font-size:1.08rem;
+  background:var(--card);box-shadow:0 4px 0 var(--shadow);
+}
+.bigbtn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--shadow)}
+.bigbtn.primary{background:var(--green);color:#fff}
+.bigbtn.blue{background:var(--blue);color:#fff}
+.bigbtn.yellow{background:var(--yellow);color:#17324f}
+.bigbtn:disabled{opacity:.45;cursor:default;transform:none}
+.prog-row{display:flex;align-items:center;gap:12px;margin:6px 0 14px;font-weight:900}
+.prog-row .bar{flex:1;height:20px;border:3px solid var(--line);border-radius:999px;overflow:hidden;background:var(--card)}
+.prog-row .fill{height:100%;width:0;background:repeating-linear-gradient(45deg,var(--blue) 0 12px,#42a5f5 12px 24px);transition:width .35s ease}
+.instruction{background:var(--chip);border:2.5px solid var(--line);border-radius:16px;padding:10px 16px;font-weight:700;line-height:1.6;margin-bottom:14px}
+
+.qcard{background:var(--card);border:3px solid var(--line);border-radius:26px;box-shadow:0 6px 0 var(--shadow);padding:22px}
+.q-top{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.q-pic{
+  flex:none;width:132px;height:132px;border-radius:50%;border:4px dashed var(--orange);
+  background:var(--bg2);display:grid;place-items:center;font-size:4.6rem;line-height:1;
+}
+.q-word{min-width:200px;flex:1}
+.q-word .base{font-family:"Fredoka",sans-serif;font-size:2.6rem;font-weight:700;line-height:1.1}
+.q-word .zh{font-size:1.35rem;font-weight:900;color:var(--muted)}
+.q-word .tense-label{display:inline-block;margin-top:8px;background:var(--purple);color:#fff;font-weight:900;
+  border:2.5px solid var(--line);border-radius:999px;padding:3px 14px;font-size:1rem}
+.mini-tl{display:flex;align-items:center;gap:0;margin:16px 2px 2px;font-weight:900;font-size:.92rem}
+.mini-tl .seg{flex:1;text-align:center;padding:7px 2px;border:2.5px solid var(--line);background:var(--chip);color:var(--muted)}
+.mini-tl .seg:first-child{border-radius:999px 0 0 999px}
+.mini-tl .seg:last-child{border-radius:0 999px 999px 0}
+.mini-tl .seg+.seg{border-left:none}
+.mini-tl .seg.hot{background:var(--yellow);color:#17324f}
+.q-sentence{
+  margin:18px 0 6px;font-family:"Fredoka","Noto Sans TC",sans-serif;
+  font-size:clamp(1.45rem,4.6vw,2.1rem);font-weight:600;line-height:1.55;
+}
+.q-sentence .blank{display:inline-block;min-width:3.2em;border-bottom:5px solid var(--orange);text-align:center;color:var(--orange);font-weight:700}
+.q-sentence mark{background:var(--mark);color:inherit;border-radius:8px;padding:0 8px;font-weight:700}
+.q-para{font-size:clamp(1.25rem,4vw,1.7rem)}
+.answer-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;align-items:stretch}
+#answerInput{
+  flex:1 1 240px;min-width:0;width:100%;font-family:"Fredoka",sans-serif;font-size:1.7rem;font-weight:600;
+  padding:10px 18px;border:3px solid var(--line);border-radius:16px;background:var(--bg2);color:var(--ink);
+  min-height:60px;
+}
+#answerInput:focus{outline:4px solid var(--yellow);outline-offset:1px}
+#answerInput::placeholder{font-size:1.12rem;font-family:"Noto Sans TC",sans-serif;font-weight:700}
+#answerInput.good{border-color:var(--green);background:var(--green-bg)}
+#answerInput.bad{border-color:var(--red);background:var(--red-bg)}
+.tool-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.opt{
+  font-family:"Fredoka","Noto Sans TC",sans-serif;font-size:1.45rem;font-weight:600;text-align:left;
+  border:3px solid var(--line);border-radius:18px;background:var(--bg2);color:var(--ink);
+  padding:14px 18px;box-shadow:0 4px 0 var(--shadow);min-height:64px;
+}
+.opt .letter{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;
+  background:var(--blue);color:#fff;font-weight:700;margin-right:10px;font-size:1.05rem;vertical-align:middle}
+.opt:active{transform:translateY(2px);box-shadow:0 1px 0 var(--shadow)}
+.opt.good{background:var(--green-bg);border-color:var(--green)}
+.opt.good .letter{background:var(--green)}
+.opt.bad{background:var(--red-bg);border-color:var(--red);opacity:.75}
+.opt.bad .letter{background:var(--red)}
+.opt:disabled{cursor:default}
+.feedback{margin-top:16px;border-radius:18px;padding:14px 18px;font-size:1.15rem;font-weight:700;line-height:1.65;display:none}
+.feedback.show{display:block}
+.feedback.good{background:var(--green-bg);border:3px solid var(--green)}
+.feedback.bad{background:var(--red-bg);border:3px solid var(--red)}
+.feedback .fb-title{font-size:1.45rem;font-weight:900}
+.feedback .hint-box{background:var(--card);border:2.5px dashed var(--orange);border-radius:14px;padding:10px 14px;margin-top:10px}
+.feedback .pattern{font-family:"Fredoka",sans-serif;letter-spacing:.35em;font-size:1.5rem;font-weight:700}
+.next-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.coin-pop{position:fixed;z-index:60;font-size:1.6rem;font-weight:900;pointer-events:none;animation:pop 1.1s ease forwards}
+@keyframes pop{0%{transform:translateY(0) scale(.7);opacity:0}25%{opacity:1}100%{transform:translateY(-90px) scale(1.25);opacity:0}}
+.shake{animation:shake .4s ease}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+@media (prefers-reduced-motion:reduce){.shake,.coin-pop{animation:none}.level-card{transition:none}}
+
+/* ---------- verb table ---------- */
+.table-tools{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.table-tools input[type="search"]{
+  flex:1 1 220px;min-width:0;font-size:1.15rem;padding:10px 16px;border:3px solid var(--line);
+  border-radius:999px;background:var(--card);color:var(--ink);min-height:52px;
+}
+.filterbtn{border:3px solid var(--line);background:var(--card);border-radius:999px;padding:8px 20px;font-weight:900;font-size:1.05rem;box-shadow:0 3px 0 var(--shadow)}
+.filterbtn.on{background:var(--yellow);color:#17324f}
+.verb-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.verb-card{background:var(--card);border:3px solid var(--line);border-radius:18px;box-shadow:0 4px 0 var(--shadow);padding:14px 16px}
+.verb-head{display:flex;align-items:center;gap:12px}
+.verb-head .pic{font-size:2.6rem;line-height:1}
+.verb-head .base{font-family:"Fredoka",sans-serif;font-size:1.65rem;font-weight:700;line-height:1.15}
+.verb-no{flex:none;font-family:"Fredoka",sans-serif;font-weight:700;background:var(--yellow);color:#17324f;border:2.5px solid var(--line);border-radius:999px;padding:2px 10px;font-size:.95rem}
+.verb-head .zh{font-weight:900;color:var(--muted)}
+.verb-head .say{margin-left:auto;border:2.5px solid var(--line);background:var(--chip);border-radius:50%;
+  width:52px;height:52px;font-size:1.4rem;flex:none}
+.forms{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.form-cell{background:var(--chip);border-radius:12px;padding:8px 12px}
+.form-cell span{display:block;font-size:.82rem;font-weight:900;color:var(--muted)}
+.form-cell b{font-family:"Fredoka",sans-serif;font-size:1.35rem;font-weight:600}
+.kind-tag{font-size:.8rem;font-weight:900;border-radius:999px;padding:2px 10px;border:2px solid var(--line)}
+.kind-tag.reg{background:#dff7e8;color:#146c3c}
+.kind-tag.irr{background:#ffe3f1;color:#a11c63}
+@media (prefers-color-scheme:dark){.kind-tag.reg{background:#14402a;color:#8fe6b6}.kind-tag.irr{background:#4d1f38;color:#ffb3d9}}
+
+/* ---------- rewards ---------- */
+.reward-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;margin-top:14px}
+.reward-card{background:var(--card);border:3px solid var(--line);border-radius:18px;box-shadow:0 4px 0 var(--shadow);
+  padding:16px;text-align:center;opacity:.55}
+.reward-card.got{opacity:1;background:var(--bg2)}
+.reward-card .icon{font-size:3rem;line-height:1.25}
+.reward-card b{display:block;font-size:1.15rem;margin:4px 0}
+.reward-card p{margin:0;color:var(--muted);font-weight:700;line-height:1.5}
+.section-title{font-size:1.6rem;font-weight:900;margin:26px 0 4px}
+.section-sub{color:var(--muted);font-weight:700;margin:0;line-height:1.6}
+.rules{background:var(--card);border:3px solid var(--line);border-radius:var(--radius);box-shadow:0 5px 0 var(--shadow);padding:18px 22px;margin-top:14px}
+.rules li{font-size:1.08rem;font-weight:700;line-height:1.75}
+.rules ul{margin:6px 0;padding-left:1.3em}
+
+/* ---------- student registration / leaderboard / admin ---------- */
+.student-card{
+  margin:22px auto 6px;max-width:860px;background:var(--card);border:3px solid var(--line);
+  border-radius:var(--radius);box-shadow:0 5px 0 var(--shadow);padding:18px 20px;
+}
+.student-card h2{margin:0 0 4px;font-size:1.35rem;font-weight:900}
+.student-card p{margin:0 0 14px;color:var(--muted);font-weight:700;line-height:1.6}
+.reg-grid{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:12px}
+.reg-field label{display:block;font-weight:900;margin-bottom:6px}
+.reg-field input,.admin-tools input[type="search"],.admin-tools select,.gate-card input{
+  width:100%;min-width:0;font-size:1.15rem;font-weight:700;padding:10px 14px;min-height:54px;
+  border:3px solid var(--line);border-radius:14px;background:var(--bg2);color:var(--ink);
+}
+.reg-field input:focus,.admin-tools input:focus,.admin-tools select:focus,.gate-card input:focus{outline:4px solid var(--yellow);outline-offset:1px}
+.reg-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.reg-status{font-weight:900;line-height:1.6}
+.reg-status.ok{color:var(--green)}
+.reg-status.warn{color:var(--red)}
+.flash{animation:flashCard 1s ease}
+@keyframes flashCard{0%,100%{box-shadow:0 5px 0 var(--shadow)}50%{box-shadow:0 0 0 6px var(--yellow)}}
+@media (prefers-reduced-motion:reduce){.flash{animation:none}}
+.rank-rule{color:var(--muted);font-weight:700;line-height:1.65;margin:6px 0 14px}
+.rank-list{display:grid;gap:12px}
+.rank-row{
+  display:flex;align-items:center;gap:14px;background:var(--card);border:3px solid var(--line);
+  border-radius:18px;box-shadow:0 4px 0 var(--shadow);padding:14px 18px;flex-wrap:wrap;
+}
+.rank-row.me{background:var(--bg2);outline:4px solid var(--yellow)}
+.rank-medal{flex:none;width:58px;height:58px;border-radius:50%;border:3px solid var(--line);
+  display:grid;place-items:center;font-size:1.7rem;font-weight:900;background:var(--chip);font-family:"Fredoka",sans-serif}
+.rank-who{flex:1 1 180px;min-width:0}
+.rank-who b{display:block;font-size:1.3rem;line-height:1.3;overflow-wrap:anywhere}
+.rank-who span{color:var(--muted);font-weight:800}
+.rank-stats{display:flex;gap:8px;flex-wrap:wrap}
+.rank-stat{background:var(--chip);border:2.5px solid var(--line);border-radius:14px;padding:6px 12px;text-align:center;font-weight:900;line-height:1.35}
+.rank-stat span{display:block;font-size:.8rem;color:var(--muted)}
+.rank-stat.score{background:var(--yellow);color:#17324f}
+.rank-stat.score span{color:#5a4a12}
+.empty-box{background:var(--card);border:3px dashed var(--muted);border-radius:var(--radius);
+  padding:28px 22px;text-align:center;font-size:1.12rem;font-weight:800;line-height:1.7;color:var(--muted)}
+.gate-card{max-width:520px;margin:26px auto;background:var(--card);border:3px solid var(--line);
+  border-radius:var(--radius);box-shadow:0 5px 0 var(--shadow);padding:26px 24px;text-align:center}
+.gate-card .lock{font-size:3.4rem;line-height:1.2}
+.gate-card h2{margin:6px 0;font-size:1.6rem;font-weight:900}
+.gate-card p{color:var(--muted);font-weight:700;line-height:1.65}
+.gate-card input{text-align:center;font-size:1.6rem;letter-spacing:.35em;margin:10px 0 14px}
+.admin-tools{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0;align-items:stretch}
+.admin-tools input[type="search"]{flex:2 1 220px;background:var(--card)}
+.admin-tools select{flex:1 1 180px;background:var(--card);width:auto}
+.summary-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin:14px 0}
+.summary-card{background:var(--card);border:3px solid var(--line);border-radius:18px;box-shadow:0 4px 0 var(--shadow);
+  padding:14px;text-align:center}
+.summary-card .num{font-family:"Fredoka",sans-serif;font-size:2.1rem;font-weight:700;line-height:1.15}
+.summary-card b{display:block;line-height:1.45}
+.panel{background:var(--card);border:3px solid var(--line);border-radius:var(--radius);
+  box-shadow:0 5px 0 var(--shadow);padding:18px 20px;margin-top:18px}
+.panel h3{margin:0 0 6px;font-size:1.3rem;font-weight:900}
+.panel p{color:var(--muted);font-weight:700;line-height:1.65;margin:0 0 12px}
+.chip-row{display:flex;gap:8px;flex-wrap:wrap}
+.info-chip{background:var(--chip);border:2.5px solid var(--line);border-radius:999px;padding:5px 14px;font-weight:900;line-height:1.5}
+.level-overview{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.level-ov{background:var(--chip);border:2.5px solid var(--line);border-radius:14px;padding:10px 12px;font-weight:800;line-height:1.55}
+.level-ov b{font-size:1.05rem}
+.student-admin-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px;margin-top:14px}
+.student-admin{background:var(--card);border:3px solid var(--line);border-radius:18px;box-shadow:0 4px 0 var(--shadow);padding:16px}
+.student-admin h4{margin:0;font-size:1.3rem;font-weight:900;overflow-wrap:anywhere}
+.student-admin .sub{color:var(--muted);font-weight:800;margin:2px 0 10px;line-height:1.55}
+.mini-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}
+.mini-stat{background:var(--chip);border-radius:12px;padding:8px 4px;text-align:center;font-weight:900;line-height:1.35}
+.mini-stat span{display:block;font-size:.76rem;color:var(--muted)}
+.lv-chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.lv-chip{border:2px solid var(--line);border-radius:10px;padding:3px 9px;font-weight:900;font-size:.9rem;background:var(--bg2)}
+.lv-chip.done{background:var(--green-bg)}
+.lv-chip.todo{opacity:.5;background:var(--chip)}
+.student-admin .weak{font-weight:800;line-height:1.65;margin:8px 0}
+.student-admin .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.bigbtn.danger{background:var(--red);color:#fff}
+.session-note{background:var(--chip);border:2.5px dashed var(--orange);border-radius:14px;
+  padding:10px 16px;font-weight:800;line-height:1.65;margin-top:14px}
+@media (max-width:640px){
+  .reg-grid{grid-template-columns:1fr 1fr}
+  .reg-field.name{grid-column:1/-1}
+  .mini-stats{grid-template-columns:repeat(2,1fr)}
+  .rank-medal{width:48px;height:48px;font-size:1.4rem}
+  .student-admin-grid{grid-template-columns:1fr}
+}
+@media print{
+  .topbar,.admin-tools,.student-admin .actions,.reg-actions{display:none!important}
+  body{background:#fff}
+}
+
+/* ---------- result overlay ---------- */
+.overlay{position:fixed;inset:0;z-index:50;background:rgba(10,25,45,.62);display:none;place-items:center;padding:18px;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+.overlay.show{display:grid}
+.result{background:var(--card);border:4px solid var(--line);border-radius:28px;box-shadow:0 8px 0 var(--shadow);
+  max-width:520px;width:100%;text-align:center;padding:28px 24px;max-height:92vh;overflow:auto}
+.result .trophy{font-size:4.6rem;line-height:1.15}
+.result h2{margin:6px 0;font-size:2rem;font-weight:900}
+.result .stars{font-size:3rem;letter-spacing:.2em;color:#f5a623}
+.result .stars .off{color:var(--muted);opacity:.4}
+.result p{font-size:1.15rem;font-weight:700;line-height:1.7;margin:10px 0}
+.result .btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.confetti{position:fixed;top:-14px;z-index:70;width:12px;height:18px;border-radius:3px;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(108vh) rotate(720deg)}}
+@media (prefers-reduced-motion:reduce){.confetti{display:none}}
+.hidden{display:none!important}
+footer{text-align:center;color:var(--muted);font-weight:700;padding:10px 16px 30px;line-height:1.7}
+@media (max-width:560px){
+  .options{grid-template-columns:1fr}
+  .q-pic{width:104px;height:104px;font-size:3.6rem}
+  .q-word .base{font-size:2.1rem}
+  .pill{font-size:.78rem;padding:2px 7px;gap:3px;min-height:32px}
+  .pill .n{font-size:.95rem}
+  .pill .lbl{font-size:.75rem}
+  .navbtn{padding:4px 8px;font-size:.8rem;min-height:36px}
+  .topbar-in{gap:5px;padding:6px 8px}
+  .qcard{padding:16px}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <span class="pill" title="金幣 Coins">🪙 <span class="lbl">金幣 <span class="en">Coins</span></span> <span class="n" id="coinCount">0</span></span>
+    <span class="pill" title="星星 Stars">⭐ <span class="lbl">星星 <span class="en">Stars</span></span> <span class="n" id="starCount">0</span></span>
+    <span class="pill" title="連續答對 Streak">🔥 <span class="lbl">連對 <span class="en">Streak</span></span> <span class="n" id="streakCount">0</span></span>
+    <span class="pill" title="徽章 Badges">🏅 <span class="lbl">徽章 <span class="en">Badges</span></span> <span class="n" id="badgeCount">0</span></span>
+    <span class="pill" title="目前學生 Current student">👤 <span id="currentStudent">未登記 <span class="en">Not registered</span></span></span>
+    <nav class="navbtns">
+      <button class="navbtn on" id="navHome" type="button">🗺️ 關卡 <span class="en">Levels</span></button>
+      <button class="navbtn" id="navTable" type="button">📖 動詞表 <span class="en">Verb Table</span></button>
+      <button class="navbtn" id="navRewards" type="button">🏆 獎勵 <span class="en">Rewards</span></button>
+      <button class="navbtn" id="navLeaderboard" type="button">🥇 排名榜 <span class="en">Leaderboard</span></button>
+      <button class="navbtn" id="navAdmin" type="button">🔐 老師/家長後台 <span class="en">Teacher/Parent</span></button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ================= HOME ================= -->
+  <section id="viewHome">
+    <div class="hero">
+      <h1>動詞大冒險<span class="en">Verb Adventure</span></h1>
+      <p>10 關 × 每關 100 題！由 regular verbs（規則動詞）開始，學識 irregular verbs（不規則動詞），再用時間詞（time indicators）做應用題，最後挑戰混合時態和將來式。</p>
+      <p class="en-hero">10 levels × 100 questions each! Start with regular verbs, learn irregular verbs, use time indicators in sentences, then take on mixed tenses and the future.</p>
+      <div class="hero-animals" aria-hidden="true">🦁 🐼 🐧 🐰 🐱</div>
+    </div>
+
+    <div class="student-card" id="studentCard">
+      <h2>👤 學生登記 Student Registration</h2>
+      <p>開始闖關前，請先登記班別、學號和姓名，成績會自動記錄到老師的記錄表，並顯示在排名榜和老師/家長後台。大小寫和表情符號不影響記錄。<span class="en-sub">Before you play, register your class, student number and name. Your results are saved automatically to the teacher's record sheet and shown on the leaderboard and in the teacher/parent dashboard. Case and emoji do not matter.</span></p>
+      <div class="reg-grid">
+        <div class="reg-field">
+          <label for="regClass">班別 Class</label>
+          <input id="regClass" type="text" autocomplete="off" autocapitalize="characters" maxlength="6" placeholder="例如 e.g. 4A" />
+        </div>
+        <div class="reg-field">
+          <label for="regNumber">學號 Student No.</label>
+          <input id="regNumber" type="text" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="例如 e.g. 12" />
+        </div>
+        <div class="reg-field name">
+          <label for="regName">姓名 Name</label>
+          <input id="regName" type="text" autocomplete="off" maxlength="30" placeholder="例如 e.g. 小明 / Ming" />
+        </div>
+      </div>
+      <div class="reg-actions">
+        <button class="bigbtn primary" id="registerBtn" type="button">✅ 登記 / 切換學生 <span class="en">Register / Switch student</span></button>
+        <button class="bigbtn yellow hidden" id="nextStudentBtn" type="button">🔄 換另一位學生 <span class="en">Next student</span></button>
+        <span class="reg-status" id="regStatus" aria-live="polite"></span>
+      </div>
+    </div>
+
+    <div class="timeline-card">
+      <h2>⏰ 先看時間線 Look at the timeline</h2>
+      <p class="sub">看到時間詞，就知道用甚麼時態。Find the time word, choose the tense!</p>
+      <div class="tl-track">
+        <div class="tl-point">
+          <div class="tl-dot">⏮️</div>
+          <b>過去 Past</b>
+          <span>yesterday（昨天）, last week（上星期）,<br>two days ago（兩天前）</span>
+          <span class="eg">I played / went（我玩了／去了）</span>
+        </div>
+        <div class="tl-point">
+          <div class="tl-dot">▶️</div>
+          <b>現在 Now</b>
+          <span>every day（每天）, usually（通常）,<br>now（現在）, at the moment（此刻）</span>
+          <span class="eg">I play / am playing（我玩／正在玩）</span>
+        </div>
+        <div class="tl-point">
+          <div class="tl-dot">⏭️</div>
+          <b>將來 Future</b>
+          <span>tomorrow（明天）, next week（下星期）,<br>soon（不久之後）, tonight（今晚）</span>
+          <span class="eg">I will play / am going to play（我將會玩／計劃玩）</span>
+        </div>
+      </div>
+      <p class="sub" style="margin-top:12px">還有 <b>since（自……起）/ for（為期）/ already（已經）/ yet（還未）</b> → 現在完成式 <span class="en">Present Perfect: have / has + past participle（過去分詞）</span>（例如 <span class="en">I have lived here since 2020.</span> 我自 2020 年起一直住在這裏。）</p>
+    </div>
+
+    <div class="map-head">
+      <h2>🗺️ 選擇關卡 Choose a level</h2>
+      <p>每關 100 題，答對有金幣，連續答對有額外獎勵！<span class="en-sub">100 questions in every level. Earn coins for correct answers, with bonuses for streaks!</span></p>
+    </div>
+    <div class="levels" id="levelGrid"></div>
+
+    <div class="friends">
+      <h2>🐾 動物朋友 Animal Friends</h2>
+      <p>儲金幣，邀請動物朋友加入你的隊伍！Collect coins to invite animal friends!</p>
+      <div class="friend-row" id="friendRow"></div>
+    </div>
+  </section>
+
+  <!-- ================= GAME ================= -->
+  <section id="viewGame" class="hidden">
+    <div class="game-head">
+      <button class="bigbtn" id="backHome" type="button">⬅️ 休息一下 <span class="en">Take a break</span></button>
+      <h2 id="gameTitle"></h2>
+    </div>
+    <div class="prog-row">
+      <span id="progText">第 1 / 100 題 Question 1 / 100</span>
+      <div class="bar"><div class="fill" id="progFill"></div></div>
+      <span id="progScore">✅ 答對 Correct: 0</span>
+    </div>
+    <div class="instruction" id="levelInstruction"></div>
+
+    <div class="qcard" id="qcard">
+      <div class="q-top">
+        <div class="q-pic" id="qPic" aria-hidden="true">⚽</div>
+        <div class="q-word">
+          <div class="base" id="qBase">play</div>
+          <div class="zh" id="qZh">玩</div>
+          <span class="tense-label" id="qTense"></span>
+        </div>
+      </div>
+      <div class="mini-tl" id="miniTl" aria-hidden="true">
+        <div class="seg" data-seg="past">⏮️ 過去 Past</div>
+        <div class="seg" data-seg="now">▶️ 現在 Now</div>
+        <div class="seg" data-seg="future">⏭️ 將來 Future</div>
+      </div>
+      <p class="q-sentence" id="qSentence"></p>
+      <p class="q-zh-meaning" id="qZhMeaning"></p>
+
+      <div class="answer-row" id="answerRow">
+        <input id="answerInput" type="text" autocomplete="off" autocapitalize="none" spellcheck="false"
+               placeholder="在這裏打答案 Type here…" aria-label="答案 Answer" />
+        <button class="bigbtn primary" id="checkBtn" type="button">✅ 提交 Check</button>
+      </div>
+      <div class="options hidden" id="options"></div>
+
+      <div class="tool-row">
+        <button class="bigbtn blue" id="speakBtn" type="button">🔊 聽題目 Listen</button>
+        <button class="bigbtn yellow" id="hintBtn" type="button">💡 提示 Hint</button>
+      </div>
+
+      <div class="feedback" id="feedback" aria-live="polite"></div>
+      <div class="next-row hidden" id="nextRow">
+        <button class="bigbtn primary" id="nextBtn" type="button">下一題 Next ➡️</button>
+        <button class="bigbtn" id="speakAnswerBtn" type="button">🔊 聽正確句子 <span class="en">Listen to the correct sentence</span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= VERB TABLE ================= -->
+  <section id="viewTable" class="hidden">
+    <h2 class="section-title">📖 動詞表 Verb Table</h2>
+    <p class="section-sub">跟學校 P.4-6 Verb Table 動詞表（共 132 個）：中文意思、過去式、過去分詞和現在分詞全部跟表。按 🔊 可以聽讀音，溫習完再去闖關！<span class="en-sub">Following the school P.4–6 Verb Table (132 verbs): Chinese meanings, past, past participle and present participle forms all follow the table. Tap 🔊 to listen, revise, then play!</span><span class="en-sub"><a href="https://www.blbyms.edu.hk/sites/default/files/files/2020_p.4-6_verbs_table.pdf" target="_blank" rel="noopener">📄 查看原表 View the original verb table (PDF)</a></span></p>
+    <div class="table-tools">
+      <input type="search" id="tableSearch" placeholder="🔍 搜尋動詞或中文 Search a verb…" aria-label="搜尋動詞 Search for a verb" />
+      <button class="filterbtn on" data-filter="all" type="button">全部 All</button>
+      <button class="filterbtn" data-filter="reg" type="button">規則動詞 Regular</button>
+      <button class="filterbtn" data-filter="irr" type="button">不規則動詞 Irregular</button>
+    </div>
+    <p class="section-sub" id="tableCount"></p>
+    <div class="verb-grid" id="verbGrid" style="margin-top:14px"></div>
+    <div class="rules">
+      <b style="font-size:1.2rem">🔊 發音小貼士 Pronunciation Tips</b>
+      <ul>
+        <li><b>-s 結尾：</b>字尾是 -ch、-sh、-x、-ge、-s(e)、-ce 的動詞，加 -es 讀成多一個音節：<span class="en">reaches, brushes, fixes, messages, kisses, rises, bounces</span><span class="en-sub"><b>-s endings:</b> verbs ending in -ch, -sh, -x, -ge, -s(e) or -ce add -es as an extra syllable.</span></li>
+        <li><b>-ed 結尾（一）：</b>字尾是 -d 或 -t，-ed 讀成「ded / ted」：<span class="en">divided, shouted</span><span class="en-sub"><b>-ed endings (1):</b> after -d or -t, -ed sounds like “ded / ted”.</span></li>
+        <li><b>-ed 結尾（二）：</b>字尾是 -k、-p、-s、-ce、-x、-sh、-ch、-gh、-f，-ed 讀成「t」：<span class="en">kicked, hopped, crossed, bounced, mixed, brushed, reached, laughed, sniffed</span><span class="en-sub"><b>-ed endings (2):</b> after -k, -p, -s, -ce, -x, -sh, -ch, -gh or -f, -ed sounds like “t”.</span></li>
+        <li><b>-ed 結尾（三）：</b>其他子音或母音字尾，-ed 讀成「d」：<span class="en">played, formed, happened, cleaned, slowed, damaged</span><span class="en-sub"><b>-ed endings (3):</b> after other consonant and vowel sounds, -ed sounds like “d”.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= REWARDS ================= -->
+  <section id="viewRewards" class="hidden">
+    <h2 class="section-title">🏆 獎勵計劃 Reward Plan</h2>
+    <p class="section-sub">答題儲金幣、星星和徽章，邀請動物朋友加入隊伍！<span class="en-sub">Answer questions to collect coins, stars and badges, and invite animal friends to join your team!</span></p>
+
+    <div class="rules">
+      <b style="font-size:1.2rem">🪙 怎樣賺金幣？How to earn coins</b>
+      <ul>
+        <li>第一次就答對：<b>+10 金幣</b> ⭐<span class="en-sub">Correct on your first try: <b>+10 coins</b></span></li>
+        <li>看提示後答對：<b>+6 金幣</b>；第三次答對：<b>+3 金幣</b><span class="en-sub">Correct after a hint: <b>+6 coins</b>; correct on the third try: <b>+3 coins</b></span></li>
+        <li>連續答對 5 題：<b>額外 +20 金幣</b> 🔥（之後每連續 5 題再獎一次）<span class="en-sub">5 correct in a row: <b>bonus +20 coins</b> (again for every further streak of 5)</span></li>
+        <li>完成一關（100 題）：按第一次答對的題數得 <b>1–3 星</b> ⭐⭐⭐ 和關卡徽章<span class="en-sub">Finish a level (100 questions) to earn <b>1–3 stars</b> and a level badge, based on first-try answers</span></li>
+        <li>金幣夠多，動物朋友就會加入隊伍 🐰🐱🐶🐼🐧🦁🐲<span class="en-sub">Collect enough coins and animal friends will join your team</span></li>
+      </ul>
+    </div>
+
+    <h3 class="section-title">🐾 動物朋友 Animal Friends</h3>
+    <div class="friend-row" id="friendRow2"></div>
+
+    <h3 class="section-title">🏅 徽章 Badges</h3>
+    <div class="reward-grid" id="badgeGrid"></div>
+
+    <h3 class="section-title">⭐ 每關星星 Level Stars</h3>
+    <div class="reward-grid" id="levelStarGrid"></div>
+  </section>
+
+  <!-- ================= LEADERBOARD ================= -->
+  <section id="viewLeaderboard" class="hidden">
+    <h2 class="section-title">🥇 排名榜 Leaderboard</h2>
+    <p class="rank-rule">排名按積分排列：第一次答對 +10 分，第二次答對 +6 分，第三次答對 +3 分；積分相同時，星星較多者排前。黃色框是目前登記的學生。<span class="en-sub">Ranked by score: +10 for a first-try answer, +6 on the second try, +3 on the third try. Ties are broken by stars. The yellow outline shows the student who is registered now.</span></p>
+    <div class="admin-tools">
+      <select id="rankClassFilter" aria-label="按班別篩選 Filter by class">
+        <option value="">全部班別 All classes</option>
+      </select>
+      <button class="bigbtn blue" id="rankRefreshBtn" type="button">🔄 更新排名 <span class="en">Refresh</span></button>
+    </div>
+    <div class="rank-list" id="rankList"></div>
+    <p class="session-note">📌 成績會自動傳送到老師的記錄表（模式 Mode：Verb Adventure），換裝置也可以在排名榜看到。<span class="en-sub">Results are sent automatically to the teacher's record sheet (Mode: Verb Adventure), so they appear on the leaderboard even on a different device.</span></p>
+  </section>
+
+  <!-- ================= TEACHER / PARENT ADMIN ================= -->
+  <section id="viewAdmin" class="hidden">
+    <div class="gate-card" id="adminGate">
+      <div class="lock" aria-hidden="true">🔐</div>
+      <h2>老師/家長後台<br><span class="en">Teacher / Parent Dashboard</span></h2>
+      <p>請輸入後台密碼，查看學生進度、錯題分析和排名。<span class="en-sub">Enter the dashboard password to see student progress, common mistakes and rankings.</span></p>
+      <input id="adminPassword" type="password" inputmode="numeric" autocomplete="off" maxlength="12"
+             placeholder="密碼 Password" aria-label="後台密碼 Dashboard password" />
+      <button class="bigbtn primary" id="adminLoginBtn" type="button">🔓 登入後台 <span class="en">Log in</span></button>
+      <p class="reg-status warn" id="adminGateMsg" aria-live="polite"></p>
+    </div>
+
+    <div id="adminDashboard" class="hidden">
+      <h2 class="section-title">🔐 老師/家長後台 Teacher / Parent Dashboard</h2>
+      <p class="section-sub">查看每位學生的答題進度、準確率、星星和最常答錯的動詞；家長可以用班別、學號或姓名搜尋自己的孩子。<span class="en-sub">See every student's progress, accuracy, stars and most-missed verbs. Parents can search by class, student number or name.</span></p>
+      <div class="admin-tools">
+        <input type="search" id="adminSearch" placeholder="🔍 搜尋班別 / 學號 / 姓名 Search class / number / name…" aria-label="搜尋學生 Search students" />
+        <select id="adminSort" aria-label="排列方式 Sort by">
+          <option value="score">按積分排列 Sort by score</option>
+          <option value="accuracy">按準確率排列 Sort by accuracy</option>
+          <option value="recent">按最近活動排列 Sort by recent activity</option>
+          <option value="name">按班別學號排列 Sort by class and number</option>
+        </select>
+        <button class="bigbtn blue" id="downloadCsvBtn" type="button">⬇️ 下載 CSV 記錄 <span class="en">Download CSV</span></button>
+        <button class="bigbtn" id="adminLockBtn" type="button">🔒 鎖定後台 <span class="en">Lock</span></button>
+        <button class="bigbtn yellow" id="adminRefreshBtn" type="button">🔄 重新整理記錄 <span class="en">Refresh records</span></button>
+      </div>
+      <p class="reg-status" id="adminMsg" aria-live="polite"></p>
+
+      <div class="summary-grid" id="adminSummary"></div>
+
+      <div class="panel">
+        <h3>🎯 全班最常答錯 Common Mistakes</h3>
+        <p>按答錯次數排列，方便老師重溫講解。<span class="en-sub">Ranked by wrong attempts, so teachers can reteach the trickiest points.</span></p>
+        <div id="adminWeak"></div>
+      </div>
+
+      <div class="panel">
+        <h3>🗺️ 各關進度 Level Progress</h3>
+        <p>每關有多少學生已開始、已完成，以及完成學生的平均第一次答對題數。<span class="en-sub">How many students have started and finished each level, and the average first-try score of those who finished.</span></p>
+        <div class="level-overview" id="adminLevels"></div>
+      </div>
+
+      <h3 class="section-title">👥 學生記錄 Student Records</h3>
+      <div class="student-admin-grid" id="adminStudents"></div>
+
+      <p class="session-note">📌 後台讀取老師記錄表中模式為 Verb Adventure 的記錄；每完成 10 題和完成一關時會自動傳送。下載 CSV 可以另存一份。<span class="en-sub">This dashboard reads the Verb Adventure records from the teacher's record sheet. Results are sent automatically every 10 questions and at the end of each level. Download the CSV to keep a copy.</span></p>
+    </div>
+  </section>
+</main>
+
+<footer>動詞大冒險 Verb Adventure · 10 關 Levels × 每關 100 題 Questions each · 成績自動記錄到老師的記錄表 Results are saved automatically to the teacher's record sheet</footer>
+
+<div class="overlay" id="overlay" role="dialog" aria-modal="true">
+  <div class="result">
+    <div class="trophy" id="resultIcon">🏆</div>
+    <h2 id="resultTitle">完成！Completed!</h2>
+    <div class="stars" id="resultStars"></div>
+    <p id="resultText"></p>
+    <p class="reg-status" id="recordStatus" aria-live="polite"></p>
+    <div class="btns">
+      <button class="bigbtn primary" id="resultNext" type="button">下一關 <span class="en">Next level</span> ➡️</button>
+      <button class="bigbtn" id="resultHome" type="button">🗺️ 回關卡地圖 <span class="en">Level map</span></button>
+      <button class="bigbtn yellow" id="resultAgain" type="button">🔁 再玩一次 <span class="en">Play again</span></button>
+    </div>
+  </div>
+</div>
+
+<script>
+"use strict";
+/* ============================================================
+   動詞大冒險 Verb Adventure
+   10 levels x 100 questions, generated from a verb bank.
+   ============================================================ */
+
+/* ---------- helpers ---------- */
+function mulberry32(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;var t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+function shuffled(arr,seed){var a=arr.slice(),r=mulberry32(seed);for(var i=a.length-1;i>0;i--){var j=Math.floor(r()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");}
+function cap(s){return s.charAt(0).toUpperCase()+s.slice(1);}
+function norm(s){return String(s).toLowerCase().replace(/[’']/g,"").replace(/[.!?,]/g,"").replace(/\s+/g," ").trim();}
+
+/* ---------- verb form rules ---------- */
+var DOUBLE={stop:1,drop:1,swim:1,run:1,sit:1,cut:1,put:1,hit:1,set:1,shut:1,get:1,begin:1,forget:1,clap:1,hop:1,dig:1,let:1,win:1};
+function ingForm(b){
+  if(/ie$/.test(b))return b.slice(0,-2)+"ying";
+  if(DOUBLE[b])return b+b.slice(-1)+"ing";
+  if(/[^aeiou]e$/.test(b)&&b!=="be")return b.slice(0,-1)+"ing";
+  return b+"ing";
+}
+function pastRegular(b){
+  if(DOUBLE[b])return b+b.slice(-1)+"ed";
+  if(/[^aeiou]y$/.test(b))return b.slice(0,-1)+"ied";
+  if(/e$/.test(b))return b+"d";
+  return b+"ed";
+}
+function thirdS(b){
+  if(b==="have")return "has";
+  if(/(s|x|z|ch|sh|o)$/.test(b))return b+"es";
+  if(/[^aeiou]y$/.test(b))return b.slice(0,-1)+"ies";
+  return b+"s";
+}
+function spellingHint(verb,form){
+  var b=verb.base;
+  if(form==="ing"){
+    if(DOUBLE[b])return "記住："+b+" 要雙寫最後一個字母，再加 -ing。Remember: double the last letter of "+b+", then add -ing.";
+    if(/[^aeiou]e$/.test(b))return "記住："+b+" 先去掉 e，再加 -ing。Remember: drop the e from "+b+", then add -ing.";
+    return b+" 直接加 -ing 就可以了。Just add -ing to "+b+".";
+  }
+  if(form==="past"||form==="pp"){
+    if(verb.kind==="irr")return b+" 是 irregular verb（不規則動詞），不加 -ed。想想動詞表裏 "+b+" 的變化！"+b+" is an irregular verb — do not add -ed. Think of its forms in the verb table!";
+    if(/[^aeiou]y$/.test(b))return "記住："+b+" 把 y 變成 i，再加 -ed。Remember: change the y in "+b+" to i, then add -ed.";
+    if(DOUBLE[b])return "記住："+b+" 要雙寫最後一個字母，再加 -ed。Remember: double the last letter of "+b+", then add -ed.";
+    if(/e$/.test(b))return b+" 尾有 e，只加 -d。"+b+" ends in e, so just add -d.";
+    return b+" 直接加 -ed。Just add -ed to "+b+".";
+  }
+  if(form==="pres3"){
+    if(/(s|x|z|ch|sh|o)$/.test(b))return "He/She/It 後面，"+b+" 要加 -es。After he/she/it, add -es to "+b+".";
+    if(/[^aeiou]y$/.test(b))return "He/She/It 後面，"+b+" 把 y 變成 i，再加 -es。After he/she/it, change the y in "+b+" to i and add -es.";
+    return "He/She/It 後面，動詞要加 -s。After he/she/it, add -s to the verb.";
+  }
+  return "";
+}
+
+/* ---------- verb bank: P.4-6 Verb Table 動詞表 (132 verbs) ----------
+   Present / 中文 / Past / Past Participle / Present Participle follow the
+   school table exactly. Extra columns: picture, example complement, flag
+   ("" = used in sentences, "f" = dictation + table only,
+    "x" = table only: are / will). */
+var TABLE_RAW=[
+["be (am, is, are)","是","was (were)","been","being","🌟","happy","f"],
+["answer","回應","answered","answered","answering","💬","the question",""],
+["are","是","were","been","being","🌟","","x"],
+["arrive","到達；到來","arrived","arrived","arriving","🛬","at school",""],
+["ask","問；請求","asked","asked","asking","❓","a question",""],
+["bear","忍受","bore","born (borne)","bearing","💪","the pain",""],
+["beat","打","beat","beaten","beating","🥁","the drum",""],
+["become","變成","became","become","becoming","🌟","a teacher",""],
+["begin","開始","began","begun","beginning","🏁","the lesson",""],
+["bite","咬","bit","bitten","biting","🦷","an apple",""],
+["blow","吹","blew","blown","blowing","🌬️","the candles",""],
+["break","破","broke","broken","breaking","💔","the cup",""],
+["bring","帶來","brought","brought","bringing","🎒","my book to school",""],
+["build","建築；建立","built","built","building","🏗️","a sandcastle",""],
+["can","能；會；可以","could","-","-","🏊","swim","f"],
+["carry","運送；攜帶；抱","carried","carried","carrying","🎒","a heavy bag",""],
+["catch","接住，抓住","caught","caught","catching","🧤","the ball",""],
+["choose","選擇","chose","chosen","choosing","👆","a book",""],
+["clap","拍（手）","clapped","clapped","clapping","👏","loudly",""],
+["clean","把...弄乾淨","cleaned","cleaned","cleaning","🧹","the classroom",""],
+["close","關閉；蓋上","closed","closed","closing","🚪","the door",""],
+["come","來","came","come","coming","👋","to my home",""],
+["cook","烹調，煮","cooked","cooked","cooking","🍳","dinner",""],
+["cost","花費","cost","cost","costing","💰","ten dollars","f"],
+["cross","渡過；使交叉；反對","crossed","crossed","crossing","🚸","the road",""],
+["cry","哭","cried","cried","crying","😢","loudly",""],
+["cut","剪；切","cut","cut","cutting","✂️","the paper",""],
+["dance","跳舞","danced","danced","dancing","💃","on the stage",""],
+["dig","掘（土）；挖（洞，溝等）","dug","dug","digging","⛏️","a hole",""],
+["do","做","did","done","doing","📝","my homework",""],
+["draw","畫，抽出","drew","drawn","drawing","🖍️","a cat",""],
+["drink","飲","drank","drunk","drinking","🥛","some milk",""],
+["drive","駕駛","drove","driven","driving","🚗","a car",""],
+["drop","使滴下；丟下","dropped","dropped","dropping","🎾","the ball",""],
+["eat","食","ate","eaten","eating","🍎","an apple",""],
+["fall","跌下","fell","fallen","falling","🍂","down",""],
+["feel","感覺；摸，觸","felt","felt","feeling","😊","happy",""],
+["find","找到；發現","found","found","finding","🔎","my key",""],
+["finish","結束；完成","finished","finished","finishing","✅","my homework",""],
+["fly","飛","flew","flown","flying","✈️","to Japan",""],
+["forget","忘記","forgot","forgotten","forgetting","😅","the homework",""],
+["forgive","寬恕","forgave","forgiven","forgiving","🤝","my friend",""],
+["freeze","結冰；感到極冷","froze","frozen","freezing","🥶","in the cold",""],
+["get","獲得；捉住","got","got","getting","🎁","a present",""],
+["give","給","gave","given","giving","🎁","a present to Mum",""],
+["go","去","went","gone","going","🚶‍♂️","to the park",""],
+["grow","生長","grew","grown","growing","🌻","tall",""],
+["hang","把...掛起","hung","hung","hanging","🖼️","a picture",""],
+["happen","（偶然）發生","happened","happened","happening","🎲","","f"],
+["has / have","有","had","had","having","📕","a new book",""],
+["hate","仇恨；憎恨","hated","hated","hating","😖","spiders",""],
+["hear","聽見","heard","heard","hearing","👂","a noise",""],
+["hide","躲藏","hid","hidden","hiding","🙈","behind the tree",""],
+["hit","打；打擊","hit","hit","hitting","🏏","the ball",""],
+["hop","跳過，躍過（人）單足跳","hopped","hopped","hopping","🐰","over the rope",""],
+["hurt","疼痛","hurt","hurt","hurting","🤕","my leg","f"],
+["know","知道；認識","knew","known","knowing","🧠","Tom",""],
+["invite","邀請","invited","invited","inviting","✉️","my friends",""],
+["jump","跳","jumped","jumped","jumping","🤸","over the rope",""],
+["keep","保管；保持著某一狀態","kept","kept","keeping","📚","the book",""],
+["kick","踢","kicked","kicked","kicking","🦵","the ball",""],
+["laugh","笑","laughed","laughed","laughing","😂","at the joke",""],
+["learn","學習","learnt","learnt / learned","learning","🧠","new words",""],
+["leave","離開；遺下；留下","left","left","leaving","🚪","home",""],
+["lend","把...借給","lent","lent","lending","📚","a book to Tom",""],
+["let","讓","let","let","letting","🚪","the cat in",""],
+["lie","躺下","lay","lain","lying","🛏️","in bed",""],
+["lie","撒謊","lied","lied","lying","🤥","to my friend",""],
+["like","喜歡","liked","liked","-","❤️","ice cream",""],
+["listen","聽","listened","listened","listening","🎧","to music",""],
+["live","住","lived","lived","living","🏡","in Hong Kong",""],
+["look","看；看起來","looked","looked","looking","👀","at the picture",""],
+["may","可能","might","-","-","🚪","go home","f"],
+["mend","修理；修補","mended","mended","mending","🔧","the toy",""],
+["mistake","誤解；弄錯","mistook","mistaken","mistaking","❓","my meaning",""],
+["open","開；開始；開業","opened","opened","opening","🔓","the window",""],
+["pay","付，支付","paid","paid","paying","💰","for the book",""],
+["pick","挑選；採摘","picked","picked","picking","🌸","a flower",""],
+["play","玩；演奏","played","played","playing","⚽","football",""],
+["point","指出；指向","pointed","pointed","pointing","👉","at the board",""],
+["put","放，擺；寫上","put","put","putting","📦","the book on the desk",""],
+["reach","抵達；達到","reached","reached","reaching","🏁","the school",""],
+["read","閱讀","read","read","reading","📖","a story book",""],
+["repair","修理；修補","repaired","repaired","repairing","🔧","the car",""],
+["ride","騎","rode","ridden","riding","🚲","a bicycle",""],
+["ring","響","rang","rung","ringing","🔔","the bell",""],
+["rise","上升","rose","risen","rising","🌅","early",""],
+["run","走","ran","run","running","🏃","in the park",""],
+["sail","航行","sailed","sailed","sailing","⛵","on the sea",""],
+["say","說","said","said","saying","💬","hello",""],
+["see","看","saw","seen","seeing","👀","a rainbow",""],
+["sell","賣","sold","sold","selling","🏪","cakes",""],
+["send","發送，寄","sent","sent","sending","✉️","a card",""],
+["shake","握（手），震動","shook","shaken","shaking","🤝","hands with Tom",""],
+["shine","發光；照耀","shone","shone","shining","☀️","brightly",""],
+["shoot","發射；放射；拍攝","shot","shot","shooting","🏹","an arrow",""],
+["show","顯示；上演；帶領","showed","shown","showing","🎭","a picture",""],
+["shut","關上","shut","shut","shutting","🚪","the door",""],
+["sing","歌唱","sang","sung","singing","🎤","a song",""],
+["sink","沈沒","sank","sunk","sinking","🚢","in the water",""],
+["sit","坐","sat","sat","sitting","🪑","on the chair",""],
+["sleep","睡，睡覺","slept","slept","sleeping","😴","in bed",""],
+["speak","說話","spoke","spoken","speaking","🗣️","English",""],
+["spell","用字母拼；拼寫","spelt","spelt","spelling","🔤","the word",""],
+["stand","站立","stood","stood","standing","🧍","near the door",""],
+["start","開始","started","started","starting","🏁","the game",""],
+["steal","偷","stole","stolen","stealing","🦹","a pen","f"],
+["stop","停止","stopped","stopped","stopping","🛑","at the red light",""],
+["study","學習；用功","studied","studied","studying","📚","English",""],
+["swear","發誓","swore","sworn","swearing","✋","to tell the truth",""],
+["sweep","打掃","swept","swept","sweeping","🧹","the floor",""],
+["swim","游泳","swam","swum","swimming","🏊","in the pool",""],
+["switch","打開（或關掉）...的開關","switched","switched","switching","💡","on the light",""],
+["take","取","took","taken","taking","📕","the book",""],
+["teach","教","taught","taught","teaching","👩‍🏫","English",""],
+["tear","撕裂","tore","torn","tearing","📄","the paper",""],
+["tell","告訴","told","told","telling","📣","a story",""],
+["think","想；認為","thought","thought","thinking","🤔","about the answer",""],
+["throw","投擲","threw","thrown","throwing","🤾","the ball",""],
+["turn","旋動；翻","turned","turned","turning","📖","the page",""],
+["use","用","used","used","using","✏️","a pencil",""],
+["visit","參觀；拜訪；探望","visited","visited","visiting","🏠","grandma",""],
+["wake","醒來；喚醒","woke","woken","waking","⏰","up early",""],
+["walk","走；散步","walked","walked","walking","🚶","to school",""],
+["want","想","wanted","wanted","wanting","🎁","a toy car",""],
+["wash","洗","washed","washed","washing","🧼","the dishes",""],
+["wear","穿著","wore","worn","wearing","🧢","a hat",""],
+["will","將會","would","-","-","🚀","","x"],
+["win","獲勝；成功","won","won","winning","🏆","the game",""],
+["wind","轉動（把手）；搖","wound","wound","winding","🕰️","the clock",""],
+["work","工作；勞動","worked","worked","working","💼","in a hospital",""],
+["write","寫","wrote","written","writing","✍️","a letter",""]
+];
+function splitAlt(display){
+  var m=display.match(/^([a-z]+) \(([a-z]+)\)$/);
+  if(m)return [m[1],m[2]];
+  if(display.indexOf(" / ")>-1){var parts=display.split(" / ");return [parts[0],parts[1]];}
+  return [display,null];
+}
+var PRES3_SPECIAL={be:"is",are:"are",can:"can",may:"may",will:"will"};
+var TABLE_ALL=TABLE_RAW.map(function(r,i){
+  var base=r[0]==="has / have"?"have":r[0].split(" ")[0];
+  var past=splitAlt(r[2]),pp=splitAlt(r[3]);
+  var v={no:i+1,present:r[0],base:base,zh:r[1],
+    pastDisplay:r[2],ppDisplay:r[3],ingDisplay:r[4],
+    past:past[0],pastAlt:past[1],pp:pp[0],ppAlt:pp[1],ing:r[4],
+    pic:r[5],comp:r[6],flag:r[7]};
+  v.pres3=PRES3_SPECIAL[base]||thirdS(base);
+  v.modal=(base==="can"||base==="may"||base==="will");
+  v.kind=(v.past===pastRegular(base)&&v.pp===v.past)?"reg":"irr";
+  v.sent=(v.flag==="");
+  v.tableOnly=(v.flag==="x");
+  return v;
+});
+var REG=TABLE_ALL.filter(function(v){return !v.tableOnly&&v.kind==="reg";});
+var IRR=TABLE_ALL.filter(function(v){return !v.tableOnly&&v.kind==="irr";});
+var ALL=TABLE_ALL.filter(function(v){return v.sent;});
+/* verbs that can go with since / for (long-time actions) */
+var DURATIVE={live:1,study:1,work:1,know:1,play:1,teach:1,learn:1,sleep:1,stand:1,sit:1,keep:1,like:1,hate:1};
+/* stative verbs: no -ing sentences, no "already" perfect */
+var STATIVE={like:1,hate:1,know:1,want:1};
+var DURATIVE_VERBS=ALL.filter(function(v){return DURATIVE[v.base];});
+var ACTION_VERBS=ALL.filter(function(v){return !STATIVE[v.base];});
+
+/* ---------- Chinese meanings for every phrase / sentence (中英對照) ---------- */
+var COMP_ZH={"English":"英文","TV":"電視","Tom":"Tom","a balloon":"一個氣球","a bicycle":"一輛單車","a book":"一本書","a bus":"巴士","a cake":"一個蛋糕","a car":"一輛車","a card":"一張卡","a cat":"一隻貓","a diary":"日記","a flower":"一朵花","a hat":"一頂帽子","a heavy bag":"一個重袋","a letter":"一封信","a new bag":"一個新袋","a new pen":"一支新筆","a noise":"噪音","a pencil":"一支鉛筆","a picnic":"野餐","a picture":"一幅圖畫","a present to Mum":"一份禮物給媽媽","a question":"一條問題","a rainbow":"一道彩虹","a sandcastle":"一座沙堡","a song":"一首歌","a story":"一個故事","a story book":"一本故事書","a teacher":"一位老師","a toy car":"一輛玩具車","a tree":"一棵樹","about the answer":"答案","again":"再一次","an apple":"一個蘋果","at me":"我","at the board":"黑板","at the joke":"那個笑話","at the picture":"圖畫","at the red light":"在紅燈前","breakfast":"早餐","cakes":"蛋糕","dinner":"晚餐","down":"下","football":"足球","for food":"食物","for the book":"那本書","for the bus":"巴士","grandma":"祖母","happy":"開心","hello":"你好","home":"家","ice cream":"雪糕","in Hong Kong":"在香港","in a hospital":"在醫院","in bed":"在床上","in the park":"在公園","in the playground":"在操場","in the pool":"在泳池","loudly":"大聲地","my book to school":"我的書去學校","my family":"我的家人","my friend":"我的朋友","my homework":"我的功課","my key":"我的鑰匙","my mum":"我媽媽","my pen":"我的筆","my room":"我的房間","my teeth":"我的牙齒","near the door":"在門邊","new words":"新詞語","on the chair":"在椅子上","on the stage":"在舞台上","over the rope":"過繩子","some milk":"一些牛奶","tall":"高","the ball":"球","the book on the desk":"書在桌上","the box":"箱子","the cart":"手推車","the cat in":"貓進來","the classroom":"課室","the cup":"杯子","the dishes":"碗碟","the door":"門","the flowers":"花朵","the game":"比賽","the homework":"功課","the lesson":"這一課","the paper":"紙","the piano":"鋼琴","the question":"問題","the rope":"繩子","the stars":"星星","the story":"那個故事","the table":"桌子","the window":"窗戶","time with family":"時間和家人","to Japan":"去日本","to music":"音樂","to my home":"到我家","to my teacher":"老師","to school":"去學校","to the park":"公園","up early":"早","with my friends":"和朋友","the pain":"痛楚","the drum":"鼓","the candles":"蠟燭","swim":"游泳","ten dollars":"十元","the road":"馬路","a hole":"一個洞","in the cold":"在寒冷中","a present":"一份禮物","a new book":"一本新書","spiders":"蜘蛛","behind the tree":"在樹後","my leg":"我的腿","my friends":"我的朋友們","the book":"書本","a book to Tom":"一本書給Tom","to my friend":"對我的朋友","go home":"回家","the toy":"玩具","my meaning":"我的意思","the school":"學校","the bell":"鈴","early":"早","on the sea":"在海上","hands with Tom":"與Tom的手","brightly":"明亮地","an arrow":"一支箭","in the water":"在水中","the word":"那個詞語","to tell the truth":"說真話","the floor":"地板","on the light":"電燈","the page":"那一頁","the clock":"時鐘","at school":"在學校","happy":"開心","the car":"車輛","a pen":"一支筆"};
+var PHRASE_ZH={be:"開心",bear:"忍受痛楚",beat:"打鼓",blow:"吹蠟燭",break:"打破杯子",build:"建立一座沙堡",can:"能游泳",carry:"攜帶一個重袋",clap:"大聲拍手",clean:"清潔課室",cross:"過馬路",drop:"丟下球",fall:"跌下",finish:"完成我的功課",freeze:"感到極冷",hang:"把一幅圖畫掛起",happen:"發生",hate:"憎恨蜘蛛",hide:"躲在樹後",hop:"單足跳過繩子",hurt:"腿疼痛",know:"認識Tom",lend:"把一本書借給Tom",may:"可以回家",point:"指向黑板",ring:"搖鈴",rise:"早起",sail:"在海上航行",shake:"與Tom握手",shine:"明亮地發光",sing:"唱一首歌",sink:"在水中沈沒",speak:"說英文",spell:"拼寫那個詞語",swear:"發誓說真話",switch:"開燈",turn:"翻那一頁",visit:"探望祖母",wind:"給時鐘上鏈",arrive:"到達學校",dig:"掘一個洞",become:"變成一位老師",laugh:"因笑話而笑",smile:"對我微笑",cry:"哭得很大聲",shout:"大聲叫喊",stop:"停在紅燈前",talk:"跟老師說話",shop:"買食物",skip:"在操場跳繩",chat:"和朋友聊天",dance:"在舞台上跳舞",work:"在醫院工作",water:"給花朵澆水",try:"再試一次",run:"在公園跑步",swim:"在泳池游泳",sit:"坐在椅子上",stand:"站在門邊",sleep:"在床上睡覺",wake:"早些醒來",get:"獲得一份禮物",bring:"把我的書帶回學校",keep:"保管書本",spend:"和家人共度時光",let:"讓貓進來",put:"把書放在桌上",give:"把禮物送給媽媽",take:"取書本",have:"有一本新書",wear:"戴一頂帽子",grow:"長高",set:"擺好餐桌",pay:"為那本書付款",understand:"明白這一課",begin:"開始這一課"};
+function compZh(v){return COMP_ZH[v.comp]||v.comp;}
+function phraseZh(v){
+  if(v.base==="lie")return v.comp==="in bed"?"躺在床上":"對朋友撒謊";
+  return PHRASE_ZH[v.base]||(v.zh.split(/[／，；]/)[0]+compZh(v));
+}
+var SUBJ_ZH={"I":"我","You":"你","He":"他","She":"她","We":"我們","They":"他們","My mum":"我媽媽","My dad":"我爸爸","My sister":"我的姊妹","My brother":"我的兄弟","The children":"孩子們","The cat":"那隻貓"};
+var OBJ_ZH={me:"我",you:"你",him:"他",her:"她",us:"我們",them:"他們",it:"它"};
+var IND_ZH={"every day":"每天","every morning":"每天早上","on Sundays":"每星期日","every week":"每星期","always":"總是","yesterday":"昨天","last night":"昨晚","last week":"上星期","last Sunday":"上星期日","two days ago":"兩天前","a week ago":"一星期前","now":"現在","at the moment":"此刻","just":"剛剛","already":"已經","since 2020":"自 2020 年起","since last year":"自去年起","since Monday":"自星期一起","since September":"自九月起","for two years":"兩年了","for three months":"三個月了","for a long time":"很久了","for five years":"五年了","tomorrow":"明天","next week":"下星期","soon":"不久之後","this Sunday":"今個星期日","next month":"下個月","tonight":"今晚","this weekend":"今個週末","this afternoon":"今天下午","at this time tomorrow":"明天這個時間","at eight o'clock last night":"昨晚八點","yet":"還未","ever":"曾經"};
+function ingPhrase(P){return P.charAt(0)==="在"?P:"正在"+P;}
+function sentenceGloss(verb,subj,tenseKey,indicator){
+  var S=SUBJ_ZH[subj.n]||subj.n,P=phraseZh(verb),T=IND_ZH[indicator]||indicator||"";
+  switch(tenseKey){
+    case "pres":return indicator==="always"?S+"總是"+P+"。":S+T+P+"。";
+    case "past":return S+T+P+"了。";
+    case "cont":return S+(indicator==="at the moment"?"此刻":"現在")+ingPhrase(P)+"。";
+    case "pastcont":return indicator==="last night"?("昨晚媽媽打電話給"+(OBJ_ZH[subj.obj]||"他")+"時，"+S+ingPhrase(P)+"。"):("昨晚八點，"+S+ingPhrase(P)+"。");
+    case "perf":return indicator==="just"?S+"剛剛"+P+"了。":S+"已經"+P+"了。";
+    case "perfSince":return S+T+"一直"+P+"。";
+    case "perfFor":return S+P+"已經"+T+"。";
+    case "will":return S+T+"會"+P+"。";
+    case "goingto":return S+"計劃"+T+P+"。";
+    case "willcont":return "明天這個時間，"+S+"將會"+ingPhrase(P)+"。";
+    case "negPast":return S+T+"沒有"+P+"。";
+    case "negPerf":return S+"還未"+P+"。";
+    case "negWill":return S+T+"不會"+P+"。";
+    case "qPerf":return indicator==="ever"?("你曾經"+P+"嗎？"):(S+P+"了嗎？");
+    case "qPast":return S+T+P+"了嗎？";
+    case "qWill":return S+T+"會"+P+"嗎？";
+  }
+  return S+P+"。";
+}
+function paragraphGloss(verb,who,tenseKey,hard){
+  var N=who.n,he=who.pron==="he",P=phraseZh(verb);
+  var pron=he?"他":"她",poss=he?"他的":"她的",obj=he?"他":"她";
+  var extra=hard?pron+"對此感到很開心。":"";
+  switch(tenseKey){
+    case "past":return "上星期日，"+N+" 很忙。"+pron+"早上"+P+"。之後，"+pron+"好好休息。"+extra;
+    case "pres":return N+" 是個好學生。"+pron+"每天"+P+"。"+pron+"感到開心又健康。"+extra;
+    case "cont":return "看看 "+N+"！"+pron+"現在很忙。"+pron+"此刻"+ingPhrase(P)+"。請不要打擾"+obj+"。"+extra;
+    case "perf":return N+" 現在有空了。"+pron+"已經"+P+"了。現在"+pron+"可以和"+poss+"朋友玩。"+extra;
+    case "will":return "明天是假期。"+N+" 有一個計劃。"+pron+"會和家人一起"+P+"。那將會是愉快的一天。"+extra;
+    case "goingto":return N+" 正在準備。今個週末，"+pron+"計劃"+P+"。"+pron+"很期待。"+extra;
+    case "pastcont":return "昨晚八點，"+N+" 在家。媽媽打電話給"+obj+"時，"+pron+ingPhrase(P)+"。"+pron+"很快接了電話。"+extra;
+    case "perfSince":return N+" 有一個好習慣。"+pron+"自 2020 年起一直"+P+"。"+pron+"想繼續保持。"+extra;
+    case "perfFor":return N+" 很有經驗。"+pron+P+"已經三年了。每個人都向"+obj+"求助。"+extra;
+    case "willcont":return "明天這個時間，"+N+" 將會很忙。"+pron+"將會"+ingPhrase(P)+"。請稍後再打電話給"+obj+"。"+extra;
+  }
+  return N+" "+P+"。";
+}
+
+/* ---------- subjects ---------- */
+var SUBJECTS=[
+ {n:"I",p:1,pl:false,pron:"I",obj:"me",poss:"my"},
+ {n:"You",p:2,pl:false,pron:"you",obj:"you",poss:"your"},
+ {n:"He",p:3,pl:false,pron:"he",obj:"him",poss:"his"},
+ {n:"She",p:3,pl:false,pron:"she",obj:"her",poss:"her"},
+ {n:"We",p:1,pl:true,pron:"we",obj:"us",poss:"our"},
+ {n:"They",p:3,pl:true,pron:"they",obj:"them",poss:"their"},
+ {n:"Tom",p:3,pl:false,pron:"he",obj:"him",poss:"his"},
+ {n:"Mary",p:3,pl:false,pron:"she",obj:"her",poss:"her"},
+ {n:"Peter",p:3,pl:false,pron:"he",obj:"him",poss:"his"},
+ {n:"Amy",p:3,pl:false,pron:"she",obj:"her",poss:"her"},
+ {n:"My mum",p:3,pl:false,pron:"she",obj:"her",poss:"her"},
+ {n:"My dad",p:3,pl:false,pron:"he",obj:"him",poss:"his"},
+ {n:"My sister",p:3,pl:false,pron:"she",obj:"her",poss:"her"},
+ {n:"My brother",p:3,pl:false,pron:"he",obj:"him",poss:"his"},
+ {n:"The children",p:3,pl:true,pron:"they",obj:"them",poss:"their"}
+];
+function beNow(s){return s.p===1&&!s.pl?"am":(s.pl||s.p===2?"are":"is");}
+function bePast(s){return (s.pl||s.p===2)?"were":"was";}
+function haveAux(s){return (s.p===3&&!s.pl)?"has":"have";}
+function presForm(s,v){return (s.p===3&&!s.pl)?v.pres3:v.base;}
+
+/* ---------- tense info: label, timeline, hint ---------- */
+var TENSE={
+ pres:{zh:"現在簡單式",en:"Present Simple",tl:["now"],rule:"時間詞是 every day / usually，說的是習慣，用現在式。He / She / It 後面動詞要加 -s / -es。",ruleEn:"every day / usually = a habit. Use the present simple. Add -s/-es after he/she/it."},
+ past:{zh:"過去簡單式",en:"Past Simple",tl:["past"],rule:"時間詞是 yesterday / last week / ago，事情已經發生，用過去式。",ruleEn:"yesterday / last week / ago = finished. Use the past tense."},
+ cont:{zh:"現在進行式",en:"Present Continuous",tl:["now"],rule:"時間詞是 now / at the moment，事情正在發生，用 am / is / are + -ing。",ruleEn:"now / at the moment = happening now. Use am/is/are + -ing."},
+ pastcont:{zh:"過去進行式",en:"Past Continuous",tl:["past"],rule:"說的是過去某個時間正在做的事，用 was / were + -ing。",ruleEn:"An action in progress at a past time: was/were + -ing."},
+ perf:{zh:"現在完成式",en:"Present Perfect",tl:["past","now"],rule:"時間詞是 already / just / yet，用 have / has + 過去分詞 (past participle)。",ruleEn:"already / just / yet: use have/has + past participle."},
+ perfSince:{zh:"現在完成式 (since)",en:"Present Perfect + since",tl:["past","now"],rule:"since + 開始的時間（since 2020 / since Monday），用 have / has + 過去分詞。",ruleEn:"since + starting point: use have/has + past participle."},
+ perfFor:{zh:"現在完成式 (for)",en:"Present Perfect + for",tl:["past","now"],rule:"for + 一段時間（for two years / for a long time），用 have / has + 過去分詞。",ruleEn:"for + a period of time: use have/has + past participle."},
+ will:{zh:"將來式 will",en:"Future: will",tl:["future"],rule:"時間詞是 tomorrow / next week，將來才做的事，用 will + 原形動詞。",ruleEn:"tomorrow / next week = future. Use will + base verb."},
+ goingto:{zh:"將來式 going to",en:"Future: going to",tl:["future"],rule:"已經計劃好將來做的事，用 am / is / are going to + 原形動詞。",ruleEn:"A plan for the future: am/is/are going to + base verb."},
+ willcont:{zh:"將來進行式",en:"Future Continuous",tl:["future"],rule:"At this time tomorrow = 明天這個時間正在做，用 will be + -ing。",ruleEn:"At this time tomorrow: use will be + -ing."},
+ negPast:{zh:"過去式否定句",en:"Past Negative",tl:["past"],rule:"did not 後面要用原形動詞，不用過去式！",ruleEn:"After did not, use the base verb."},
+ negPerf:{zh:"完成式否定句",en:"Perfect Negative",tl:["past","now"],rule:"have / has not + 過去分詞，句尾常有 yet。",ruleEn:"have/has not + past participle, often with yet."},
+ negWill:{zh:"將來式否定句",en:"Future Negative",tl:["future"],rule:"will not 後面要用原形動詞。",ruleEn:"After will not, use the base verb."},
+ qPerf:{zh:"完成式問句",en:"Perfect Question",tl:["past","now"],rule:"Have / Has ... ever / yet？問句裏用過去分詞。",ruleEn:"Have/Has ... ever/yet? Use the past participle."},
+ qPast:{zh:"過去式問句",en:"Past Question",tl:["past"],rule:"Did 後面要用原形動詞，不用過去式！",ruleEn:"After Did, use the base verb."},
+ qWill:{zh:"將來式問句",en:"Future Question",tl:["future"],rule:"Will 後面要用原形動詞。",ruleEn:"After Will, use the base verb."},
+ formPast:{zh:"過去式",en:"Past Tense",tl:["past"],rule:"寫出這個動詞的過去式。",ruleEn:"Write the past tense of the verb."},
+ formPp:{zh:"過去分詞",en:"Past Participle",tl:["past","now"],rule:"寫出過去分詞，它跟在 have / has 後面。",ruleEn:"Write the past participle. It goes after have/has."},
+ formIng:{zh:"-ing 形式",en:"-ing Form",tl:["now"],rule:"寫出 -ing 形式，它跟在 am / is / are 後面。",ruleEn:"Write the -ing form. It goes after am/is/are."},
+ formPres3:{zh:"現在式 (He/She/It)",en:"Present: he/she/it",tl:["now"],rule:"He / She / It 後面，動詞要加 -s 或 -es。",ruleEn:"After he/she/it, add -s or -es to the verb."}
+};
+
+/* ---------- sentence builders ----------
+   Each returns {html, plain, answer, indicator} with ____ as the blank.
+   The time indicator is wrapped in <mark> so students can spot it. */
+function mkQ(verb,tenseKey,html,answer,indicator){
+  var plain=html.replace(/<[^>]+>/g,"").replace("____",answer).replace(/\s\([a-z]+\)/g,"");
+  return {verb:verb,tense:tenseKey,html:html,answer:answer,indicator:indicator||"",speak:plain,type:"type"};
+}
+function buildSentence(verb,subj,tenseKey,variant){
+  var S=subj.n, sLow=(["I","Tom","Mary","Peter","Amy"].indexOf(subj.n)>-1)?subj.n:subj.n.charAt(0).toLowerCase()+subj.n.slice(1);
+  var comp=verb.comp, base=" ("+verb.base+")";
+  var ind,ans;
+  switch(tenseKey){
+    case "pres":
+      ind=["every day","every morning","on Sundays","every week"][variant%4];
+      if(variant%5===4)return mkQ(verb,tenseKey,S+" <mark>always</mark> ____"+base+" "+comp+".",presForm(subj,verb),"always");
+      return mkQ(verb,tenseKey,S+" ____"+base+" "+comp+" <mark>"+ind+"</mark>.",presForm(subj,verb),ind);
+    case "past":
+      ind=["yesterday","last night","last week","last Sunday","two days ago","a week ago"][variant%6];
+      if(variant%3===2)return mkQ(verb,tenseKey,"<mark>"+cap(ind)+"</mark>, "+sLow+" ____"+base+" "+comp+".",verb.past,ind);
+      return mkQ(verb,tenseKey,S+" ____"+base+" "+comp+" <mark>"+ind+"</mark>.",verb.past,ind);
+    case "cont":
+      ans=beNow(subj)+" "+verb.ing;
+      if(variant%2===0)return mkQ(verb,tenseKey,"Look! "+cap(sLow)+" ____"+base+" "+comp+" <mark>now</mark>.",ans,"now");
+      return mkQ(verb,tenseKey,S+" ____"+base+" "+comp+" <mark>at the moment</mark>.",ans,"at the moment");
+    case "pastcont":
+      ans=bePast(subj)+" "+verb.ing;
+      if(variant%2===0)return mkQ(verb,tenseKey,"<mark>At eight o'clock last night</mark>, "+sLow+" ____"+base+" "+comp+".",ans,"at eight o'clock last night");
+      return mkQ(verb,tenseKey,S+" ____"+base+" "+comp+" when Mum called "+subj.obj+" <mark>last night</mark>.",ans,"last night");
+    case "perf":
+      if(variant%3===1)return mkQ(verb,tenseKey,S+" "+haveAux(subj)+" <mark>just</mark> ____"+base+" "+comp+".",verb.pp,"just");
+      if(variant%3===2)return mkQ(verb,tenseKey,S+" ____"+base+" "+comp+" <mark>already</mark>.",haveAux(subj)+" "+verb.pp,"already");
+      return mkQ(verb,tenseKey,S+" ____"+base+" "+comp+" <mark>already</mark>.",haveAux(subj)+" "+verb.pp,"already");
+    case "perfSince":
+      ind=["since 2020","since last year","since Monday","since September"][variant%4];
+      return mkQ(verb,tenseKey,S+" ____"+base+" "+comp+" <mark>"+ind+"</mark>.",haveAux(subj)+" "+verb.pp,ind);
+    case "perfFor":
+      ind=["for two years","for three months","for a long time","for five years"][variant%4];
+      return mkQ(verb,tenseKey,S+" ____"+base+" "+comp+" <mark>"+ind+"</mark>.",haveAux(subj)+" "+verb.pp,ind);
+    case "will":
+      ind=["tomorrow","next week","soon","this Sunday","next month"][variant%5];
+      return mkQ(verb,tenseKey,S+" ____"+base+" "+comp+" <mark>"+ind+"</mark>.","will "+verb.base,ind);
+    case "goingto":
+      ind=["tonight","this weekend","tomorrow","this afternoon"][variant%4];
+      return mkQ(verb,tenseKey,S+" ____"+base+" "+comp+" <mark>"+ind+"</mark>.",beNow(subj)+" going to "+verb.base,ind);
+    case "willcont":
+      return mkQ(verb,tenseKey,"<mark>At this time tomorrow</mark>, "+sLow+" ____"+base+" "+comp+".","will be "+verb.ing,"at this time tomorrow");
+    case "negPast":
+      ind=["yesterday","last week","last night"][variant%3];
+      return mkQ(verb,tenseKey,S+" did not ____"+base+" "+comp+" <mark>"+ind+"</mark>.",verb.base,ind);
+    case "negPerf":
+      return mkQ(verb,tenseKey,S+" "+haveAux(subj)+" not ____"+base+" "+comp+" <mark>yet</mark>.",verb.pp,"yet");
+    case "negWill":
+      ind=["tomorrow","next week"][variant%2];
+      return mkQ(verb,tenseKey,S+" will not ____"+base+" "+comp+" <mark>"+ind+"</mark>.",verb.base,ind);
+    case "qPerf":
+      if(variant%2===0)return mkQ(verb,tenseKey,"Have you <mark>ever</mark> ____"+base+" "+comp+"?",verb.pp,"ever");
+      return mkQ(verb,tenseKey,cap(haveAux(subj))+" "+sLow+" ____"+base+" "+comp+" <mark>yet</mark>?",verb.pp,"yet");
+    case "qPast":
+      ind=["last week","yesterday","last Sunday"][variant%3];
+      return mkQ(verb,tenseKey,"Did "+sLow+" ____"+base+" "+comp+" <mark>"+ind+"</mark>?",verb.base,ind);
+    case "qWill":
+      ind=["tomorrow","next week"][variant%2];
+      return mkQ(verb,tenseKey,"Will "+sLow+" ____"+base+" "+comp+" <mark>"+ind+"</mark>?",verb.base,ind);
+  }
+  return mkQ(verb,"past",S+" ____"+base+" "+comp+" <mark>yesterday</mark>.",verb.past,"yesterday");
+}
+
+/* paragraph frames for levels 5-6 (multiple choice) */
+var PARA_NAMES=[
+ {n:"Tom",pron:"he",obj:"him",poss:"his"},{n:"Mary",pron:"she",obj:"her",poss:"her"},
+ {n:"Peter",pron:"he",obj:"him",poss:"his"},{n:"Amy",pron:"she",obj:"her",poss:"her"},
+ {n:"Ken",pron:"he",obj:"him",poss:"his"},{n:"Lily",pron:"she",obj:"her",poss:"her"},
+ {n:"Ben",pron:"he",obj:"him",poss:"his"},{n:"May",pron:"she",obj:"her",poss:"her"}
+];
+function buildParagraph(verb,who,tenseKey,hard){
+  var N=who.n,P=cap(who.pron),p=who.pron,comp=verb.comp,base=" ("+verb.base+")";
+  var subj={n:N,p:3,pl:false,pron:who.pron,obj:who.obj,poss:who.poss};
+  var extra=hard?" "+P+" feels very happy about it.":"";
+  switch(tenseKey){
+    case "past":
+      return mkQ(verb,tenseKey,"<mark>Last Sunday</mark>, "+N+" had a busy day. "+P+" ____"+base+" "+comp+" in the morning. After that, "+p+" had a good rest."+extra,verb.past,"last Sunday");
+    case "pres":
+      return mkQ(verb,tenseKey,N+" is a good student. "+P+" ____"+base+" "+comp+" <mark>every day</mark>. "+P+" feels happy and healthy."+extra,verb.pres3,"every day");
+    case "cont":
+      return mkQ(verb,tenseKey,"Look at "+N+"! "+P+" is very busy <mark>now</mark>. "+P+" ____"+base+" "+comp+" <mark>at the moment</mark>. Please do not disturb "+who.obj+"."+extra,"is "+verb.ing,"now / at the moment");
+    case "perf":
+      return mkQ(verb,tenseKey,N+" is free now. "+P+" ____"+base+" "+comp+" <mark>already</mark>. Now "+p+" can play with "+who.poss+" friends."+extra,"has "+verb.pp,"already");
+    case "will":
+      return mkQ(verb,tenseKey,"<mark>Tomorrow</mark> is a holiday. "+N+" has a plan. "+P+" ____"+base+" "+comp+" with "+who.poss+" family. It will be a fun day."+extra,"will "+verb.base,"tomorrow");
+    case "goingto":
+      return mkQ(verb,tenseKey,N+" is getting ready. <mark>This weekend</mark>, "+p+" ____"+base+" "+comp+". "+P+" is looking forward to it."+extra,"is going to "+verb.base,"this weekend");
+    case "pastcont":
+      return mkQ(verb,tenseKey,"<mark>At eight o'clock last night</mark>, "+N+" was at home. "+P+" ____"+base+" "+comp+" when Mum called "+who.obj+". "+P+" answered the phone quickly."+extra,"was "+verb.ing,"at eight o'clock last night");
+    case "perfSince":
+      return mkQ(verb,tenseKey,N+" has a good habit. "+P+" ____"+base+" "+comp+" <mark>since 2020</mark>. "+P+" wants to keep it up."+extra,"has "+verb.pp,"since 2020");
+    case "perfFor":
+      return mkQ(verb,tenseKey,N+" is very experienced. "+P+" ____"+base+" "+comp+" <mark>for three years</mark>. Everyone asks "+who.obj+" for help."+extra,"has "+verb.pp,"for three years");
+    case "willcont":
+      return mkQ(verb,tenseKey,"<mark>At this time tomorrow</mark>, "+N+" will be busy. "+P+" ____"+base+" "+comp+". Please call "+who.obj+" later."+extra,"will be "+verb.ing,"at this time tomorrow");
+  }
+  return buildParagraph(verb,who,"past",hard);
+}
+function distractors(q,seed){
+  var v=q.verb,pool=[v.base,v.past,v.pp,v.ing,v.pres3,"has "+v.pp,"have "+v.pp,"is "+v.ing,"was "+v.ing,"will "+v.base,"will be "+v.ing,"is going to "+v.base];
+  var seen={},out=[];
+  pool.forEach(function(x){
+    if(norm(x)===norm(q.answer)||seen[norm(x)])return;
+    /* will + verb and is going to + verb are both correct for the future:
+       never offer one as a distractor for the other */
+    if(/^will [a-z]+$/.test(q.answer)&&/going to/.test(x))return;
+    if(/going to/.test(q.answer)&&/^will [a-z]+$/.test(x))return;
+    seen[norm(x)]=1;out.push(x);
+  });
+  return shuffled(out,seed).slice(0,3);
+}
+
+/* ---------- level definitions ---------- */
+var LEVELS=[
+ {n:1,icon:"🌱",color:"#22a55b",zh:"Regular Verbs 默寫",en:"Regular Verb Forms",tag:"✍️ 默寫 Dictation",
+  desc:"默出動詞表裏 regular verbs（規則動詞）的現在式、過去式、過去分詞和 -ing 形式。",
+  descEn:"Write regular verbs from the verb table in the present, past, past participle and -ing forms.",
+  instruction:"看圖畫和中文，默出動詞的正確形式。記住 regular verbs（規則動詞）加 -ed 的規則！",
+  instructionEn:"Look at the picture and the Chinese. Write the correct form of each regular verb. Remember the -ed rule!"},
+ {n:2,icon:"⭐",color:"#ef5da8",zh:"Irregular Verbs 默寫",en:"Irregular Verb Forms",tag:"✍️ 默寫 Dictation",
+  desc:"默出動詞表裏 irregular verbs（不規則動詞）的現在式、過去式、過去分詞和 -ing 形式，要背熟動詞表！",
+  descEn:"Write irregular verbs from the verb table in the present, past, past participle and -ing forms. Learn the verb table by heart!",
+  instruction:"Irregular verbs（不規則動詞）不加 -ed，要背熟！看圖畫，默出正確形式。",
+  instructionEn:"Irregular verbs do not add -ed. Look at the picture and write the correct form from memory!"},
+ {n:3,icon:"⏰",color:"#1e88e5",zh:"時間詞應用（一）",en:"Time Words in Sentences 1",tag:"🧩 應用 Application",
+  desc:"看時間詞（yesterday、every day、now、already）填入正確時態。",
+  descEn:"Use time words (yesterday, every day, now, already) to choose the right tense.",
+  instruction:"先找黃色的時間詞，再決定時態：yesterday → 過去式，every day → 現在式，now → am/is/are + -ing，already → have/has + 過去分詞。",
+  instructionEn:"Find the yellow time word first: yesterday → past, every day → present, now → am/is/are + -ing, already → have/has + past participle."},
+ {n:4,icon:"🔍",color:"#7c5cd6",zh:"時間詞應用（二）",en:"Time Words in Sentences 2",tag:"🧩 應用 Application",
+  desc:"分辨 since / for / yet / ever 和過去式，挑戰完成式和過去進行式。",
+  descEn:"Tell since / for / yet / ever apart from the past tense. Try the perfect and past continuous.",
+  instruction:"since + 開始時間，for + 一段時間，yet / ever 用完成式；last week / ago 用過去式。小心分辨！",
+  instructionEn:"since + starting point, for + a period of time, yet / ever → perfect; last week / ago → past. Look carefully!"},
+ {n:5,icon:"📖",color:"#ff8a3d",zh:"段落選擇題（一）",en:"Paragraph Choice 1",tag:"🅰️ 選擇題 Multiple Choice",
+  desc:"讀一小段故事，選出正確的動詞形式。",
+  descEn:"Read a short story and choose the correct verb form.",
+  instruction:"讀完整段，找時間詞，再選答案。",
+  instructionEn:"Read the whole paragraph, find the time word, then choose."},
+ {n:6,icon:"📚",color:"#0fa3a3",zh:"段落選擇題（二）",en:"Paragraph Choice 2",tag:"🅰️ 選擇題 Multiple Choice",
+  desc:"較長的段落，混合完成式、將來式和過去進行式。",
+  descEn:"Longer paragraphs mixing perfect, future and past continuous tenses.",
+  instruction:"段落較長，要細心找時間詞：since / for / this weekend / at eight o'clock last night。",
+  instructionEn:"The paragraphs are longer. Look carefully for time words: since / for / this weekend / at eight o'clock last night."},
+ {n:7,icon:"🚀",color:"#e23b3b",zh:"混合時態（一）",en:"Mixed Tenses 1",tag:"🔀 混合 Mixed",
+  desc:"現在、過去、進行、完成和將來式（will / going to）混合出現。",
+  descEn:"Present, past, continuous, perfect and future (will / going to) all mixed together.",
+  instruction:"混合時態！每一題先找時間詞，tomorrow / next week 用將來式 will 或 going to。",
+  instructionEn:"Mixed tenses! Find the time word in every question. tomorrow / next week → will or going to."},
+ {n:8,icon:"🎯",color:"#1565c0",zh:"混合時態（二）",en:"Mixed Tenses 2",tag:"🔀 混合 Mixed",
+  desc:"加入否定句和問句：did not、have not ... yet、Will ...?",
+  descEn:"Negatives and questions: did not, have not ... yet, Will ...?",
+  instruction:"小心否定句和問句：did not / Did / will not / Will 後面用原形動詞！",
+  instructionEn:"Watch out for negatives and questions: use the base verb after did not / Did / will not / Will!"},
+ {n:9,icon:"🏔️",color:"#5e35b1",zh:"混合時態（三）",en:"Mixed Tenses 3",tag:"🔀 混合 Mixed",
+  desc:"加入將來進行式 will be + -ing，全面挑戰。",
+  descEn:"Add the future continuous will be + -ing for a full challenge.",
+  instruction:"At this time tomorrow → will be + -ing。其他時間詞也要看清楚！",
+  instructionEn:"At this time tomorrow → will be + -ing. Check the other time words carefully too!"},
+ {n:10,icon:"👑",color:"#b8860b",zh:"終極挑戰",en:"Final Challenge",tag:"👑 混合 Mixed",
+  desc:"所有時態、問句、否定句大混合，成為動詞大王！",
+  descEn:"All tenses, questions and negatives mixed. Become the Verb King/Queen!",
+  instruction:"終極挑戰！所有時態混合出現，找時間詞、想規則，你可以的！",
+  instructionEn:"Final challenge! All tenses are mixed. Find the time word, think of the rule — you can do it!"}
+];
+
+/* ---------- question generation: exactly 100 per level ---------- */
+function formQuestion(verb,form){
+  var map={past:"formPast",pp:"formPp",ing:"formIng",pres3:"formPres3"};
+  var label={past:"過去式 Past tense",pp:"過去分詞 Past participle",ing:"-ing 形式 -ing form",pres3:"現在式 Present tense (He / She / It)"};
+  var labelZh={past:"過去式",pp:"過去分詞",ing:"-ing 形式",pres3:"現在式（He / She / It 後面）"};
+  var egZh={past:"昨天我"+phraseZh(verb)+"了。",pp:"我已經"+phraseZh(verb)+"了。",ing:"看！我"+ingPhrase(phraseZh(verb))+"。",pres3:"他每天"+phraseZh(verb)+"。"}[form];
+  var ans={past:verb.past,pp:verb.pp,ing:verb.ing,pres3:verb.pres3}[form];
+  var EG_SPECIAL={
+    be:{past:"Yesterday I …… happy.",pp:"I have …… happy.",ing:"Look! I am …… happy.",pres3:"He …… happy every day."},
+    can:{past:"Yesterday I …… swim.",pres3:"He …… swim every day."},
+    may:{past:"Yesterday I …… go home.",pres3:"He …… go home every day."},
+    cost:{past:"It …… ten dollars yesterday.",pp:"It has …… ten dollars.",ing:"Look! It is …… ten dollars.",pres3:"It …… ten dollars."},
+    happen:{past:"It …… yesterday.",pp:"It has …… already.",ing:"Look! It is …… now.",pres3:"It …… every day."},
+    hurt:{past:"Yesterday my leg …….",pp:"My leg has …….",ing:"Look! My leg is …… now.",pres3:"His leg …… every day."},
+    steal:{past:"The thief …… a pen yesterday.",pp:"The thief has …… a pen.",ing:"Look! The thief is …… a pen.",pres3:"The thief …… a pen every day."}
+  };
+  var EG_ZH_SPECIAL={
+    be:{past:"昨天我很開心。",pp:"我一直很開心。",ing:"看！我現在很開心。",pres3:"他每天都很開心。"},
+    can:{past:"昨天我能游泳。",pres3:"他每天都能游泳。"},
+    may:{past:"昨天我可以回家。",pres3:"他每天都可以回家。"},
+    cost:{past:"它昨天花費十元。",pp:"它已經花費十元。",ing:"看！它正在花費十元。",pres3:"它花費十元。"},
+    happen:{past:"它昨天發生了。",pp:"它已經發生了。",ing:"看！它現在正在發生。",pres3:"它每天都發生。"},
+    hurt:{past:"昨天我的腿疼痛。",pp:"我的腿已經疼痛。",ing:"看！我的腿現在正在疼痛。",pres3:"他的腿每天都疼痛。"},
+    steal:{past:"小偷昨天偷了一支筆。",pp:"小偷已經偷了一支筆。",ing:"看！小偷正在偷一支筆。",pres3:"小偷每天都偷一支筆。"}
+  };
+  var eg=(EG_SPECIAL[verb.base]&&EG_SPECIAL[verb.base][form])||{past:"Yesterday I …… "+verb.comp+".",pp:"I have …… "+verb.comp+".",ing:"Look! I am …… "+verb.comp+".",pres3:"He …… "+verb.comp+" every day."}[form];
+  if(EG_ZH_SPECIAL[verb.base]&&EG_ZH_SPECIAL[verb.base][form])egZh=EG_ZH_SPECIAL[verb.base][form];
+  var q=mkQ(verb,map[form],"<b>"+label[form]+"</b>："+verb.base+" → ____<br><span style='font-size:.78em'>"+eg+"</span>",ans,"");
+  q.form=form;
+  q.zh="寫出 "+verb.base+"（"+verb.zh+"）的"+labelZh[form]+"。例句意思："+egZh;
+  if(form==="past"&&verb.pastAlt)q.alt=[verb.pastAlt];
+  if(form==="pp"&&verb.ppAlt)q.alt=[verb.ppAlt];
+  q.speak=verb.base+". "+verb.past+". "+verb.pp+". "+verb.ing+".";
+  return q;
+}
+function genFormLevel(verbs,seed){
+  var forms=["past","pp","ing","pres3"],combos=[];
+  verbs.forEach(function(v){forms.forEach(function(f){
+    var val={past:v.past,pp:v.pp,ing:v.ing,pres3:v.pres3}[f];
+    if(val&&val!=="-")combos.push([v,f]);
+  });});
+  return shuffled(combos,seed).slice(0,100).map(function(c){return formQuestion(c[0],c[1]);});
+}
+function genSentenceLevel(recipe,seed){
+  /* recipe: [[tenseKey,count],...] counts sum to 100 */
+  var qs=[],verbs=shuffled(ALL,seed),vi=0,si=0;
+  recipe.forEach(function(pair){
+    var tense=pair[0],count=pair[1];
+    for(var i=0;i<count;i++){
+      var verb;
+      if(tense==="perfSince"||tense==="perfFor"){
+        verb=DURATIVE_VERBS[(vi*7+i*3)%DURATIVE_VERBS.length];
+      }else if(tense==="cont"||tense==="pastcont"||tense==="willcont"||tense==="perf"){
+        do{verb=verbs[vi%verbs.length];vi++;}while(STATIVE[verb.base]);
+      }else{
+        verb=verbs[vi%verbs.length];vi++;
+      }
+      var subj=SUBJECTS[(si*5+i)%SUBJECTS.length];si++;
+      if(tense==="qPerf"&&i%2===1&&subj.pl)subj=SUBJECTS[6];
+      var q=buildSentence(verb,subj,tense,i+vi);
+      q.zh=sentenceGloss(verb,subj,tense,q.indicator);
+      qs.push(q);
+    }
+  });
+  return shuffled(qs,seed+99);
+}
+function genParagraphLevel(recipe,seed,hard){
+  var qs=[],verbs=shuffled(ACTION_VERBS,seed),vi=0;
+  recipe.forEach(function(pair){
+    var tense=pair[0],count=pair[1];
+    for(var i=0;i<count;i++){
+      var verb;
+      if(tense==="perfSince"||tense==="perfFor"){
+        verb=DURATIVE_VERBS[(vi*5+i*2)%DURATIVE_VERBS.length];
+      }else{
+        verb=verbs[vi%verbs.length];vi++;
+      }
+      var who=PARA_NAMES[(vi+i)%PARA_NAMES.length];
+      var q=buildParagraph(verb,who,tense,hard);
+      q.zh=paragraphGloss(verb,who,tense,hard);
+      q.type="mcq";
+      q.options=shuffled([q.answer].concat(distractors(q,seed+vi*13+i)),seed+vi*29+i*7);
+      qs.push(q);
+    }
+  });
+  return shuffled(qs,seed+7);
+}
+function genLevel(n){
+  switch(n){
+    case 1:return genFormLevel(REG,101);
+    case 2:return genFormLevel(IRR,202);
+    case 3:return genSentenceLevel([["pres",25],["past",25],["cont",25],["perf",25]],303);
+    case 4:return genSentenceLevel([["past",20],["perf",15],["perfSince",15],["perfFor",15],["pastcont",15],["qPerf",10],["negPerf",10]],404);
+    case 5:return genParagraphLevel([["past",20],["pres",20],["cont",20],["perf",20],["will",20]],505,false);
+    case 6:return genParagraphLevel([["pastcont",20],["perfSince",15],["perfFor",15],["goingto",20],["will",15],["perf",15]],606,true);
+    case 7:return genSentenceLevel([["pres",15],["past",20],["cont",15],["perf",15],["will",20],["goingto",15]],707);
+    case 8:return genSentenceLevel([["pastcont",15],["perfSince",10],["perfFor",10],["negPast",15],["negPerf",10],["negWill",10],["qPast",10],["qWill",10],["will",10]],808);
+    case 9:return genSentenceLevel([["willcont",20],["goingto",15],["perf",15],["qPerf",10],["pastcont",15],["pres",10],["past",10],["will",5]],909);
+    case 10:return genSentenceLevel([["pres",10],["past",10],["cont",10],["pastcont",10],["perf",10],["perfSince",8],["perfFor",7],["will",10],["goingto",8],["willcont",7],["negPast",5],["qPerf",5]],1010);
+  }
+  return [];
+}
+
+/* ---------- rewards ---------- */
+var FRIENDS=[
+ {coins:100,face:"🐰",zh:"小兔",en:"Rabbit"},{coins:250,face:"🐱",zh:"小貓",en:"Cat"},
+ {coins:500,face:"🐶",zh:"小狗",en:"Dog"},{coins:800,face:"🐼",zh:"熊貓",en:"Panda"},
+ {coins:1200,face:"🐧",zh:"企鵝",en:"Penguin"},{coins:1800,face:"🦁",zh:"獅子",en:"Lion"},
+ {coins:2500,face:"🐲",zh:"小龍",en:"Dragon"}
+];
+var BADGES=[
+ {id:"first",icon:"🌟",zh:"第一步",en:"First Step",desc:"答對第一題",descEn:"Answer your first question correctly"},
+ {id:"streak5",icon:"🔥",zh:"連對 5 題",en:"On Fire",desc:"連續答對 5 題",descEn:"Get 5 answers right in a row"},
+ {id:"streak10",icon:"⚡",zh:"連對 10 題",en:"Super Fast",desc:"連續答對 10 題",descEn:"Get 10 answers right in a row"},
+ {id:"level1",icon:"🌱",zh:"默寫高手",en:"Spelling Star",desc:"完成第 1 或第 2 關",descEn:"Finish Level 1 or Level 2"},
+ {id:"para",icon:"📖",zh:"閱讀小達人",en:"Reading Star",desc:"完成第 5 或第 6 關",descEn:"Finish Level 5 or Level 6"},
+ {id:"future",icon:"🚀",zh:"將來式專家",en:"Future Expert",desc:"完成第 7 關或以上任何一關",descEn:"Finish any level from Level 7 up"},
+ {id:"coins500",icon:"💰",zh:"金幣收藏家",en:"Coin Collector",desc:"儲到 500 金幣",descEn:"Collect 500 coins"},
+ {id:"coins1000",icon:"💎",zh:"金幣大富翁",en:"Coin Master",desc:"儲到 1000 金幣",descEn:"Collect 1000 coins"},
+ {id:"perfect",icon:"🎯",zh:"接近完美",en:"Nearly Perfect",desc:"一關有 90 題或以上第一次答對",descEn:"Get 90 or more first-try answers in one level"},
+ {id:"king",icon:"👑",zh:"動詞大王",en:"Verb King/Queen",desc:"完成第 10 關終極挑戰",descEn:"Finish the Level 10 final challenge"}
+];
+
+/* ---------- state + student records (kept for this visit) ----------
+   Each registered student (class + student number) has their own game
+   state and statistics for the leaderboard and the teacher/parent
+   dashboard. Records live in memory only: download the CSV from the
+   dashboard to keep them after the page is closed. */
+var ADMIN_PASSWORD="098765";
+function freshState(){
+  return {coins:0,streak:0,bestStreak:0,badges:{},
+    levels:{}, /* n -> {qs,idx,correct,firstTry,done,stars,coinsEarned} */
+    current:null,attempts:0,answered:false,hintUsed:false};
+}
+function freshStats(){
+  return {score:0,answered:0,correct:0,firstTry:0,wrongAttempts:0,hints:0,
+    levelsFinished:0,completedLevels:{},bestFirstTry:{},
+    wrongVerbs:{},wrongTenses:{},startedAt:Date.now(),lastActive:Date.now()};
+}
+function makeRecord(id,className,number,name){
+  return {id:id,className:className||"",number:number||"",name:name||"",
+    state:freshState(),stats:freshStats()};
+}
+var profiles={};        /* id -> record */
+var profileOrder=[];    /* ids in registration order */
+var guestRecord=makeRecord("guest","","","");
+var currentRecord=guestRecord;
+var state=currentRecord.state;
+var adminUnlocked=false;
+function stats(){return currentRecord.stats;}
+function touch(){currentRecord.stats.lastActive=Date.now();}
+function levelState(n){
+  if(!state.levels[n])state.levels[n]={qs:genLevel(n),idx:0,correct:0,firstTry:0,done:false,stars:0,coinsEarned:0,scoreEarned:0,lastSubmittedIdx:0,wrongVerbs:{},wrongTenses:{}};
+  return state.levels[n];
+}
+function starsOf(st){var t=0;for(var k in st.levels)t+=st.levels[k].stars;return t;}
+function totalStars(){return starsOf(state);}
+function displayName(rec){
+  return rec.name||(rec.className+" "+rec.number);
+}
+function accuracyOf(s){return s.answered?Math.round(s.correct/s.answered*100):0;}
+function completedCount(rec){return Object.keys(rec.stats.completedLevels).length;}
+function sortedProfiles(){
+  return profileOrder.map(function(id){return profiles[id];}).sort(function(a,b){
+    if(b.stats.score!==a.stats.score)return b.stats.score-a.stats.score;
+    var ds=starsOf(b.state)-starsOf(a.state);
+    if(ds)return ds;
+    if(b.stats.firstTry!==a.stats.firstTry)return b.stats.firstTry-a.stats.firstTry;
+    return accuracyOf(b.stats)-accuracyOf(a.stats);
+  });
+}
+function topEntries(obj,limit){
+  return Object.keys(obj).map(function(k){return [k,obj[k]];})
+    .sort(function(a,b){return b[1]-a[1];}).slice(0,limit);
+}
+function verbZhOf(base){
+  var v=TABLE_ALL.filter(function(x){return x.base===base;})[0];
+  return v?v.zh:"";
+}
+function fmtTime(ts){
+  var d=new Date(ts);
+  function pad(x){return (x<10?"0":"")+x;}
+  return pad(d.getHours())+":"+pad(d.getMinutes());
+}
+
+/* ---------- sound: speech + effects ---------- */
+var audioCtx=null;
+function beep(freqs,dur){
+  try{
+    if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+    if(audioCtx.state==="suspended")audioCtx.resume();
+    freqs.forEach(function(f,i){
+      var o=audioCtx.createOscillator(),g=audioCtx.createGain();
+      o.type="sine";o.frequency.value=f;
+      g.gain.setValueAtTime(.18,audioCtx.currentTime+i*.12);
+      g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+i*.12+dur);
+      o.connect(g);g.connect(audioCtx.destination);
+      o.start(audioCtx.currentTime+i*.12);o.stop(audioCtx.currentTime+i*.12+dur);
+    });
+  }catch(e){}
+}
+function speak(text,lang){
+  try{
+    if(!window.speechSynthesis)return;
+    window.speechSynthesis.cancel();
+    var u=new SpeechSynthesisUtterance(text);
+    u.lang=lang||"en-US";u.rate=.85;
+    var voices=window.speechSynthesis.getVoices();
+    var want=(lang||"en-US").slice(0,2);
+    var v=voices.filter(function(x){return x.lang&&x.lang.toLowerCase().indexOf(want)===0;})[0];
+    if(v)u.voice=v;
+    window.speechSynthesis.speak(u);
+  }catch(e){}
+}
+function speakZhThenEn(zh,en){
+  try{
+    if(!window.speechSynthesis)return;
+    window.speechSynthesis.cancel();
+    var voices=window.speechSynthesis.getVoices();
+    function mk(text,lang){
+      var u=new SpeechSynthesisUtterance(text);u.lang=lang;u.rate=.9;
+      var v=voices.filter(function(x){return x.lang&&x.lang.toLowerCase().indexOf(lang.slice(0,2))===0;})[0];
+      if(v)u.voice=v;return u;
+    }
+    window.speechSynthesis.speak(mk(zh,"zh-HK"));
+    if(en)window.speechSynthesis.speak(mk(en,"en-US"));
+  }catch(e){}
+}
+if(window.speechSynthesis)window.speechSynthesis.getVoices();
+
+/* ---------- DOM ---------- */
+var $=function(id){return document.getElementById(id);};
+var views={home:$("viewHome"),game:$("viewGame"),table:$("viewTable"),rewards:$("viewRewards"),
+  leaderboard:$("viewLeaderboard"),admin:$("viewAdmin")};
+function showView(name){
+  for(var k in views)views[k].classList.toggle("hidden",k!==name);
+  $("navHome").classList.toggle("on",name==="home"||name==="game");
+  $("navTable").classList.toggle("on",name==="table");
+  $("navRewards").classList.toggle("on",name==="rewards");
+  $("navLeaderboard").classList.toggle("on",name==="leaderboard");
+  $("navAdmin").classList.toggle("on",name==="admin");
+  window.scrollTo({top:0});
+}
+function updateTopBar(){
+  $("coinCount").textContent=state.coins;
+  $("starCount").textContent=totalStars();
+  $("streakCount").textContent=state.streak;
+  $("badgeCount").textContent=Object.keys(state.badges).length;
+  $("currentStudent").innerHTML=currentRecord.id==="guest"
+    ?"未登記 <span class='en'>Not registered</span>"
+    :esc(currentRecord.className+" "+currentRecord.number+(currentRecord.name?" "+currentRecord.name:""));
+}
+function starsHTML(n){
+  var s="";for(var i=1;i<=3;i++)s+=i<=n?"★":"<span class='off'>★</span>";return s;
+}
+function renderFriends(el){
+  el.innerHTML=FRIENDS.map(function(f){
+    var got=state.coins>=f.coins;
+    return "<div class='friend"+(got?" got":"")+"'><div class='face'>"+(got?f.face:"❓")+"</div><b>"+f.zh+" "+f.en+"</b><span>🪙 "+f.coins+" 金幣 Coins</span><span class='status'>"+(got?"✅ 已加入 Joined":"未加入 Not yet")+"</span></div>";
+  }).join("");
+}
+function renderLevels(){
+  $("levelGrid").innerHTML=LEVELS.map(function(L){
+    var st=state.levels[L.n];
+    var done=st?st.idx:0,stars=st?st.stars:0;
+    return "<button class='level-card' type='button' data-level='"+L.n+"'>"
+      +"<div class='lv-top'><div class='lv-num' style='background:"+L.color+"'>"+L.n+"</div>"
+      +"<span class='lv-badge'>"+L.icon+"</span></div>"
+      +"<h3>"+L.zh+"<span class='en'>"+L.en+"</span></h3>"
+      +"<p>"+L.desc+"<span class='en-sub'>"+L.descEn+"</span></p>"
+      +"<span class='tag'>"+L.tag+"</span><span class='tag'>100 題 Questions</span>"
+      +"<div class='lv-prog'><div class='bar'><div class='fill' style='width:"+done+"%'></div></div>"
+      +"<div class='lv-meta'><span>"+(st&&st.done?"✅ 已完成 Completed":done>0?"▶️ 已做 Done "+done+" / 100":"未開始 Not started")+"</span>"
+      +"<span class='lv-stars'>"+starsHTML(stars)+"</span></div></div></button>";
+  }).join("");
+  Array.prototype.forEach.call(document.querySelectorAll(".level-card"),function(c){
+    c.addEventListener("click",function(){startLevel(parseInt(c.getAttribute("data-level"),10));});
+  });
+  renderFriends($("friendRow"));
+}
+function renderRewards(){
+  renderFriends($("friendRow2"));
+  $("badgeGrid").innerHTML=BADGES.map(function(b){
+    var got=!!state.badges[b.id];
+    return "<div class='reward-card"+(got?" got":"")+"'><div class='icon'>"+(got?b.icon:"🔒")+"</div><b>"+b.zh+"<br><span class='en'>"+b.en+"</span></b><p>"+b.desc+"<span class='en-sub'>"+b.descEn+"</span></p></div>";
+  }).join("");
+  $("levelStarGrid").innerHTML=LEVELS.map(function(L){
+    var st=state.levels[L.n];
+    return "<div class='reward-card"+(st&&st.done?" got":"")+"'><div class='icon'>"+L.icon+"</div><b>第 "+L.n+" 關 Level "+L.n+"<br>"+L.zh+"<br><span class='en'>"+L.en+"</span></b>"
+      +"<p style='font-size:1.6rem;color:#f5a623;letter-spacing:.15em'>"+starsHTML(st?st.stars:0)+"</p>"
+      +"<p>"+(st&&st.done?"第一次答對 "+st.firstTry+" / 100 題<span class='en-sub'>First-try correct: "+st.firstTry+" / 100</span>":"未完成<span class='en-sub'>Not finished yet</span>")+"</p></div>";
+  }).join("");
+}
+function awardBadge(id){
+  if(state.badges[id])return null;
+  state.badges[id]=1;updateTopBar();
+  return BADGES.filter(function(b){return b.id===id;})[0];
+}
+
+/* ---------- verb table ---------- */
+var tableFilter="all";
+function renderTable(){
+  var q=norm($("tableSearch").value);
+  var list=TABLE_ALL.filter(function(v){
+    if(tableFilter!=="all"&&v.kind!==tableFilter)return false;
+    if(!q)return true;
+    return v.present.indexOf(q)>-1||v.past.indexOf(q)>-1||v.pp.indexOf(q)>-1||v.zh.indexOf($("tableSearch").value.trim())>-1;
+  });
+  var regTotal=TABLE_ALL.filter(function(v){return v.kind==="reg";}).length;
+  $("tableCount").textContent="共 "+list.length+" 個動詞（全表 132 個：規則動詞 regular "+regTotal+" 個 · 不規則動詞 irregular "+(132-regTotal)+" 個）· Showing "+list.length+" of 132 verbs ("+regTotal+" regular · "+(132-regTotal)+" irregular)";
+  $("verbGrid").innerHTML=list.map(function(v){
+    var say=[v.base,v.past,v.pp,v.ing].filter(function(x){return x&&x!=="-";}).join(". ")+".";
+    return "<div class='verb-card'><div class='verb-head'><span class='verb-no'>"+v.no+"</span><span class='pic'>"+v.pic+"</span>"
+      +"<div><div class='base'>"+v.present+"</div><div class='zh'>"+v.zh+" "
+      +"<span class='kind-tag "+v.kind+"'>"+(v.modal?"情態動詞 Modal":v.kind==="reg"?"規則動詞 Regular":"不規則動詞 Irregular")+"</span></div></div>"
+      +"<button class='say' type='button' data-say='"+say+"' aria-label='聽 "+v.base+" Listen to "+v.base+"'>🔊</button></div>"
+      +(v.comp?"<div class='verb-phrase'><span class='en'>"+v.base+" "+v.comp+"</span> · "+phraseZh(v)+"</div>":"")
+      +"<div class='forms'>"
+      +"<div class='form-cell'><span>現在式 Present (he/she/it)</span><b>"+v.pres3+"</b></div>"
+      +"<div class='form-cell'><span>過去式 Past</span><b>"+v.pastDisplay+"</b></div>"
+      +"<div class='form-cell'><span>過去分詞 Past Participle</span><b>"+v.ppDisplay+"</b></div>"
+      +"<div class='form-cell'><span>現在分詞 Present Participle (-ing)</span><b>"+v.ingDisplay+"</b></div>"
+      +"</div></div>";
+  }).join("")||"<p class='section-sub'>找不到這個動詞，試試其他字。<span class='en-sub'>That verb was not found. Try another word.</span></p>";
+  Array.prototype.forEach.call(document.querySelectorAll(".say"),function(b){
+    b.addEventListener("click",function(){speak(b.getAttribute("data-say"),"en-US");});
+  });
+}
+
+/* ---------- game flow ---------- */
+function startLevel(n){
+  if(currentRecord.id==="guest"){
+    showView("home");
+    var card=$("studentCard"),status=$("regStatus");
+    status.className="reg-status warn";
+    status.innerHTML="請先登記班別、學號和姓名，再開始闖關。<span class='en-sub'>Please register your class, student number and name first.</span>";
+    card.classList.remove("flash");void card.offsetWidth;card.classList.add("flash");
+    card.scrollIntoView({behavior:"smooth",block:"center"});
+    setTimeout(function(){$("regClass").focus();},350);
+    return;
+  }
+  touch();
+  var st=levelState(n);
+  if(st.done){ /* replay: fresh questions, keep best stars */
+    var keepStars=st.stars;
+    state.levels[n]={qs:genLevel(n),idx:0,correct:0,firstTry:0,done:false,stars:keepStars,coinsEarned:0,scoreEarned:0,lastSubmittedIdx:0,wrongVerbs:{},wrongTenses:{}};
+    st=state.levels[n];
+  }
+  state.current=n;
+  var L=LEVELS[n-1];
+  $("gameTitle").textContent=L.icon+" 第 "+n+" 關 Level "+n+" · "+L.zh+" "+L.en;
+  $("levelInstruction").innerHTML="💡 "+esc(L.instruction)+"<span class='en-sub'>"+esc(L.instructionEn)+"</span>";
+  showView("game");
+  showQuestion();
+}
+function currentQ(){
+  var st=levelState(state.current);
+  return st.qs[st.idx];
+}
+function showQuestion(){
+  var st=levelState(state.current),q=currentQ(),L=LEVELS[state.current-1];
+  state.attempts=0;state.answered=false;state.hintUsed=false;
+  $("progText").textContent="第 "+(st.idx+1)+" / 100 題 Question "+(st.idx+1)+" / 100";
+  $("progFill").style.width=st.idx+"%";
+  $("progScore").textContent="✅ 答對 Correct: "+st.correct;
+  $("qPic").textContent=q.verb.pic;
+  $("qBase").textContent=q.verb.base;
+  $("qZh").textContent=q.verb.zh+(q.verb.comp?" · "+q.verb.comp+" "+compZh(q.verb):"");
+  var info=TENSE[q.tense];
+  $("qTense").textContent=info.zh+" "+info.en;
+  Array.prototype.forEach.call(document.querySelectorAll("#miniTl .seg"),function(seg){
+    seg.classList.toggle("hot",info.tl.indexOf(seg.getAttribute("data-seg"))>-1);
+  });
+  var sent=$("qSentence");
+  sent.innerHTML=q.html.replace("____","<span class='blank'>?</span>");
+  sent.classList.toggle("q-para",q.type==="mcq");
+  $("qZhMeaning").innerHTML="<b>中文意思 Chinese meaning：</b>"+esc(q.zh||"");
+  var fb=$("feedback");fb.className="feedback";fb.innerHTML="";
+  $("nextRow").classList.add("hidden");
+  $("hintBtn").disabled=false;
+  if(q.type==="mcq"){
+    $("answerRow").classList.add("hidden");
+    var box=$("options");box.classList.remove("hidden");
+    box.innerHTML=q.options.map(function(opt,i){
+      return "<button class='opt' type='button' data-opt='"+esc(opt)+"'><span class='letter'>"+"ABCD"[i]+"</span>"+esc(opt)+"</button>";
+    }).join("");
+    Array.prototype.forEach.call(box.querySelectorAll(".opt"),function(b){
+      b.addEventListener("click",function(){submitAnswer(b.getAttribute("data-opt"),b);});
+    });
+  }else{
+    $("options").classList.add("hidden");
+    $("answerRow").classList.remove("hidden");
+    var input=$("answerInput");
+    input.value="";input.className="";input.disabled=false;
+    $("checkBtn").disabled=false;
+    setTimeout(function(){input.focus();},60);
+  }
+}
+function patternOf(answer){
+  return answer.split(" ").map(function(w){return w.charAt(0)+" "+"_ ".repeat(Math.max(0,w.length-1)).trim();}).join("   ");
+}
+function hintHTML(q,strong){
+  var info=TENSE[q.tense];
+  var h="<div class='hint-box'><b>💡 提示 Hint</b><br>";
+  if(q.indicator)h+="時間詞 Time word：<mark>"+esc(q.indicator)+"</mark><br>";
+  h+=esc(info.rule)+"<br><span class='en'>"+esc(info.ruleEn)+"</span>";
+  if(q.form)h+="<br>"+esc(spellingHint(q.verb,q.form));
+  if(strong){
+    h+="<br>答案開頭 The answer starts like this：<br><span class='pattern'>"+esc(patternOf(q.answer))+"</span>"
+      +"<br>（共 "+q.answer.replace(/ /g,"").length+" 個字母 · "+q.answer.replace(/ /g,"").length+" letters in total）";
+  }
+  h+="<br><button class='bigbtn blue' type='button' id='speakHintBtn' style='margin-top:10px'>🔊 聽解釋 Listen to the explanation</button></div>";
+  return h;
+}
+function bindHintSpeak(q){
+  var b=$("speakHintBtn");
+  if(b)b.addEventListener("click",function(){
+    var info=TENSE[q.tense];
+    speakZhThenEn(info.rule,q.speak);
+  });
+}
+function coinPop(text){
+  var el=document.createElement("div");
+  el.className="coin-pop";el.textContent=text;
+  el.style.left=(window.innerWidth/2-40)+"px";el.style.top="90px";
+  document.body.appendChild(el);
+  setTimeout(function(){el.remove();},1150);
+}
+function confetti(){
+  var colors=["#ffc531","#22a55b","#1e88e5","#ef5da8","#ff8a3d","#7c5cd6"];
+  for(var i=0;i<70;i++){
+    var c=document.createElement("div");
+    c.className="confetti";
+    c.style.left=Math.random()*100+"vw";
+    c.style.background=colors[i%colors.length];
+    c.style.animationDuration=(1.6+Math.random()*1.6)+"s";
+    c.style.animationDelay=(Math.random()*.5)+"s";
+    document.body.appendChild(c);
+    (function(el){setTimeout(function(){el.remove();},3800);})(c);
+  }
+}
+function submitAnswer(given,optBtn){
+  if(state.answered)return;
+  var st=levelState(state.current),q=currentQ();
+  var ok=norm(given)===norm(q.answer)
+    ||(q.alt&&q.alt.some(function(a){return norm(given)===norm(a);}))
+    ||(q.verb.ppAlt&&norm(given)===norm(q.answer.replace(q.verb.pp,q.verb.ppAlt)));
+  var fb=$("feedback");
+  if(ok){
+    state.answered=true;
+    var coins=state.attempts===0?10:(state.attempts===1?6:3);
+    var firstTry=state.attempts===0;
+    st.correct++;if(firstTry)st.firstTry++;
+    st.scoreEarned+=coins;
+    var ss=stats();ss.answered++;ss.correct++;if(firstTry)ss.firstTry++;ss.score+=coins;touch();
+    state.streak++;state.bestStreak=Math.max(state.bestStreak,state.streak);
+    var bonus=0;
+    if(state.streak>0&&state.streak%5===0)bonus=20;
+    state.coins+=coins+bonus;st.coinsEarned+=coins+bonus;
+    var newBadges=[];
+    var b1=awardBadge("first");if(b1)newBadges.push(b1);
+    if(state.streak>=5){var b2=awardBadge("streak5");if(b2)newBadges.push(b2);}
+    if(state.streak>=10){var b3=awardBadge("streak10");if(b3)newBadges.push(b3);}
+    if(state.coins>=500){var b4=awardBadge("coins500");if(b4)newBadges.push(b4);}
+    if(state.coins>=1000){var b5=awardBadge("coins1000");if(b5)newBadges.push(b5);}
+    updateTopBar();
+    beep([659,784,1047],.35);
+    coinPop("🪙 +"+(coins+bonus));
+    if(q.type==="mcq"&&optBtn){optBtn.classList.add("good");disableOptions();}
+    else{var input=$("answerInput");input.classList.remove("bad");input.classList.add("good");input.disabled=true;$("checkBtn").disabled=true;}
+    $("qSentence").innerHTML=q.html.replace("____","<span class='blank' style='color:var(--green);border-color:var(--green)'>"+esc(q.answer)+"</span>");
+    $("progScore").textContent="✅ 答對 Correct: "+st.correct;
+    var praise=["太棒了！Excellent!","答對了！That's right!","好厲害！Amazing!","做得好！Well done!","非常好！Great job!"][st.correct%5];
+    fb.className="feedback show good";
+    fb.innerHTML="<div class='fb-title'>🎉 "+praise+" +"+coins+" 金幣 coins"+(bonus?"，連續答對獎勵 Streak bonus +"+bonus+" 金幣 coins 🔥":"")+"</div>"
+      +"<span class='en' style='font-size:1.3rem'>"+esc(q.speak)+"</span>"
+      +"<span class='en-sub'>中文意思 Chinese meaning："+esc(q.zh||"")+"</span>"
+      +(newBadges.length?"<br>🏅 新徽章 New badge："+newBadges.map(function(b){return b.icon+" "+b.zh+" "+b.en;}).join("、"):"");
+    $("nextRow").classList.remove("hidden");
+    $("nextBtn").textContent=st.idx>=99?"🏆 看成績 See results":"下一題 Next ➡️";
+    $("nextBtn").focus();
+  }else{
+    state.attempts++;
+    var ws=stats();ws.wrongAttempts++;
+    ws.wrongVerbs[q.verb.base]=(ws.wrongVerbs[q.verb.base]||0)+1;
+    ws.wrongTenses[q.tense]=(ws.wrongTenses[q.tense]||0)+1;
+    st.wrongVerbs[q.verb.base]=(st.wrongVerbs[q.verb.base]||0)+1;
+    st.wrongTenses[q.tense]=(st.wrongTenses[q.tense]||0)+1;
+    touch();
+    state.streak=0;updateTopBar();
+    beep([220,185],.3);
+    var card=$("qcard");card.classList.remove("shake");void card.offsetWidth;card.classList.add("shake");
+    if(q.type==="mcq"&&optBtn){optBtn.classList.add("bad");optBtn.disabled=true;}
+    else{var inp=$("answerInput");inp.classList.add("bad");inp.select();}
+    fb.className="feedback show bad";
+    if(state.attempts>=3){
+      state.answered=true;
+      stats().answered++;touch();
+      if(q.type==="mcq")disableOptions();
+      else{$("answerInput").disabled=true;$("checkBtn").disabled=true;}
+      $("qSentence").innerHTML=q.html.replace("____","<span class='blank' style='color:var(--green);border-color:var(--green)'>"+esc(q.answer)+"</span>");
+      fb.innerHTML="<div class='fb-title'>💪 不要緊，記住答案！Never mind — remember the answer!</div>"
+        +"正確答案是 The correct answer is <b class='en' style='font-size:1.4rem'>"+esc(q.answer)+"</b><br>"
+        +"<span class='en' style='font-size:1.25rem'>"+esc(q.speak)+"</span>"
+        +"<span class='en-sub'>中文意思 Chinese meaning："+esc(q.zh||"")+"</span>"
+        +hintHTML(q,false);
+      $("nextRow").classList.remove("hidden");
+      $("nextBtn").textContent=st.idx>=99?"🏆 看成績 See results":"下一題 Next ➡️";
+      $("nextBtn").focus();
+    }else{
+      fb.innerHTML="<div class='fb-title'>❌ 再試一次 Try again!</div>"
+         +(state.attempts===1?"想一想時間詞和規則。Think about the time word and the rule.":"多一個提示，看看答案的開頭！Here is another hint — look at how the answer starts!")
+        +hintHTML(q,state.attempts>=2);
+      if(q.type!=="mcq")$("answerInput").focus();
+    }
+    bindHintSpeak(q);
+  }
+}
+function disableOptions(){
+  Array.prototype.forEach.call(document.querySelectorAll(".opt"),function(b){b.disabled=true;});
+}
+function nextQuestion(){
+  var st=levelState(state.current);
+  st.idx++;
+  if(st.idx>=100){finishLevel();return;}
+  if(st.idx%10===0)submitRecord(state.current,false);
+  showQuestion();
+}
+function finishLevel(){
+  var n=state.current,st=levelState(n),L=LEVELS[n-1];
+  st.done=true;
+  var stars=st.firstTry>=85?3:(st.firstTry>=65?2:1);
+  st.stars=Math.max(st.stars,stars);
+  var fs=stats();fs.levelsFinished++;fs.completedLevels[n]=1;
+  fs.bestFirstTry[n]=Math.max(fs.bestFirstTry[n]||0,st.firstTry);touch();
+  var newBadges=[];
+  if(n<=2){var a=awardBadge("level1");if(a)newBadges.push(a);}
+  if(n===5||n===6){var b=awardBadge("para");if(b)newBadges.push(b);}
+  if(n>=7){var c=awardBadge("future");if(c)newBadges.push(c);}
+  if(st.firstTry>=90){var d=awardBadge("perfect");if(d)newBadges.push(d);}
+  if(n===10){var e=awardBadge("king");if(e)newBadges.push(e);}
+  updateTopBar();renderLevels();renderRewards();
+  beep([523,659,784,1047],.5);confetti();
+  $("resultIcon").textContent=n===10?"👑":"🏆";
+  $("resultTitle").textContent="第 "+n+" 關完成！Level "+n+" completed! "+L.zh+" "+L.en;
+  $("resultStars").innerHTML=starsHTML(stars);
+  var friends=FRIENDS.filter(function(f){return state.coins>=f.coins;});
+  $("resultText").innerHTML=
+    "第一次就答對 <b>"+st.firstTry+" / 100</b> 題，總共答對 <b>"+st.correct+"</b> 題。<span class='en-sub'>First-try correct: <b>"+st.firstTry+" / 100</b>. Correct in total: <b>"+st.correct+"</b>.</span>"
+    +"這一關賺到 🪙 <b>"+st.coinsEarned+"</b> 金幣，你現在有 🪙 <b>"+state.coins+"</b> 金幣。<span class='en-sub'>You earned 🪙 <b>"+st.coinsEarned+"</b> coins in this level. You now have 🪙 <b>"+state.coins+"</b> coins.</span>"
+    +(friends.length?"動物朋友隊伍 Animal friends："+friends.map(function(f){return f.face+" "+f.zh+" "+f.en;}).join(" · ")+"<br>":"")
+    +(newBadges.length?"🏅 新徽章 New badge："+newBadges.map(function(x){return x.icon+" "+x.zh+" "+x.en;}).join("、")+"<br>":"")
+    +(stars<3?"再玩一次，第一次答對更多題，可以得到更多星星！<span class='en-sub'>Play again and get more first-try answers to earn more stars!</span>":"三顆星，太厲害了！⭐⭐⭐<span class='en-sub'>Three stars — amazing!</span>");
+  $("resultNext").style.display=n<10?"":"none";
+  $("recordStatus").className="reg-status";
+  $("recordStatus").textContent="";
+  $("overlay").classList.add("show");
+  submitRecord(n,true);
+}
+
+/* ---------- student registration ---------- */
+function normCls(v){return String(v==null?"":v).normalize("NFKC").replace(/[^0-9A-Za-z\u3400-\u9FFF]/g,"").toUpperCase();}
+function normNum(v){return String(v==null?"":v).normalize("NFKC").replace(/[^0-9]/g,"").replace(/^0+(?=\d)/,"");}
+function normName(v){return String(v==null?"":v).normalize("NFKC").replace(/[^A-Za-z\u00C0-\u024F\u3400-\u9FFF\s'\u2019.-]/g," ").replace(/\s+/g," ").replace(/\s*-\s*/g,"-").trim().replace(/^[-.']+|[-.']+$/g,"").toUpperCase();}
+function renderRegState(){
+  $("nextStudentBtn").classList.toggle("hidden",currentRecord.id==="guest");
+  updateTopBar();
+}
+function switchToRecord(rec){
+  currentRecord=rec;state=rec.state;touch();
+  renderLevels();renderRewards();renderRegState();
+}
+function registerStudent(){
+  var cls=normCls($("regClass").value),num=normNum($("regNumber").value),name=normName($("regName").value);
+  var status=$("regStatus");
+  if(!cls||!num||!name){
+    status.className="reg-status warn";
+    status.innerHTML="請填寫班別、學號和姓名。<span class='en-sub'>Please fill in your class, student number and name.</span>";
+    $(!cls?"regClass":(!num?"regNumber":"regName")).focus();
+    return;
+  }
+  $("regClass").value=cls;$("regNumber").value=num;$("regName").value=name;
+  var id=cls+"-"+num,rec=profiles[id];
+  if(rec){
+    rec.name=name;
+  }else{
+    rec=makeRecord(id,cls,num,name);
+    if(currentRecord.id==="guest"&&(guestRecord.state.coins>0||guestRecord.stats.answered>0)){
+      rec.state=guestRecord.state;rec.stats=guestRecord.stats;
+      guestRecord=makeRecord("guest","","","");
+    }
+    profiles[id]=rec;profileOrder.push(id);
+  }
+  switchToRecord(rec);
+  status.className="reg-status ok";
+  status.innerHTML="✅ 已登記 Registered："+esc(cls+" "+num+" "+name)+"。現在選擇關卡開始！<span class='en-sub'>Now choose a level to start!</span>";
+  beep([659,784],.25);
+}
+function nextStudent(){
+  if(state.current)submitRecord(state.current,false);
+  guestRecord=makeRecord("guest","","","");
+  switchToRecord(guestRecord);
+  $("regClass").value="";$("regNumber").value="";$("regName").value="";
+  var status=$("regStatus");
+  status.className="reg-status";
+  status.innerHTML="下一位學生請登記。<span class='en-sub'>Next student, please register.</span>";
+  $("regClass").focus();
+}
+
+/* ---------- Google Form / Sheet records (same as the TSA games) ---------- */
+var FORM_URL="https://docs.google.com/forms/d/e/1FAIpQLSet5uPXlConlyCtbrwF2hOk5fLqWe8ffkfrSHwl_Xy9z0TgSA/formResponse";
+var ENTRY={cls:"entry.1269248525",num:"entry.820672522",name:"entry.1124144116",year:"entry.1255802091",text:"entry.323614185",mode:"entry.1925668462",score:"entry.318811169",stars:"entry.648636217",correct:"entry.177238084",totalPoints:"entry.275191620",pet:"entry.2106603895",petLevel:"entry.607301096"};
+var RECORDS_CSV_URL="https://docs.google.com/spreadsheets/d/1EGVMZ-xUCYBrPgxv_OkrgK4uwT_lnX5n_Nkfbwnd0Yg/export?format=csv";
+var RECORD_MODE="Verb Adventure";
+var recordQueue=[],flushingRecords=false;
+function petRecordInfo(){
+  var got=FRIENDS.filter(function(f){return state.coins>=f.coins;});
+  var top=got.length?got[got.length-1]:null;
+  return {pet:top?(top.face+" "+top.zh+" "+top.en):"未有動物朋友 No animal friend yet",level:got.length};
+}
+function wrongSummary(map,limit,isTense){
+  return topEntries(map,limit).map(function(e){
+    var label=e[0];
+    if(isTense&&TENSE[label])label=TENSE[label].en;
+    return label+" ("+e[1]+")";
+  }).join(", ");
+}
+function submitRecord(n,finished){
+  if(currentRecord.id==="guest"||!n)return;
+  var st=state.levels[n];
+  if(!st||st.idx===0||st.idx<=st.lastSubmittedIdx)return;
+  st.lastSubmittedIdx=st.idx;
+  var L=LEVELS[n-1],pet=petRecordInfo();
+  var text="Level "+n+" "+L.zh+" "+L.en;
+  var wv=wrongSummary(st.wrongVerbs,8,false),wt=wrongSummary(st.wrongTenses,3,true);
+  if(wv)text+=" | 答錯 Wrong: "+wv;
+  if(wt)text+=" | 時態 Tenses: "+wt;
+  recordQueue.push({
+    cls:currentRecord.className,num:currentRecord.number,name:currentRecord.name,
+    year:"P.4-6",text:text,mode:RECORD_MODE,
+    score:st.scoreEarned,stars:st.stars,
+    correct:st.firstTry+" / "+st.idx,
+    totalPoints:stats().score,pet:pet.pet,petLevel:pet.level,
+    finished:!!finished
+  });
+  flushRecords();
+}
+function setRecordStatus(ok,finished){
+  if(!finished)return;
+  var el=$("recordStatus");if(!el)return;
+  el.className="reg-status "+(ok?"ok":"warn");
+  el.innerHTML=ok
+    ?"✓ 已記錄，教師可以查看<span class='en-sub'>Saved — your teacher can see this record.</span>"
+    :"📴 尚未傳送，恢復網絡連接後會自動再次傳送<span class='en-sub'>Not sent yet. It will be sent again when the internet is back.</span>";
+}
+function flushRecords(){
+  if(flushingRecords||!recordQueue.length)return;
+  flushingRecords=true;
+  var rec=recordQueue[0],body=new URLSearchParams();
+  Object.keys(ENTRY).forEach(function(k){body.append(ENTRY[k],String(rec[k]==null?"":rec[k]));});
+  fetch(FORM_URL,{method:"POST",mode:"no-cors",body:body,keepalive:true}).then(function(){
+    recordQueue.shift();
+    flushingRecords=false;
+    setRecordStatus(true,rec.finished);
+    sheetCacheAt=0; /* next leaderboard/dashboard view re-reads the sheet */
+    flushRecords();
+  }).catch(function(){
+    flushingRecords=false;
+    setRecordStatus(false,rec.finished);
+  });
+}
+window.addEventListener("online",flushRecords);
+
+/* ---------- reading records back for leaderboard + dashboard ---------- */
+var sheetCache=null,sheetCacheAt=0,lastAgg=[];
+function parseCSV(text){
+  var rows=[],row=[],field="",inQuotes=false,i,c;
+  text=String(text==null?"":text).replace(/^\uFEFF/,"");
+  for(i=0;i<text.length;i++){c=text[i];
+    if(inQuotes){
+      if(c==='"'){if(text[i+1]==='"'){field+='"';i++;}else inQuotes=false;}
+      else field+=c;
+    }else if(c==='"'&&field===""){inQuotes=true;}
+    else if(c===","){row.push(field);field="";}
+    else if(c==="\n"||c==="\r"){
+      if(c==="\r"&&text[i+1]==="\n")i++;
+      row.push(field);field="";
+      if(row.length>1||row[0]!=="")rows.push(row);
+      row=[];
+    }else field+=c;
+  }
+  if(field!==""||row.length){row.push(field);if(row.length>1||row[0]!=="")rows.push(row);}
+  return rows;
+}
+function headerIndex(headers,pred){
+  for(var i=0;i<headers.length;i++)if(pred(headers[i]))return i;
+  return -1;
+}
+function parseWrongSection(text,marker){
+  var out={},parts=String(text||"").split("|");
+  parts.forEach(function(part){
+    part=part.trim();
+    if(part.indexOf(marker)!==0)return;
+    part.slice(marker.length).split(",").forEach(function(item){
+      var m=item.trim().match(/^(.*?)\s*\((\d+)\)$/);
+      if(m)out[m[1].trim()]=parseInt(m[2],10);
+    });
+  });
+  return out;
+}
+function tenseKeyByEn(en){
+  for(var k in TENSE)if(TENSE[k].en===en)return k;
+  return en;
+}
+function emptyAggStudent(cls,num,name){
+  return {cls:cls,num:num,name:name||num,score:0,stars:0,firstTry:0,answered:0,
+    completed:0,levels:{},records:0,lastTs:0,lastDate:"",pet:"",petLevel:""};
+}
+function finaliseAgg(st){
+  st.score=0;st.stars=0;st.firstTry=0;st.answered=0;st.completed=0;
+  Object.keys(st.levels).forEach(function(n){
+    var lv=st.levels[n];
+    st.score+=lv.score;st.stars+=lv.stars;st.firstTry+=lv.firstTry;st.answered+=lv.answered;
+    if(lv.completed)st.completed++;
+  });
+  return st;
+}
+function aggregateSheet(rows){
+  if(!rows||rows.length<2)return [];
+  var headers=rows[0].map(function(h){return String(h||"").trim().toLowerCase();});
+  var idx={
+    ts:headerIndex(headers,function(h){return h.indexOf("timestamp")>=0||h.indexOf("時間")>=0||h.indexOf("日期")>=0;}),
+    cls:headerIndex(headers,function(h){return h.indexOf("班別")>=0||h==="class";}),
+    num:headerIndex(headers,function(h){return h.indexOf("學號")>=0||h.indexOf("number")>=0;}),
+    name:headerIndex(headers,function(h){return h.indexOf("姓名")>=0||h==="name";}),
+    text:headerIndex(headers,function(h){return h.indexOf("文章")>=0||h==="text"||h.indexOf("passage")>=0;}),
+    mode:headerIndex(headers,function(h){return h.indexOf("模式")>=0||h==="mode";}),
+    score:headerIndex(headers,function(h){return (h.indexOf("得分")>=0&&h.indexOf("總")<0)||h==="score";}),
+    stars:headerIndex(headers,function(h){return h.indexOf("星")>=0||h==="stars";}),
+    correct:headerIndex(headers,function(h){return h.indexOf("答啱")>=0||h.indexOf("答對")>=0||h.indexOf("correct")>=0;}),
+    pet:headerIndex(headers,function(h){return h.indexOf("寵物")>=0&&h.indexOf("級數")<0||h==="pet";}),
+    petLevel:headerIndex(headers,function(h){return h.indexOf("寵物級數")>=0||h.indexOf("pet level")>=0;})
+  };
+  function cell(row,i){return i>=0&&row[i]!=null?String(row[i]).trim():"";}
+  function numVal(v){var x=parseFloat(String(v).replace(/[^0-9.\-]/g,""));return isNaN(x)?0:x;}
+  var byKey={};
+  rows.slice(1).forEach(function(row,ri){
+    if(cell(row,idx.mode).toLowerCase()!==RECORD_MODE.toLowerCase())return;
+    var cls=normCls(cell(row,idx.cls)),num=normNum(cell(row,idx.num)),name=normName(cell(row,idx.name));
+    if(!cls||!num)return;
+    var key=cls+"-"+num,st=byKey[key]||(byKey[key]=emptyAggStudent(cls,num,name));
+    st.records++;
+    var tsRaw=cell(row,idx.ts),ts=Date.parse(tsRaw),when=isNaN(ts)?ri:ts;
+    if(name&&when>=st.lastTs)st.name=name;
+    if(when>=st.lastTs){st.lastTs=when;st.lastDate=tsRaw;}
+    var pet=cell(row,idx.pet),petLevel=cell(row,idx.petLevel);
+    if(pet)st.pet=pet;
+    if(petLevel!=="")st.petLevel=petLevel;
+    var text=cell(row,idx.text),lm=text.match(/Level\s*(\d+)/i);
+    if(!lm)return;
+    var n=parseInt(lm[1],10);
+    if(n<1||n>10)return;
+    var cm=cell(row,idx.correct).match(/(\d+)\s*\/\s*(\d+)/);
+    var rec={score:numVal(cell(row,idx.score)),stars:numVal(cell(row,idx.stars)),
+      firstTry:cm?parseInt(cm[1],10):0,answered:cm?parseInt(cm[2],10):0,
+      completed:cm?parseInt(cm[2],10)>=100:false,
+      wrongVerbs:parseWrongSection(text,"答錯 Wrong:"),
+      wrongTenses:{},when:when};
+    var wt=parseWrongSection(text,"時態 Tenses:");
+    Object.keys(wt).forEach(function(en){rec.wrongTenses[tenseKeyByEn(en)]=wt[en];});
+    var cur=st.levels[n];
+    if(!cur){
+      st.levels[n]=rec;
+    }else{
+      /* keep the best score per level; keep the newest mistake list */
+      var best=rec.score>cur.score?rec:cur;
+      var newest=rec.when>=cur.when?rec:cur;
+      st.levels[n]={score:Math.max(cur.score,rec.score),stars:Math.max(cur.stars,rec.stars),
+        firstTry:best.firstTry,answered:Math.max(cur.answered,rec.answered),
+        completed:cur.completed||rec.completed,
+        wrongVerbs:newest.wrongVerbs,wrongTenses:newest.wrongTenses,
+        when:Math.max(cur.when,rec.when)};
+    }
+  });
+  return Object.keys(byKey).map(function(k){return finaliseAgg(byKey[k]);});
+}
+function localAgg(){
+  return profileOrder.map(function(id){
+    var rec=profiles[id],st=emptyAggStudent(rec.className,rec.number,rec.name);
+    st.records=1;st.lastTs=rec.stats.lastActive;st.lastDate="";
+    var got=FRIENDS.filter(function(f){return rec.state.coins>=f.coins;});
+    st.pet=got.length?(got[got.length-1].face+" "+got[got.length-1].zh+" "+got[got.length-1].en):"";
+    st.petLevel=got.length;
+    Object.keys(rec.state.levels).forEach(function(n){
+      var lv=rec.state.levels[n];
+      if(lv.idx===0&&!rec.stats.completedLevels[n])return;
+      st.levels[n]={score:lv.scoreEarned,stars:lv.stars,firstTry:lv.firstTry,
+        answered:lv.idx,completed:!!rec.stats.completedLevels[n],
+        wrongVerbs:lv.wrongVerbs||{},wrongTenses:lv.wrongTenses||{},when:rec.stats.lastActive};
+    });
+    return finaliseAgg(st);
+  }).filter(function(st){return st.answered>0||st.completed>0;});
+}
+function mapTotal(map){var t=0;Object.keys(map||{}).forEach(function(k){t+=map[k];});return t;}
+function mergeAgg(sheetList,localList){
+  var byKey={};
+  sheetList.concat(localList).forEach(function(st){
+    var key=st.cls+"-"+st.num,cur=byKey[key];
+    if(!cur){byKey[key]=st;return;}
+    cur.records+=st.records;
+    if(st.lastTs>cur.lastTs){cur.lastTs=st.lastTs;cur.lastDate=st.lastDate;if(st.name)cur.name=st.name;}
+    if(st.pet)cur.pet=st.pet;
+    if(st.petLevel!=="")cur.petLevel=st.petLevel;
+    Object.keys(st.levels).forEach(function(n){
+      var a=cur.levels[n],b=st.levels[n];
+      if(!a){cur.levels[n]=b;return;}
+      cur.levels[n]={score:Math.max(a.score,b.score),stars:Math.max(a.stars,b.stars),
+        firstTry:Math.max(a.firstTry,b.firstTry),answered:Math.max(a.answered,b.answered),
+        completed:a.completed||b.completed,
+        wrongVerbs:mapTotal(b.wrongVerbs)>mapTotal(a.wrongVerbs)?b.wrongVerbs:a.wrongVerbs,
+        wrongTenses:mapTotal(b.wrongTenses)>mapTotal(a.wrongTenses)?b.wrongTenses:a.wrongTenses,
+        when:Math.max(a.when||0,b.when||0)};
+    });
+    finaliseAgg(cur);
+  });
+  return Object.keys(byKey).map(function(k){return byKey[k];});
+}
+function loadAgg(force){
+  if(!force&&sheetCache&&Date.now()-sheetCacheAt<60000){
+    lastAgg=mergeAgg(sheetCache,localAgg());
+    return Promise.resolve(lastAgg);
+  }
+  return fetch(RECORDS_CSV_URL,{cache:"no-store"}).then(function(r){
+    if(!r.ok)throw new Error("HTTP "+r.status);
+    return r.text();
+  }).then(function(text){
+    sheetCache=aggregateSheet(parseCSV(text));
+    sheetCacheAt=Date.now();
+    lastAgg=mergeAgg(sheetCache,localAgg());
+    return lastAgg;
+  });
+}
+function rankAgg(list){
+  return list.slice().sort(function(a,b){
+    if(b.score!==a.score)return b.score-a.score;
+    if(b.stars!==a.stars)return b.stars-a.stars;
+    if(b.completed!==a.completed)return b.completed-a.completed;
+    var ar=a.answered?a.firstTry/a.answered:0,br=b.answered?b.firstTry/b.answered:0;
+    return br-ar;
+  });
+}
+function firstTryRate(st){return st.answered?Math.round(st.firstTry/st.answered*100):0;}
+function isCurrentAgg(st){
+  return currentRecord.id!=="guest"&&st.cls===currentRecord.className&&st.num===currentRecord.number;
+}
+function fmtRecordDate(st){
+  if(st.lastDate){
+    var d=new Date(st.lastDate);
+    if(!isNaN(d.getTime())){
+      function pad(x){return (x<10?"0":"")+x;}
+      return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())+" "+pad(d.getHours())+":"+pad(d.getMinutes());
+    }
+    return st.lastDate;
+  }
+  return st.lastTs?fmtTime(st.lastTs):"—";
+}
+
+/* ---------- leaderboard ---------- */
+function renderRankRows(note){
+  var filter=$("rankClassFilter").value;
+  var classes={};
+  lastAgg.forEach(function(st){classes[st.cls]=1;});
+  var sel=$("rankClassFilter"),keep=sel.value;
+  sel.innerHTML="<option value=''>全部班別 All classes</option>"
+    +Object.keys(classes).sort().map(function(c){
+      return "<option value='"+esc(c)+"'"+(c===keep?" selected":"")+">"+esc(c)+" 班 Class "+esc(c)+"</option>";
+    }).join("");
+  var list=rankAgg(lastAgg.filter(function(st){return !filter||st.cls===filter;}));
+  var medals=["🥇","🥈","🥉"];
+  $("rankList").innerHTML=(note||"")+(list.length?list.map(function(st,i){
+    return "<div class='rank-row"+(isCurrentAgg(st)?" me":"")+"'>"
+      +"<div class='rank-medal'>"+(medals[i]||(i+1))+"</div>"
+      +"<div class='rank-who'><b>"+esc(st.name)+(isCurrentAgg(st)?"（你 You）":"")+"</b>"
+      +"<span>"+esc(st.cls)+" 班 Class · 學號 No. "+esc(st.num)
+      +(st.pet?" · 🐾 "+esc(st.pet):"")+"</span></div>"
+      +"<div class='rank-stats'>"
+      +"<div class='rank-stat score'>"+st.score+"<span>積分 Score</span></div>"
+      +"<div class='rank-stat'>⭐ "+st.stars+"<span>星星 Stars</span></div>"
+      +"<div class='rank-stat'>"+st.completed+" / 10<span>完成關卡 Levels done</span></div>"
+      +"<div class='rank-stat'>"+st.firstTry+" / "+st.answered+"（"+firstTryRate(st)+"%）<span>第一次答對 First-try</span></div>"
+      +"</div></div>";
+  }).join("")
+  :"<div class='empty-box'>🌱 暫時未有記錄。登記並完成題目後，成績便會出現在這裏。<span class='en-sub'>No records yet. Register and answer questions, and results will appear here.</span></div>");
+}
+function renderLeaderboard(force){
+  $("rankList").innerHTML="<div class='empty-box'>⏳ 正在讀取記錄…<span class='en-sub'>Loading records…</span></div>";
+  loadAgg(force).then(function(){renderRankRows("");}).catch(function(){
+    lastAgg=mergeAgg([],localAgg());
+    renderRankRows("<div class='empty-box' style='margin-bottom:12px'>📴 未能讀取老師的記錄表，暫時只顯示這部裝置今次的記錄。請檢查網絡連接，稍後按「更新排名」再試。<span class='en-sub'>Could not load the teacher's record sheet, so only this device's records from this session are shown. Check the internet connection and refresh later.</span></div>");
+  });
+}
+
+/* ---------- teacher / parent dashboard ---------- */
+function aggWeakMaps(list){
+  var verbs={},tenses={};
+  list.forEach(function(st){
+    Object.keys(st.levels).forEach(function(n){
+      var lv=st.levels[n];
+      Object.keys(lv.wrongVerbs||{}).forEach(function(k){verbs[k]=(verbs[k]||0)+lv.wrongVerbs[k];});
+      Object.keys(lv.wrongTenses||{}).forEach(function(k){tenses[k]=(tenses[k]||0)+lv.wrongTenses[k];});
+    });
+  });
+  return {verbs:verbs,tenses:tenses};
+}
+function weakChipsHTML(verbs,tenses,verbLimit,tenseLimit){
+  var v=topEntries(verbs,verbLimit),t=topEntries(tenses,tenseLimit);
+  if(!v.length&&!t.length)return "<p>暫時未有答錯記錄。<span class='en-sub'>No wrong answers recorded yet.</span></p>";
+  var h="";
+  if(v.length)h+="<p style='margin-bottom:8px'><b>動詞 Verbs：</b></p><div class='chip-row'>"
+    +v.map(function(e){return "<span class='info-chip'>"+esc(e[0])+"（"+esc(verbZhOf(e[0]))+"）× "+e[1]+"</span>";}).join("")+"</div>";
+  if(t.length)h+="<p style='margin:12px 0 8px'><b>時態 Tenses：</b></p><div class='chip-row'>"
+    +t.map(function(e){
+      var info=TENSE[e[0]];
+      return "<span class='info-chip'>"+esc(info?info.zh+" "+info.en:e[0])+" × "+e[1]+"</span>";
+    }).join("")+"</div>";
+  return h;
+}
+function renderAdminData(note){
+  var list=lastAgg;
+  var totalAnswered=0,totalFirst=0,totalScore=0,totalCompleted=0;
+  list.forEach(function(st){
+    totalAnswered+=st.answered;totalFirst+=st.firstTry;
+    totalScore+=st.score;totalCompleted+=st.completed;
+  });
+  var cards=[
+    [list.length,"學生 Students"],[totalCompleted,"已完成關卡 Levels completed"],
+    [totalAnswered?Math.round(totalFirst/totalAnswered*100)+"%":"—","平均第一次答對率 Avg first-try rate"],
+    [totalScore,"總積分 Total score"],[totalAnswered,"已答題數 Questions answered"],
+    [list.reduce(function(a,st){return a+st.stars;},0),"星星總數 Total stars"]
+  ];
+  $("adminSummary").innerHTML=cards.map(function(c){
+    return "<div class='summary-card'><div class='num'>"+c[0]+"</div><b>"+c[1]+"</b></div>";
+  }).join("");
+  var weak=aggWeakMaps(list);
+  $("adminWeak").innerHTML=weakChipsHTML(weak.verbs,weak.tenses,12,6);
+  $("adminLevels").innerHTML=LEVELS.map(function(L){
+    var started=0,done=0,firstSum=0;
+    list.forEach(function(st){
+      var lv=st.levels[L.n];
+      if(lv&&lv.answered>0)started++;
+      if(lv&&lv.completed){done++;firstSum+=lv.firstTry;}
+    });
+    return "<div class='level-ov'><b>"+L.icon+" 第 "+L.n+" 關 Level "+L.n+"</b><br>"+esc(L.zh)+"<br>"
+      +"已開始 Started："+started+" 人<br>已完成 Completed："+done+" 人<br>"
+      +"平均第一次答對 Avg first-try："+(done?Math.round(firstSum/done)+" / 100":"—")+"</div>";
+  }).join("");
+  var q=norm($("adminSearch").value),qRaw=$("adminSearch").value.trim();
+  var shown=list.filter(function(st){
+    if(!qRaw)return true;
+    return norm(st.cls).indexOf(q)>-1||norm(st.num).indexOf(q)>-1
+      ||norm(st.name).indexOf(q)>-1||st.name.indexOf(qRaw)>-1||st.cls.indexOf(qRaw.toUpperCase())>-1;
+  });
+  var sort=$("adminSort").value;
+  shown=shown.slice().sort(function(a,b){
+    if(sort==="accuracy")return firstTryRate(b)-firstTryRate(a)||b.score-a.score;
+    if(sort==="recent")return b.lastTs-a.lastTs;
+    if(sort==="name")return a.cls<b.cls?-1:(a.cls>b.cls?1:(parseInt(a.num,10)||0)-(parseInt(b.num,10)||0));
+    return rankAgg([a,b])[0]===a?-1:1;
+  });
+  $("adminStudents").innerHTML=(note||"")+(shown.length?shown.map(function(st){
+    var w=aggWeakMaps([st]);
+    var chips=LEVELS.map(function(L){
+      var lv=st.levels[L.n];
+      if(!lv||lv.answered===0)return "<span class='lv-chip todo'>"+L.n+" · 未開始</span>";
+      return "<span class='lv-chip"+(lv.completed?" done":"")+"'>"+L.n+" · "+lv.answered+"/100"
+        +(lv.stars?" "+"★".repeat(lv.stars):"")+"</span>";
+    }).join("");
+    return "<div class='student-admin'>"
+      +"<h4>"+esc(st.name)+(isCurrentAgg(st)?"（目前學生 Current student）":"")+"</h4>"
+      +"<p class='sub'>"+esc(st.cls)+" 班 Class · 學號 No. "+esc(st.num)
+      +(st.pet?" · 🐾 "+esc(st.pet):"")
+      +"<br>最後記錄 Last record："+esc(fmtRecordDate(st))+" · 記錄次數 Records："+st.records+"</p>"
+      +"<div class='mini-stats'>"
+      +"<div class='mini-stat'>"+st.score+"<span>積分 Score</span></div>"
+      +"<div class='mini-stat'>⭐ "+st.stars+"<span>星星 Stars</span></div>"
+      +"<div class='mini-stat'>"+st.completed+" / 10<span>完成關卡 Levels done</span></div>"
+      +"<div class='mini-stat'>"+firstTryRate(st)+"%<span>第一次答對率 First-try rate</span></div>"
+      +"</div>"
+      +"<p class='weak'>第一次答對 First-try correct："+st.firstTry+" / "+st.answered+" 題 questions</p>"
+      +"<div class='lv-chips'>"+chips+"</div>"
+      +"<p class='weak'><b>最常答錯 Most missed：</b></p>"
+      +weakChipsHTML(w.verbs,w.tenses,5,3)
+      +"<div class='actions'><button class='bigbtn blue' type='button' data-switch='"+esc(st.cls+"-"+st.num)+"' data-name='"+esc(st.name)+"'>👤 切換到這位學生 <span class='en'>Switch to this student</span></button></div>"
+      +"</div>";
+  }).join("")
+  :"<div class='empty-box'>🌱 暫時未有學生記錄。學生登記並答題後，記錄便會出現在這裏。<span class='en-sub'>No student records yet. Records will appear here after students register and answer questions.</span></div>");
+  Array.prototype.forEach.call(document.querySelectorAll("[data-switch]"),function(b){
+    b.addEventListener("click",function(){
+      var id=b.getAttribute("data-switch"),parts=id.split("-");
+      var rec=profiles[id];
+      if(!rec){
+        rec=makeRecord(id,parts[0],parts.slice(1).join("-"),b.getAttribute("data-name")||"");
+        profiles[id]=rec;profileOrder.push(id);
+      }
+      if(state.current)submitRecord(state.current,false);
+      switchToRecord(rec);
+      $("regClass").value=rec.className;$("regNumber").value=rec.number;$("regName").value=rec.name;
+      var status=$("regStatus");
+      status.className="reg-status ok";
+      status.innerHTML="✅ 已切換到學生 Switched to student："+esc(rec.className+" "+rec.number+" "+rec.name);
+      showView("home");
+    });
+  });
+}
+function renderAdmin(force){
+  if(!adminUnlocked){
+    $("adminGate").classList.remove("hidden");
+    $("adminDashboard").classList.add("hidden");
+    return;
+  }
+  $("adminGate").classList.add("hidden");
+  $("adminDashboard").classList.remove("hidden");
+  $("adminStudents").innerHTML="<div class='empty-box'>⏳ 正在讀取記錄…<span class='en-sub'>Loading records…</span></div>";
+  loadAgg(force).then(function(){
+    $("adminMsg").textContent="";
+    renderAdminData("");
+  }).catch(function(){
+    lastAgg=mergeAgg([],localAgg());
+    $("adminMsg").className="reg-status warn";
+    $("adminMsg").innerHTML="📴 未能讀取老師的記錄表，暫時只顯示這部裝置今次的記錄。請確認記錄表已設為「知道連結的人可查看」，並檢查網絡連接。<span class='en-sub'>Could not load the teacher's record sheet, so only this device's records from this session are shown. Please check the sheet sharing is set to “Anyone with the link can view” and check the internet connection.</span>";
+    renderAdminData("");
+  });
+}
+function downloadCsv(){
+  function cell(v){return '"'+String(v==null?"":v).replace(/"/g,'""')+'"';}
+  var rows=[["班別 Class","學號 Student No.","姓名 Name","積分 Score","星星 Stars",
+    "完成關卡 Levels completed","第一次答對 First-try correct","已答題數 Answered",
+    "第一次答對率 First-try rate","各關進度 Level progress","最常答錯動詞 Most-missed verbs","最後記錄 Last record"]];
+  rankAgg(lastAgg).forEach(function(st){
+    var progress=LEVELS.map(function(L){
+      var lv=st.levels[L.n];
+      return "L"+L.n+": "+(lv?lv.answered:0)+"/100"+(lv&&lv.stars?" ("+lv.stars+" stars)":"");
+    }).join("; ");
+    var w=aggWeakMaps([st]);
+    rows.push([st.cls,st.num,st.name,st.score,st.stars,st.completed,st.firstTry,st.answered,
+      firstTryRate(st)+"%",progress,
+      topEntries(w.verbs,8).map(function(e){return e[0]+" x"+e[1];}).join("; "),
+      fmtRecordDate(st)]);
+  });
+  var csv="\uFEFF"+rows.map(function(r){return r.map(cell).join(",");}).join("\r\n");
+  var blob=new Blob([csv],{type:"text/csv;charset=utf-8"});
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);
+  a.download="verb-adventure-records.csv";
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href);},2000);
+  $("adminMsg").className="reg-status ok";
+  $("adminMsg").innerHTML="✅ 已下載 CSV 記錄。<span class='en-sub'>CSV records downloaded.</span>";
+}
+
+/* ---------- wiring ---------- */
+$("navHome").addEventListener("click",function(){renderLevels();showView("home");});
+$("navTable").addEventListener("click",function(){renderTable();showView("table");});
+$("navRewards").addEventListener("click",function(){renderRewards();showView("rewards");});
+$("navLeaderboard").addEventListener("click",function(){showView("leaderboard");renderLeaderboard(false);});
+$("navAdmin").addEventListener("click",function(){showView("admin");renderAdmin(false);
+  if(!adminUnlocked)setTimeout(function(){$("adminPassword").focus();},60);});
+$("registerBtn").addEventListener("click",registerStudent);
+$("nextStudentBtn").addEventListener("click",nextStudent);
+["regClass","regNumber","regName"].forEach(function(id){
+  $(id).addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();registerStudent();}});
+});
+$("rankClassFilter").addEventListener("change",function(){renderRankRows("");});
+$("rankRefreshBtn").addEventListener("click",function(){renderLeaderboard(true);});
+function adminLogin(){
+  if($("adminPassword").value.trim()===ADMIN_PASSWORD){
+    adminUnlocked=true;
+    $("adminPassword").value="";
+    $("adminGateMsg").textContent="";
+    renderAdmin(true);
+  }else{
+    $("adminGateMsg").innerHTML="❌ 密碼不正確，請再試一次。<span class='en-sub'>Incorrect password. Please try again.</span>";
+    var card=$("adminGate");card.classList.remove("shake");void card.offsetWidth;card.classList.add("shake");
+    $("adminPassword").select();
+  }
+}
+$("adminLoginBtn").addEventListener("click",adminLogin);
+$("adminPassword").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();adminLogin();}});
+$("adminLockBtn").addEventListener("click",function(){
+  adminUnlocked=false;$("adminPassword").value="";renderAdmin(false);
+});
+$("adminRefreshBtn").addEventListener("click",function(){renderAdmin(true);});
+$("adminSearch").addEventListener("input",function(){renderAdminData("");});
+$("adminSort").addEventListener("change",function(){renderAdminData("");});
+$("downloadCsvBtn").addEventListener("click",downloadCsv);
+$("backHome").addEventListener("click",function(){if(state.current)submitRecord(state.current,false);renderLevels();showView("home");});
+$("checkBtn").addEventListener("click",function(){submitAnswer($("answerInput").value,null);});
+$("answerInput").addEventListener("keydown",function(e){
+  if(e.key==="Enter"){e.preventDefault();if(!state.answered)submitAnswer(this.value,null);}
+});
+document.addEventListener("keydown",function(e){
+  if(e.key==="Enter"&&state.answered&&!views.game.classList.contains("hidden")
+     &&document.activeElement!==$("nextBtn")&&!$("overlay").classList.contains("show")){
+    e.preventDefault();nextQuestion();
+  }
+});
+$("nextBtn").addEventListener("click",nextQuestion);
+$("speakBtn").addEventListener("click",function(){
+  var q=currentQ();
+  var text=q.form?(q.verb.base+(q.verb.comp?". "+q.verb.comp:"")+"."):(q.html.replace(/<[^>]+>/g,"").replace("____","..."));
+  speak(text,"en-US");
+});
+$("speakAnswerBtn").addEventListener("click",function(){speak(currentQ().speak,"en-US");});
+$("hintBtn").addEventListener("click",function(){
+  if(state.answered)return;
+  if(!state.hintUsed){state.hintUsed=true;stats().hints++;touch();}
+  var q=currentQ(),fb=$("feedback");
+  fb.className="feedback show bad";
+  fb.innerHTML="<div class='fb-title'>💡 提示來了！Here's a hint!</div>"+hintHTML(q,state.attempts>=1);
+  bindHintSpeak(q);
+  beep([880],.2);
+});
+$("tableSearch").addEventListener("input",renderTable);
+Array.prototype.forEach.call(document.querySelectorAll(".filterbtn"),function(b){
+  b.addEventListener("click",function(){
+    tableFilter=b.getAttribute("data-filter");
+    Array.prototype.forEach.call(document.querySelectorAll(".filterbtn"),function(x){x.classList.toggle("on",x===b);});
+    renderTable();
+  });
+});
+$("resultNext").addEventListener("click",function(){$("overlay").classList.remove("show");startLevel(Math.min(10,state.current+1));});
+$("resultHome").addEventListener("click",function(){$("overlay").classList.remove("show");renderLevels();showView("home");});
+$("resultAgain").addEventListener("click",function(){$("overlay").classList.remove("show");startLevel(state.current);});
+
+/* ---------- init ---------- */
+renderLevels();
+renderRewards();
+renderRegState();
+updateTopBar();
+</script>
+</body>
+</html>
