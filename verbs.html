@@ -72,6 +72,19 @@ button{cursor:pointer;min-height:44px}
 }
 .navbtn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--shadow)}
 .navbtn.on{background:var(--yellow);color:#17324f}
+/* collapsible top options 收起／展開頂部選項 */
+.top-toggle{
+  border:2.5px solid var(--line);background:var(--blue);color:#fff;border-radius:999px;
+  padding:6px 16px;font-weight:900;font-size:1rem;box-shadow:0 3px 0 var(--shadow);min-height:44px;
+}
+.top-toggle:active{transform:translateY(2px);box-shadow:0 1px 0 var(--shadow)}
+.top-toggle .en{font-size:.88em;font-weight:700;opacity:.9}
+.top-options{display:contents}
+.top-summary{display:none;align-items:center;gap:6px;flex-wrap:nowrap;min-width:0}
+.top-summary .pill{white-space:nowrap}
+.top-summary .who{max-width:38vw;overflow:hidden;text-overflow:ellipsis}
+.topbar.collapsed .top-options{display:none}
+.topbar.collapsed .top-summary{display:inline-flex}
 
 /* ---------- hero ---------- */
 .hero{text-align:center;padding:26px 6px 8px}
@@ -375,6 +388,7 @@ footer{text-align:center;color:var(--muted);font-weight:700;padding:10px 16px 30
   .pill .n{font-size:.95rem}
   .pill .lbl{font-size:.75rem}
   .navbtn{padding:4px 8px;font-size:.8rem;min-height:36px}
+  .top-toggle{padding:5px 12px;font-size:.9rem;min-height:44px}
   .topbar-in{gap:5px;padding:6px 8px}
   .qcard{padding:16px}
 }
@@ -382,8 +396,15 @@ footer{text-align:center;color:var(--muted);font-weight:700;padding:10px 16px 30
 </head>
 <body>
 
-<header class="topbar">
+<header class="topbar" id="topbar">
   <div class="topbar-in">
+    <button class="top-toggle" id="topToggle" type="button" aria-expanded="true" aria-controls="topOptions">▲ 收起選項 <span class="en">Collapse</span></button>
+    <span class="top-summary" id="topSummary">
+      <span class="pill" title="金幣 Coins">🪙 <span class="n" id="coinMini">0</span></span>
+      <span class="pill" title="星星 Stars">⭐ <span class="n" id="starMini">0</span></span>
+      <span class="pill who" title="目前學生 Current student">👤 <span id="studentMini">未登記</span></span>
+    </span>
+    <div class="top-options" id="topOptions">
     <span class="pill" title="金幣 Coins">🪙 <span class="lbl">金幣 <span class="en">Coins</span></span> <span class="n" id="coinCount">0</span></span>
     <span class="pill" title="星星 Stars">⭐ <span class="lbl">星星 <span class="en">Stars</span></span> <span class="n" id="starCount">0</span></span>
     <span class="pill" title="連續答對 Streak">🔥 <span class="lbl">連對 <span class="en">Streak</span></span> <span class="n" id="streakCount">0</span></span>
@@ -396,6 +417,7 @@ footer{text-align:center;color:var(--muted);font-weight:700;padding:10px 16px 30
       <button class="navbtn" id="navLeaderboard" type="button">🥇 排名榜 <span class="en">Leaderboard</span></button>
       <button class="navbtn" id="navAdmin" type="button">🔐 老師/家長後台 <span class="en">Teacher/Parent</span></button>
     </nav>
+    </div>
   </div>
 </header>
 
@@ -1384,7 +1406,17 @@ if(window.speechSynthesis)window.speechSynthesis.getVoices();
 var $=function(id){return document.getElementById(id);};
 var views={home:$("viewHome"),game:$("viewGame"),table:$("viewTable"),rewards:$("viewRewards"),
   leaderboard:$("viewLeaderboard"),admin:$("viewAdmin")};
+function setTopCollapsed(collapsed){
+  $("topbar").classList.toggle("collapsed",collapsed);
+  var btn=$("topToggle");
+  btn.setAttribute("aria-expanded",collapsed?"false":"true");
+  btn.innerHTML=collapsed
+    ?"▼ 展開選項 <span class='en'>Expand</span>"
+    :"▲ 收起選項 <span class='en'>Collapse</span>";
+}
 function showView(name){
+  /* on phones, tuck the top options away so the content gets the screen */
+  if(window.matchMedia("(max-width:720px)").matches)setTopCollapsed(true);
   for(var k in views)views[k].classList.toggle("hidden",k!==name);
   $("navHome").classList.toggle("on",name==="home"||name==="game");
   $("navTable").classList.toggle("on",name==="table");
@@ -1401,6 +1433,12 @@ function updateTopBar(){
   $("currentStudent").innerHTML=currentRecord.id==="guest"
     ?"未登記 <span class='en'>Not registered</span>"
     :esc(currentRecord.className+" "+currentRecord.number+(currentRecord.name?" "+currentRecord.name:""));
+  /* keep the collapsed one-row summary in sync */
+  $("coinMini").textContent=state.coins;
+  $("starMini").textContent=totalStars();
+  $("studentMini").textContent=currentRecord.id==="guest"
+    ?"未登記"
+    :(currentRecord.className+" "+currentRecord.number+(currentRecord.name?" "+currentRecord.name:""));
 }
 function starsHTML(n){
   var s="";for(var i=1;i<=3;i++)s+=i<=n?"★":"<span class='off'>★</span>";return s;
@@ -2211,6 +2249,9 @@ function downloadCsv(){
 }
 
 /* ---------- wiring ---------- */
+$("topToggle").addEventListener("click",function(){
+  setTopCollapsed(!$("topbar").classList.contains("collapsed"));
+});
 $("navHome").addEventListener("click",function(){renderLevels();showView("home");});
 $("navTable").addEventListener("click",function(){renderTable();showView("table");});
 $("navRewards").addEventListener("click",function(){renderRewards();showView("rewards");});
@@ -2285,6 +2326,8 @@ $("resultHome").addEventListener("click",function(){$("overlay").classList.remov
 $("resultAgain").addEventListener("click",function(){$("overlay").classList.remove("show");startLevel(state.current);});
 
 /* ---------- init ---------- */
+/* phones start with the top options collapsed to one row; wider screens show them all */
+setTopCollapsed(window.matchMedia("(max-width:720px)").matches);
 renderLevels();
 renderRewards();
 renderRegState();
