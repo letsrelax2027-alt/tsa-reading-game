@@ -180,8 +180,8 @@ button{cursor:pointer;min-height:44px}
 .q-word .zh{font-size:1.35rem;font-weight:900;color:var(--muted)}
 .q-word .tense-label{display:inline-block;margin-top:8px;background:var(--purple);color:#fff;font-weight:900;
   border:2.5px solid var(--line);border-radius:999px;padding:3px 14px;font-size:1rem}
-.mini-tl{display:flex;align-items:center;gap:0;margin:16px 2px 2px;font-weight:900;font-size:.92rem}
-.mini-tl .seg{flex:1;text-align:center;padding:7px 2px;border:2.5px solid var(--line);background:var(--chip);color:var(--muted)}
+.mini-tl{display:flex;align-items:stretch;gap:0;margin:16px 2px 2px;font-weight:900;font-size:.92rem}
+.mini-tl .seg{flex:1;text-align:center;padding:7px 2px;display:grid;place-items:center;line-height:1.35;border:2.5px solid var(--line);background:var(--chip);color:var(--muted)}
 .mini-tl .seg:first-child{border-radius:999px 0 0 999px}
 .mini-tl .seg:last-child{border-radius:0 999px 999px 0}
 .mini-tl .seg+.seg{border-left:none}
@@ -194,15 +194,6 @@ button{cursor:pointer;min-height:44px}
 .q-sentence mark{background:var(--mark);color:inherit;border-radius:8px;padding:0 8px;font-weight:700}
 .q-para{font-size:clamp(1.25rem,4vw,1.7rem)}
 .answer-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;align-items:stretch}
-#answerInput{
-  flex:1 1 240px;min-width:0;width:100%;font-family:"Fredoka",sans-serif;font-size:1.7rem;font-weight:600;
-  padding:10px 18px;border:3px solid var(--line);border-radius:16px;background:var(--bg2);color:var(--ink);
-  min-height:60px;
-}
-#answerInput:focus{outline:4px solid var(--yellow);outline-offset:1px}
-#answerInput::placeholder{font-size:1.12rem;font-family:"Noto Sans TC",sans-serif;font-weight:700}
-#answerInput.good{border-color:var(--green);background:var(--green-bg)}
-#answerInput.bad{border-color:var(--red);background:var(--red-bg)}
 .tool-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
 .options{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
 .opt{
@@ -231,6 +222,52 @@ button{cursor:pointer;min-height:44px}
 .shake{animation:shake .4s ease}
 @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
 @media (prefers-reduced-motion:reduce){.shake,.coin-pop{animation:none}.level-card{transition:none}}
+
+
+/* ---------- verb-form slots 動詞四個形式 ---------- */
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0 4px}
+.slot{text-align:center}
+.slot label{display:block;font-weight:900;font-size:.95rem;color:var(--muted);margin-bottom:6px;line-height:1.4}
+.slot label .en{display:block;font-size:.85em}
+.word-chip{
+  width:100%;min-height:64px;border:3px solid var(--line);border-radius:16px;background:var(--chip);
+  font-family:"Fredoka","Noto Sans TC",sans-serif;font-size:clamp(1.25rem,4vw,1.7rem);font-weight:700;
+  padding:10px 6px;box-shadow:0 4px 0 var(--shadow);overflow-wrap:anywhere;line-height:1.2;
+}
+.word-chip:active{transform:translateY(2px);box-shadow:0 1px 0 var(--shadow)}
+.word-chip .spk{font-size:.72em}
+.word-chip.target{background:var(--yellow);color:#17324f}
+.word-chip.dim{background:var(--card);color:var(--muted);border-style:dashed;box-shadow:none;cursor:default}
+.word-chip.revealed{background:var(--green-bg);border-color:var(--green)}
+.slot-input{
+  width:100%;min-height:64px;border:3px dashed var(--orange);border-radius:16px;background:var(--bg2);
+  font-family:"Fredoka","Noto Sans TC",sans-serif;font-size:clamp(1.25rem,4vw,1.7rem);font-weight:700;
+  padding:10px 6px;text-align:center;color:var(--ink);
+}
+.slot-input:focus{outline:4px solid var(--yellow);outline-offset:1px}
+.slot-input::placeholder{font-size:.95rem;font-family:"Noto Sans TC",sans-serif;font-weight:700}
+.slot-input.good{border:3px solid var(--green);background:var(--green-bg)}
+.slot-input.bad{border:3px solid var(--red);background:var(--red-bg)}
+.slot .letters{display:block;margin-top:5px;font-weight:800;color:var(--muted);font-size:.9rem}
+.opt.selected{outline:5px solid var(--yellow);outline-offset:1px;background:var(--chip)}
+.form-chips{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0 4px}
+.form-chip{
+  border:3px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);
+  font-family:"Fredoka","Noto Sans TC",sans-serif;font-size:1.45rem;font-weight:700;
+  padding:8px 20px;box-shadow:0 3px 0 var(--shadow);min-height:56px;
+}
+.form-chip:active{transform:translateY(2px);box-shadow:0 1px 0 var(--shadow)}
+.form-chip small{display:block;font-family:"Noto Sans TC",sans-serif;font-size:.72rem;font-weight:900;color:var(--muted)}
+.say-word{background:none;border:none;padding:0;text-align:left;font:inherit;color:inherit;min-height:0}
+.say-word .spk{font-size:.6em;vertical-align:middle}
+button.form-cell{width:100%;text-align:left;border:2.5px solid transparent;color:var(--ink)}
+button.form-cell:active{border-color:var(--line)}
+.forms-example{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:14px 0 6px}
+.forms-example .slot label{font-size:1rem}
+@media (max-width:640px){
+  .slots,.forms-example{grid-template-columns:repeat(2,1fr)}
+  .word-chip,.slot-input{min-height:60px}
+}
 
 /* ---------- verb table ---------- */
 .table-tools{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
@@ -382,7 +419,9 @@ button{cursor:pointer;min-height:44px}
 footer{text-align:center;color:var(--muted);font-weight:700;padding:10px 16px 30px;line-height:1.7}
 @media (max-width:560px){
   .options{grid-template-columns:1fr}
-  .q-pic{width:104px;height:104px;font-size:3.6rem}
+  .q-pic{width:96px;height:96px;font-size:3.3rem}
+  .q-word{min-width:150px}
+  .mini-tl{font-size:.8rem}
   .q-word .base{font-size:2.1rem}
   .pill{font-size:.78rem;padding:2px 7px;gap:3px;min-height:32px}
   .pill .n{font-size:.95rem}
@@ -427,8 +466,8 @@ footer{text-align:center;color:var(--muted);font-weight:700;padding:10px 16px 30
   <section id="viewHome">
     <div class="hero">
       <h1>動詞大冒險<span class="en">Verb Adventure</span></h1>
-      <p>10 關 × 每關 100 題！由 regular verbs（規則動詞）開始，學識 irregular verbs（不規則動詞），再用時間詞（time indicators）做應用題，最後挑戰混合時態和將來式。</p>
-      <p class="en-hero">10 levels × 100 questions each! Start with regular verbs, learn irregular verbs, use time indicators in sentences, then take on mixed tenses and the future.</p>
+      <p>先記熟動詞表！6 關 × 每關 100 題：第 1、2 關選擇題認熟過去式和過去分詞，第 3、4 關給你兩個形式填另外兩個，第 5、6 關給你第一個字，串出後面三個。按任何一個英文字，就會即刻發音！</p>
+      <p class="en-hero">Learn the verb table first! 6 levels × 100 questions: Levels 1–2 recognise past tense and past participle spellings, Levels 3–4 fill in two missing forms, Levels 5–6 spell the three forms after the first word. Tap any English word to hear it!</p>
       <div class="hero-animals" aria-hidden="true">🦁 🐼 🐧 🐰 🐱</div>
     </div>
 
@@ -457,29 +496,16 @@ footer{text-align:center;color:var(--muted);font-weight:700;padding:10px 16px 30
     </div>
 
     <div class="timeline-card">
-      <h2>⏰ 先看時間線 Look at the timeline</h2>
-      <p class="sub">看到時間詞，就知道用甚麼時態。Find the time word, choose the tense!</p>
-      <div class="tl-track">
-        <div class="tl-point">
-          <div class="tl-dot">⏮️</div>
-          <b>過去 Past</b>
-          <span>yesterday（昨天）, last week（上星期）,<br>two days ago（兩天前）</span>
-          <span class="eg">I played / went（我玩了／去了）</span>
-        </div>
-        <div class="tl-point">
-          <div class="tl-dot">▶️</div>
-          <b>現在 Now</b>
-          <span>every day（每天）, usually（通常）,<br>now（現在）, at the moment（此刻）</span>
-          <span class="eg">I play / am playing（我玩／正在玩）</span>
-        </div>
-        <div class="tl-point">
-          <div class="tl-dot">⏭️</div>
-          <b>將來 Future</b>
-          <span>tomorrow（明天）, next week（下星期）,<br>soon（不久之後）, tonight（今晚）</span>
-          <span class="eg">I will play / am going to play（我將會玩／計劃玩）</span>
-        </div>
+      <h2>🔤 先認四個形式 Learn the four forms</h2>
+      <p class="sub">每個動詞有四個形式，順序記：現在式 → 過去式 → 過去分詞 → -ing 形式。<br><span class="en">Every verb has four forms, always in this order: Present → Past → Past Participle → -ing.</span></p>
+      <div class="forms-example">
+        <div class="slot"><label>現在式<span class="en">Present</span></label><button class="word-chip" type="button" data-say-word="go">go <span class="spk">🔊</span></button></div>
+        <div class="slot"><label>過去式<span class="en">Past</span></label><button class="word-chip" type="button" data-say-word="went">went <span class="spk">🔊</span></button></div>
+        <div class="slot"><label>過去分詞<span class="en">Past Participle</span></label><button class="word-chip" type="button" data-say-word="gone">gone <span class="spk">🔊</span></button></div>
+        <div class="slot"><label>-ing 形式<span class="en">-ing Form</span></label><button class="word-chip" type="button" data-say-word="going">going <span class="spk">🔊</span></button></div>
       </div>
-      <p class="sub" style="margin-top:12px">還有 <b>since（自……起）/ for（為期）/ already（已經）/ yet（還未）</b> → 現在完成式 <span class="en">Present Perfect: have / has + past participle（過去分詞）</span>（例如 <span class="en">I have lived here since 2020.</span> 我自 2020 年起一直住在這裏。）</p>
+      <p class="sub" style="margin-top:12px">👆 <b>按字會發音</b>：按上面任何一個字試下！遊戲入面所有英文字都可以按來聽讀音。<span class="en-sub">Tap a word to hear it — try the words above! Every English word in the game can be tapped to listen.</span></p>
+      <p class="sub">玩法：<b>第 1、2 關</b>選擇題認熟 → <b>第 3、4 關</b>給你兩個，填另外兩個（例如 <span class="en">go ___ gone ___</span>）→ <b>第 5、6 關</b>給你第一個，串後面三個。<span class="en-sub">How to play: Levels 1–2 choose the right spelling → Levels 3–4 fill in two missing forms (e.g. go ___ gone ___) → Levels 5–6 spell the three forms after the first word.</span></p>
     </div>
 
     <div class="map-head">
@@ -512,25 +538,25 @@ footer{text-align:center;color:var(--muted);font-weight:700;padding:10px 16px 30
       <div class="q-top">
         <div class="q-pic" id="qPic" aria-hidden="true">⚽</div>
         <div class="q-word">
-          <div class="base" id="qBase">play</div>
+          <button class="base say-word" id="qBase" type="button" data-say-word="play" aria-label="聽這個字 Listen to this word">play <span class="spk">🔊</span></button>
           <div class="zh" id="qZh">玩</div>
           <span class="tense-label" id="qTense"></span>
         </div>
       </div>
       <div class="mini-tl" id="miniTl" aria-hidden="true">
-        <div class="seg" data-seg="past">⏮️ 過去 Past</div>
-        <div class="seg" data-seg="now">▶️ 現在 Now</div>
-        <div class="seg" data-seg="future">⏭️ 將來 Future</div>
+        <div class="seg" data-seg="base">現在 Present</div>
+        <div class="seg" data-seg="past">過去 Past</div>
+        <div class="seg" data-seg="pp">過去分詞 Past Participle</div>
+        <div class="seg" data-seg="ing">-ing</div>
       </div>
       <p class="q-sentence" id="qSentence"></p>
+      <div class="slots" id="slots"></div>
       <p class="q-zh-meaning" id="qZhMeaning"></p>
 
+      <div class="options hidden" id="options"></div>
       <div class="answer-row" id="answerRow">
-        <input id="answerInput" type="text" autocomplete="off" autocapitalize="none" spellcheck="false"
-               placeholder="在這裏打答案 Type here…" aria-label="答案 Answer" />
         <button class="bigbtn primary" id="checkBtn" type="button">✅ 提交 Check</button>
       </div>
-      <div class="options hidden" id="options"></div>
 
       <div class="tool-row">
         <button class="bigbtn blue" id="speakBtn" type="button">🔊 聽題目 Listen</button>
@@ -540,7 +566,7 @@ footer{text-align:center;color:var(--muted);font-weight:700;padding:10px 16px 30
       <div class="feedback" id="feedback" aria-live="polite"></div>
       <div class="next-row hidden" id="nextRow">
         <button class="bigbtn primary" id="nextBtn" type="button">下一題 Next ➡️</button>
-        <button class="bigbtn" id="speakAnswerBtn" type="button">🔊 聽正確句子 <span class="en">Listen to the correct sentence</span></button>
+        <button class="bigbtn" id="speakAnswerBtn" type="button">🔊 聽四個形式 <span class="en">Listen to all four forms</span></button>
       </div>
     </div>
   </section>
@@ -548,7 +574,7 @@ footer{text-align:center;color:var(--muted);font-weight:700;padding:10px 16px 30
   <!-- ================= VERB TABLE ================= -->
   <section id="viewTable" class="hidden">
     <h2 class="section-title">📖 動詞表 Verb Table</h2>
-    <p class="section-sub">跟學校 P.4-6 Verb Table 動詞表（共 132 個）：中文意思、過去式、過去分詞和現在分詞全部跟表。按 🔊 可以聽讀音，溫習完再去闖關！<span class="en-sub">Following the school P.4–6 Verb Table (132 verbs): Chinese meanings, past, past participle and present participle forms all follow the table. Tap 🔊 to listen, revise, then play!</span><span class="en-sub"><a href="https://www.blbyms.edu.hk/sites/default/files/files/2020_p.4-6_verbs_table.pdf" target="_blank" rel="noopener">📄 查看原表 View the original verb table (PDF)</a></span></p>
+    <p class="section-sub">跟學校 P.4-6 Verb Table 動詞表（共 132 個）：中文意思、過去式、過去分詞和現在分詞全部跟表。按任何一個英文字就會發音，按 🔊 可以一次聽晒四個形式，溫習完再去闖關！<span class="en-sub">Following the school P.4–6 Verb Table (132 verbs): Chinese meanings, past, past participle and present participle forms all follow the table. Tap any English word to hear it, or tap 🔊 to hear all four forms. Revise, then play!</span><span class="en-sub"><a href="https://www.blbyms.edu.hk/sites/default/files/files/2020_p.4-6_verbs_table.pdf" target="_blank" rel="noopener">📄 查看原表 View the original verb table (PDF)</a></span></p>
     <div class="table-tools">
       <input type="search" id="tableSearch" placeholder="🔍 搜尋動詞或中文 Search a verb…" aria-label="搜尋動詞 Search for a verb" />
       <button class="filterbtn on" data-filter="all" type="button">全部 All</button>
@@ -659,7 +685,7 @@ footer{text-align:center;color:var(--muted);font-weight:700;padding:10px 16px 30
   </section>
 </main>
 
-<footer>動詞大冒險 Verb Adventure · 10 關 Levels × 每關 100 題 Questions each · 成績自動記錄到老師的記錄表 Results are saved automatically to the teacher's record sheet</footer>
+<footer>動詞大冒險 Verb Adventure · 6 關 Levels × 每關 100 題 Questions each · 按字會發音 Tap a word to hear it · 成績自動記錄到老師的記錄表 Results are saved automatically to the teacher's record sheet</footer>
 
 <div class="overlay" id="overlay" role="dialog" aria-modal="true">
   <div class="result">
@@ -680,7 +706,10 @@ footer{text-align:center;color:var(--muted);font-weight:700;padding:10px 16px 30
 "use strict";
 /* ============================================================
    動詞大冒險 Verb Adventure
-   10 levels x 100 questions, generated from a verb bank.
+   6 spelling levels x 100 questions, generated from the school verb table.
+   Levels 1-2: recognise past / past participle (MCQ). Levels 3-4: fill in
+   two missing forms. Levels 5-6: spell the three forms after the first word.
+   Tap any English word to hear it pronounced.
    ============================================================ */
 
 /* ---------- helpers ---------- */
@@ -895,6 +924,19 @@ var TABLE_ALL=TABLE_RAW.map(function(r,i){
 var REG=TABLE_ALL.filter(function(v){return !v.tableOnly&&v.kind==="reg";});
 var IRR=TABLE_ALL.filter(function(v){return !v.tableOnly&&v.kind==="irr";});
 var ALL=TABLE_ALL.filter(function(v){return v.sent;});
+/* verbs with all four forms for the spelling game (excludes be/are/can/may/will/like) */
+var SPELL_VERBS=TABLE_ALL.filter(function(v){
+  return !v.tableOnly&&v.base!=="be"&&v.past!=="-"&&v.pp!=="-"&&v.ing!=="-";
+});
+var FORMS=[
+ {key:"base",zh:"現在式",en:"Present"},
+ {key:"past",zh:"過去式",en:"Past"},
+ {key:"pp",zh:"過去分詞",en:"Past Participle"},
+ {key:"ing",zh:"-ing 形式",en:"-ing Form"}
+];
+function formWord(v,key){return key==="base"?v.base:v[key];}
+function formAlt(v,key){return key==="past"?v.pastAlt:(key==="pp"?v.ppAlt:null);}
+function formLabel(key){var f=FORMS.filter(function(x){return x.key===key;})[0];return f.zh+" "+f.en;}
 /* verbs that can go with since / for (long-time actions) */
 var DURATIVE={live:1,study:1,work:1,know:1,play:1,teach:1,learn:1,sleep:1,stand:1,sit:1,keep:1,like:1,hate:1};
 /* stative verbs: no -ing sentences, no "already" perfect */
@@ -913,71 +955,6 @@ function phraseZh(v){
 var SUBJ_ZH={"I":"我","You":"你","He":"他","She":"她","We":"我們","They":"他們","My mum":"我媽媽","My dad":"我爸爸","My sister":"我的姊妹","My brother":"我的兄弟","The children":"孩子們","The cat":"那隻貓"};
 var OBJ_ZH={me:"我",you:"你",him:"他",her:"她",us:"我們",them:"他們",it:"它"};
 var IND_ZH={"every day":"每天","every morning":"每天早上","on Sundays":"每星期日","every week":"每星期","always":"總是","yesterday":"昨天","last night":"昨晚","last week":"上星期","last Sunday":"上星期日","two days ago":"兩天前","a week ago":"一星期前","now":"現在","at the moment":"此刻","just":"剛剛","already":"已經","since 2020":"自 2020 年起","since last year":"自去年起","since Monday":"自星期一起","since September":"自九月起","for two years":"兩年了","for three months":"三個月了","for a long time":"很久了","for five years":"五年了","tomorrow":"明天","next week":"下星期","soon":"不久之後","this Sunday":"今個星期日","next month":"下個月","tonight":"今晚","this weekend":"今個週末","this afternoon":"今天下午","at this time tomorrow":"明天這個時間","at eight o'clock last night":"昨晚八點","yet":"還未","ever":"曾經"};
-function ingPhrase(P){return P.charAt(0)==="在"?P:"正在"+P;}
-function sentenceGloss(verb,subj,tenseKey,indicator){
-  var S=SUBJ_ZH[subj.n]||subj.n,P=phraseZh(verb),T=IND_ZH[indicator]||indicator||"";
-  switch(tenseKey){
-    case "pres":return indicator==="always"?S+"總是"+P+"。":S+T+P+"。";
-    case "past":return S+T+P+"了。";
-    case "cont":return S+(indicator==="at the moment"?"此刻":"現在")+ingPhrase(P)+"。";
-    case "pastcont":return indicator==="last night"?("昨晚媽媽打電話給"+(OBJ_ZH[subj.obj]||"他")+"時，"+S+ingPhrase(P)+"。"):("昨晚八點，"+S+ingPhrase(P)+"。");
-    case "perf":return indicator==="just"?S+"剛剛"+P+"了。":S+"已經"+P+"了。";
-    case "perfSince":return S+T+"一直"+P+"。";
-    case "perfFor":return S+P+"已經"+T+"。";
-    case "will":return S+T+"會"+P+"。";
-    case "goingto":return S+"計劃"+T+P+"。";
-    case "willcont":return "明天這個時間，"+S+"將會"+ingPhrase(P)+"。";
-    case "negPast":return S+T+"沒有"+P+"。";
-    case "negPerf":return S+"還未"+P+"。";
-    case "negWill":return S+T+"不會"+P+"。";
-    case "qPerf":return indicator==="ever"?("你曾經"+P+"嗎？"):(S+P+"了嗎？");
-    case "qPast":return S+T+P+"了嗎？";
-    case "qWill":return S+T+"會"+P+"嗎？";
-  }
-  return S+P+"。";
-}
-function paragraphGloss(verb,who,tenseKey,hard){
-  var N=who.n,he=who.pron==="he",P=phraseZh(verb);
-  var pron=he?"他":"她",poss=he?"他的":"她的",obj=he?"他":"她";
-  var extra=hard?pron+"對此感到很開心。":"";
-  switch(tenseKey){
-    case "past":return "上星期日，"+N+" 很忙。"+pron+"早上"+P+"。之後，"+pron+"好好休息。"+extra;
-    case "pres":return N+" 是個好學生。"+pron+"每天"+P+"。"+pron+"感到開心又健康。"+extra;
-    case "cont":return "看看 "+N+"！"+pron+"現在很忙。"+pron+"此刻"+ingPhrase(P)+"。請不要打擾"+obj+"。"+extra;
-    case "perf":return N+" 現在有空了。"+pron+"已經"+P+"了。現在"+pron+"可以和"+poss+"朋友玩。"+extra;
-    case "will":return "明天是假期。"+N+" 有一個計劃。"+pron+"會和家人一起"+P+"。那將會是愉快的一天。"+extra;
-    case "goingto":return N+" 正在準備。今個週末，"+pron+"計劃"+P+"。"+pron+"很期待。"+extra;
-    case "pastcont":return "昨晚八點，"+N+" 在家。媽媽打電話給"+obj+"時，"+pron+ingPhrase(P)+"。"+pron+"很快接了電話。"+extra;
-    case "perfSince":return N+" 有一個好習慣。"+pron+"自 2020 年起一直"+P+"。"+pron+"想繼續保持。"+extra;
-    case "perfFor":return N+" 很有經驗。"+pron+P+"已經三年了。每個人都向"+obj+"求助。"+extra;
-    case "willcont":return "明天這個時間，"+N+" 將會很忙。"+pron+"將會"+ingPhrase(P)+"。請稍後再打電話給"+obj+"。"+extra;
-  }
-  return N+" "+P+"。";
-}
-
-/* ---------- subjects ---------- */
-var SUBJECTS=[
- {n:"I",p:1,pl:false,pron:"I",obj:"me",poss:"my"},
- {n:"You",p:2,pl:false,pron:"you",obj:"you",poss:"your"},
- {n:"He",p:3,pl:false,pron:"he",obj:"him",poss:"his"},
- {n:"She",p:3,pl:false,pron:"she",obj:"her",poss:"her"},
- {n:"We",p:1,pl:true,pron:"we",obj:"us",poss:"our"},
- {n:"They",p:3,pl:true,pron:"they",obj:"them",poss:"their"},
- {n:"Tom",p:3,pl:false,pron:"he",obj:"him",poss:"his"},
- {n:"Mary",p:3,pl:false,pron:"she",obj:"her",poss:"her"},
- {n:"Peter",p:3,pl:false,pron:"he",obj:"him",poss:"his"},
- {n:"Amy",p:3,pl:false,pron:"she",obj:"her",poss:"her"},
- {n:"My mum",p:3,pl:false,pron:"she",obj:"her",poss:"her"},
- {n:"My dad",p:3,pl:false,pron:"he",obj:"him",poss:"his"},
- {n:"My sister",p:3,pl:false,pron:"she",obj:"her",poss:"her"},
- {n:"My brother",p:3,pl:false,pron:"he",obj:"him",poss:"his"},
- {n:"The children",p:3,pl:true,pron:"they",obj:"them",poss:"their"}
-];
-function beNow(s){return s.p===1&&!s.pl?"am":(s.pl||s.p===2?"are":"is");}
-function bePast(s){return (s.pl||s.p===2)?"were":"was";}
-function haveAux(s){return (s.p===3&&!s.pl)?"has":"have";}
-function presForm(s,v){return (s.p===3&&!s.pl)?v.pres3:v.base;}
-
 /* ---------- tense info: label, timeline, hint ---------- */
 var TENSE={
  pres:{zh:"現在簡單式",en:"Present Simple",tl:["now"],rule:"時間詞是 every day / usually，說的是習慣，用現在式。He / She / It 後面動詞要加 -s / -es。",ruleEn:"every day / usually = a habit. Use the present simple. Add -s/-es after he/she/it."},
@@ -999,278 +976,148 @@ var TENSE={
  formPast:{zh:"過去式",en:"Past Tense",tl:["past"],rule:"寫出這個動詞的過去式。",ruleEn:"Write the past tense of the verb."},
  formPp:{zh:"過去分詞",en:"Past Participle",tl:["past","now"],rule:"寫出過去分詞，它跟在 have / has 後面。",ruleEn:"Write the past participle. It goes after have/has."},
  formIng:{zh:"-ing 形式",en:"-ing Form",tl:["now"],rule:"寫出 -ing 形式，它跟在 am / is / are 後面。",ruleEn:"Write the -ing form. It goes after am/is/are."},
- formPres3:{zh:"現在式 (He/She/It)",en:"Present: he/she/it",tl:["now"],rule:"He / She / It 後面，動詞要加 -s 或 -es。",ruleEn:"After he/she/it, add -s or -es to the verb."}
+ formPres3:{zh:"現在式 (He/She/It)",en:"Present: he/she/it",tl:["now"],rule:"He / She / It 後面，動詞要加 -s 或 -es。",ruleEn:"After he/she/it, add -s or -es to the verb."},
+ fill2:{zh:"填兩個形式",en:"Fill in Two Forms",tl:["past","pp"],rule:"順序記四個形式：現在式 → 過去式 → 過去分詞 → -ing。先讀出給你的兩個字，再想缺少的兩個怎樣串。按字可以聽讀音！",ruleEn:"Remember the order: Present → Past → Past Participle → -ing. Read the two given words, then spell the two missing forms. Tap a word to hear it!"},
+ spell3:{zh:"串三個形式",en:"Spell Three Forms",tl:["past","pp","ing"],rule:"順序串：過去式 → 過去分詞 → -ing。Irregular verbs（不規則動詞）過去式和過去分詞不加 -ed，要背熟動詞表。按第一個字可以聽讀音！",ruleEn:"Spell in order: Past → Past Participle → -ing. Irregular verbs do not add -ed — learn the verb table by heart. Tap the first word to hear it!"}
 };
-
-/* ---------- sentence builders ----------
-   Each returns {html, plain, answer, indicator} with ____ as the blank.
-   The time indicator is wrapped in <mark> so students can spot it. */
-function mkQ(verb,tenseKey,html,answer,indicator){
-  var plain=html.replace(/<[^>]+>/g,"").replace("____",answer).replace(/\s\([a-z]+\)/g,"");
-  return {verb:verb,tense:tenseKey,html:html,answer:answer,indicator:indicator||"",speak:plain,type:"type"};
-}
-function buildSentence(verb,subj,tenseKey,variant){
-  var S=subj.n, sLow=(["I","Tom","Mary","Peter","Amy"].indexOf(subj.n)>-1)?subj.n:subj.n.charAt(0).toLowerCase()+subj.n.slice(1);
-  var comp=verb.comp, base=" ("+verb.base+")";
-  var ind,ans;
-  switch(tenseKey){
-    case "pres":
-      ind=["every day","every morning","on Sundays","every week"][variant%4];
-      if(variant%5===4)return mkQ(verb,tenseKey,S+" <mark>always</mark> ____"+base+" "+comp+".",presForm(subj,verb),"always");
-      return mkQ(verb,tenseKey,S+" ____"+base+" "+comp+" <mark>"+ind+"</mark>.",presForm(subj,verb),ind);
-    case "past":
-      ind=["yesterday","last night","last week","last Sunday","two days ago","a week ago"][variant%6];
-      if(variant%3===2)return mkQ(verb,tenseKey,"<mark>"+cap(ind)+"</mark>, "+sLow+" ____"+base+" "+comp+".",verb.past,ind);
-      return mkQ(verb,tenseKey,S+" ____"+base+" "+comp+" <mark>"+ind+"</mark>.",verb.past,ind);
-    case "cont":
-      ans=beNow(subj)+" "+verb.ing;
-      if(variant%2===0)return mkQ(verb,tenseKey,"Look! "+cap(sLow)+" ____"+base+" "+comp+" <mark>now</mark>.",ans,"now");
-      return mkQ(verb,tenseKey,S+" ____"+base+" "+comp+" <mark>at the moment</mark>.",ans,"at the moment");
-    case "pastcont":
-      ans=bePast(subj)+" "+verb.ing;
-      if(variant%2===0)return mkQ(verb,tenseKey,"<mark>At eight o'clock last night</mark>, "+sLow+" ____"+base+" "+comp+".",ans,"at eight o'clock last night");
-      return mkQ(verb,tenseKey,S+" ____"+base+" "+comp+" when Mum called "+subj.obj+" <mark>last night</mark>.",ans,"last night");
-    case "perf":
-      if(variant%3===1)return mkQ(verb,tenseKey,S+" "+haveAux(subj)+" <mark>just</mark> ____"+base+" "+comp+".",verb.pp,"just");
-      if(variant%3===2)return mkQ(verb,tenseKey,S+" ____"+base+" "+comp+" <mark>already</mark>.",haveAux(subj)+" "+verb.pp,"already");
-      return mkQ(verb,tenseKey,S+" ____"+base+" "+comp+" <mark>already</mark>.",haveAux(subj)+" "+verb.pp,"already");
-    case "perfSince":
-      ind=["since 2020","since last year","since Monday","since September"][variant%4];
-      return mkQ(verb,tenseKey,S+" ____"+base+" "+comp+" <mark>"+ind+"</mark>.",haveAux(subj)+" "+verb.pp,ind);
-    case "perfFor":
-      ind=["for two years","for three months","for a long time","for five years"][variant%4];
-      return mkQ(verb,tenseKey,S+" ____"+base+" "+comp+" <mark>"+ind+"</mark>.",haveAux(subj)+" "+verb.pp,ind);
-    case "will":
-      ind=["tomorrow","next week","soon","this Sunday","next month"][variant%5];
-      return mkQ(verb,tenseKey,S+" ____"+base+" "+comp+" <mark>"+ind+"</mark>.","will "+verb.base,ind);
-    case "goingto":
-      ind=["tonight","this weekend","tomorrow","this afternoon"][variant%4];
-      return mkQ(verb,tenseKey,S+" ____"+base+" "+comp+" <mark>"+ind+"</mark>.",beNow(subj)+" going to "+verb.base,ind);
-    case "willcont":
-      return mkQ(verb,tenseKey,"<mark>At this time tomorrow</mark>, "+sLow+" ____"+base+" "+comp+".","will be "+verb.ing,"at this time tomorrow");
-    case "negPast":
-      ind=["yesterday","last week","last night"][variant%3];
-      return mkQ(verb,tenseKey,S+" did not ____"+base+" "+comp+" <mark>"+ind+"</mark>.",verb.base,ind);
-    case "negPerf":
-      return mkQ(verb,tenseKey,S+" "+haveAux(subj)+" not ____"+base+" "+comp+" <mark>yet</mark>.",verb.pp,"yet");
-    case "negWill":
-      ind=["tomorrow","next week"][variant%2];
-      return mkQ(verb,tenseKey,S+" will not ____"+base+" "+comp+" <mark>"+ind+"</mark>.",verb.base,ind);
-    case "qPerf":
-      if(variant%2===0)return mkQ(verb,tenseKey,"Have you <mark>ever</mark> ____"+base+" "+comp+"?",verb.pp,"ever");
-      return mkQ(verb,tenseKey,cap(haveAux(subj))+" "+sLow+" ____"+base+" "+comp+" <mark>yet</mark>?",verb.pp,"yet");
-    case "qPast":
-      ind=["last week","yesterday","last Sunday"][variant%3];
-      return mkQ(verb,tenseKey,"Did "+sLow+" ____"+base+" "+comp+" <mark>"+ind+"</mark>?",verb.base,ind);
-    case "qWill":
-      ind=["tomorrow","next week"][variant%2];
-      return mkQ(verb,tenseKey,"Will "+sLow+" ____"+base+" "+comp+" <mark>"+ind+"</mark>?",verb.base,ind);
-  }
-  return mkQ(verb,"past",S+" ____"+base+" "+comp+" <mark>yesterday</mark>.",verb.past,"yesterday");
-}
-
-/* paragraph frames for levels 5-6 (multiple choice) */
-var PARA_NAMES=[
- {n:"Tom",pron:"he",obj:"him",poss:"his"},{n:"Mary",pron:"she",obj:"her",poss:"her"},
- {n:"Peter",pron:"he",obj:"him",poss:"his"},{n:"Amy",pron:"she",obj:"her",poss:"her"},
- {n:"Ken",pron:"he",obj:"him",poss:"his"},{n:"Lily",pron:"she",obj:"her",poss:"her"},
- {n:"Ben",pron:"he",obj:"him",poss:"his"},{n:"May",pron:"she",obj:"her",poss:"her"}
-];
-function buildParagraph(verb,who,tenseKey,hard){
-  var N=who.n,P=cap(who.pron),p=who.pron,comp=verb.comp,base=" ("+verb.base+")";
-  var subj={n:N,p:3,pl:false,pron:who.pron,obj:who.obj,poss:who.poss};
-  var extra=hard?" "+P+" feels very happy about it.":"";
-  switch(tenseKey){
-    case "past":
-      return mkQ(verb,tenseKey,"<mark>Last Sunday</mark>, "+N+" had a busy day. "+P+" ____"+base+" "+comp+" in the morning. After that, "+p+" had a good rest."+extra,verb.past,"last Sunday");
-    case "pres":
-      return mkQ(verb,tenseKey,N+" is a good student. "+P+" ____"+base+" "+comp+" <mark>every day</mark>. "+P+" feels happy and healthy."+extra,verb.pres3,"every day");
-    case "cont":
-      return mkQ(verb,tenseKey,"Look at "+N+"! "+P+" is very busy <mark>now</mark>. "+P+" ____"+base+" "+comp+" <mark>at the moment</mark>. Please do not disturb "+who.obj+"."+extra,"is "+verb.ing,"now / at the moment");
-    case "perf":
-      return mkQ(verb,tenseKey,N+" is free now. "+P+" ____"+base+" "+comp+" <mark>already</mark>. Now "+p+" can play with "+who.poss+" friends."+extra,"has "+verb.pp,"already");
-    case "will":
-      return mkQ(verb,tenseKey,"<mark>Tomorrow</mark> is a holiday. "+N+" has a plan. "+P+" ____"+base+" "+comp+" with "+who.poss+" family. It will be a fun day."+extra,"will "+verb.base,"tomorrow");
-    case "goingto":
-      return mkQ(verb,tenseKey,N+" is getting ready. <mark>This weekend</mark>, "+p+" ____"+base+" "+comp+". "+P+" is looking forward to it."+extra,"is going to "+verb.base,"this weekend");
-    case "pastcont":
-      return mkQ(verb,tenseKey,"<mark>At eight o'clock last night</mark>, "+N+" was at home. "+P+" ____"+base+" "+comp+" when Mum called "+who.obj+". "+P+" answered the phone quickly."+extra,"was "+verb.ing,"at eight o'clock last night");
-    case "perfSince":
-      return mkQ(verb,tenseKey,N+" has a good habit. "+P+" ____"+base+" "+comp+" <mark>since 2020</mark>. "+P+" wants to keep it up."+extra,"has "+verb.pp,"since 2020");
-    case "perfFor":
-      return mkQ(verb,tenseKey,N+" is very experienced. "+P+" ____"+base+" "+comp+" <mark>for three years</mark>. Everyone asks "+who.obj+" for help."+extra,"has "+verb.pp,"for three years");
-    case "willcont":
-      return mkQ(verb,tenseKey,"<mark>At this time tomorrow</mark>, "+N+" will be busy. "+P+" ____"+base+" "+comp+". Please call "+who.obj+" later."+extra,"will be "+verb.ing,"at this time tomorrow");
-  }
-  return buildParagraph(verb,who,"past",hard);
-}
-function distractors(q,seed){
-  var v=q.verb,pool=[v.base,v.past,v.pp,v.ing,v.pres3,"has "+v.pp,"have "+v.pp,"is "+v.ing,"was "+v.ing,"will "+v.base,"will be "+v.ing,"is going to "+v.base];
-  var seen={},out=[];
-  pool.forEach(function(x){
-    if(norm(x)===norm(q.answer)||seen[norm(x)])return;
-    /* will + verb and is going to + verb are both correct for the future:
-       never offer one as a distractor for the other */
-    if(/^will [a-z]+$/.test(q.answer)&&/going to/.test(x))return;
-    if(/going to/.test(q.answer)&&/^will [a-z]+$/.test(x))return;
-    seen[norm(x)]=1;out.push(x);
-  });
-  return shuffled(out,seed).slice(0,3);
-}
 
 /* ---------- level definitions ---------- */
 var LEVELS=[
- {n:1,icon:"🌱",color:"#22a55b",zh:"Regular Verbs 默寫",en:"Regular Verb Forms",tag:"✍️ 默寫 Dictation",
-  desc:"默出動詞表裏 regular verbs（規則動詞）的現在式、過去式、過去分詞和 -ing 形式。",
-  descEn:"Write regular verbs from the verb table in the present, past, past participle and -ing forms.",
-  instruction:"看圖畫和中文，默出動詞的正確形式。記住 regular verbs（規則動詞）加 -ed 的規則！",
-  instructionEn:"Look at the picture and the Chinese. Write the correct form of each regular verb. Remember the -ed rule!"},
- {n:2,icon:"⭐",color:"#ef5da8",zh:"Irregular Verbs 默寫",en:"Irregular Verb Forms",tag:"✍️ 默寫 Dictation",
-  desc:"默出動詞表裏 irregular verbs（不規則動詞）的現在式、過去式、過去分詞和 -ing 形式，要背熟動詞表！",
-  descEn:"Write irregular verbs from the verb table in the present, past, past participle and -ing forms. Learn the verb table by heart!",
-  instruction:"Irregular verbs（不規則動詞）不加 -ed，要背熟！看圖畫，默出正確形式。",
-  instructionEn:"Irregular verbs do not add -ed. Look at the picture and write the correct form from memory!"},
- {n:3,icon:"⏰",color:"#1e88e5",zh:"時間詞應用（一）",en:"Time Words in Sentences 1",tag:"🧩 應用 Application",
-  desc:"看時間詞（yesterday、every day、now、already）填入正確時態。",
-  descEn:"Use time words (yesterday, every day, now, already) to choose the right tense.",
-  instruction:"先找黃色的時間詞，再決定時態：yesterday → 過去式，every day → 現在式，now → am/is/are + -ing，already → have/has + 過去分詞。",
-  instructionEn:"Find the yellow time word first: yesterday → past, every day → present, now → am/is/are + -ing, already → have/has + past participle."},
- {n:4,icon:"🔍",color:"#7c5cd6",zh:"時間詞應用（二）",en:"Time Words in Sentences 2",tag:"🧩 應用 Application",
-  desc:"分辨 since / for / yet / ever 和過去式，挑戰完成式和過去進行式。",
-  descEn:"Tell since / for / yet / ever apart from the past tense. Try the perfect and past continuous.",
-  instruction:"since + 開始時間，for + 一段時間，yet / ever 用完成式；last week / ago 用過去式。小心分辨！",
-  instructionEn:"since + starting point, for + a period of time, yet / ever → perfect; last week / ago → past. Look carefully!"},
- {n:5,icon:"📖",color:"#ff8a3d",zh:"段落選擇題（一）",en:"Paragraph Choice 1",tag:"🅰️ 選擇題 Multiple Choice",
-  desc:"讀一小段故事，選出正確的動詞形式。",
-  descEn:"Read a short story and choose the correct verb form.",
-  instruction:"讀完整段，找時間詞，再選答案。",
-  instructionEn:"Read the whole paragraph, find the time word, then choose."},
- {n:6,icon:"📚",color:"#0fa3a3",zh:"段落選擇題（二）",en:"Paragraph Choice 2",tag:"🅰️ 選擇題 Multiple Choice",
-  desc:"較長的段落，混合完成式、將來式和過去進行式。",
-  descEn:"Longer paragraphs mixing perfect, future and past continuous tenses.",
-  instruction:"段落較長，要細心找時間詞：since / for / this weekend / at eight o'clock last night。",
-  instructionEn:"The paragraphs are longer. Look carefully for time words: since / for / this weekend / at eight o'clock last night."},
- {n:7,icon:"🚀",color:"#e23b3b",zh:"混合時態（一）",en:"Mixed Tenses 1",tag:"🔀 混合 Mixed",
-  desc:"現在、過去、進行、完成和將來式（will / going to）混合出現。",
-  descEn:"Present, past, continuous, perfect and future (will / going to) all mixed together.",
-  instruction:"混合時態！每一題先找時間詞，tomorrow / next week 用將來式 will 或 going to。",
-  instructionEn:"Mixed tenses! Find the time word in every question. tomorrow / next week → will or going to."},
- {n:8,icon:"🎯",color:"#1565c0",zh:"混合時態（二）",en:"Mixed Tenses 2",tag:"🔀 混合 Mixed",
-  desc:"加入否定句和問句：did not、have not ... yet、Will ...?",
-  descEn:"Negatives and questions: did not, have not ... yet, Will ...?",
-  instruction:"小心否定句和問句：did not / Did / will not / Will 後面用原形動詞！",
-  instructionEn:"Watch out for negatives and questions: use the base verb after did not / Did / will not / Will!"},
- {n:9,icon:"🏔️",color:"#5e35b1",zh:"混合時態（三）",en:"Mixed Tenses 3",tag:"🔀 混合 Mixed",
-  desc:"加入將來進行式 will be + -ing，全面挑戰。",
-  descEn:"Add the future continuous will be + -ing for a full challenge.",
-  instruction:"At this time tomorrow → will be + -ing。其他時間詞也要看清楚！",
-  instructionEn:"At this time tomorrow → will be + -ing. Check the other time words carefully too!"},
- {n:10,icon:"👑",color:"#b8860b",zh:"終極挑戰",en:"Final Challenge",tag:"👑 混合 Mixed",
-  desc:"所有時態、問句、否定句大混合，成為動詞大王！",
-  descEn:"All tenses, questions and negatives mixed. Become the Verb King/Queen!",
-  instruction:"終極挑戰！所有時態混合出現，找時間詞、想規則，你可以的！",
-  instructionEn:"Final challenge! All tenses are mixed. Find the time word, think of the rule — you can do it!"}
+ {n:1,icon:"👀",color:"#22a55b",zh:"認過去式",en:"Recognise the Past Tense",tag:"🅰️ 選擇題 Multiple Choice",
+  desc:"選擇題 100 題：認熟動詞表每個動詞過去式的串法。按選項的字會發音，選好再提交。",
+  descEn:"100 multiple-choice questions: recognise the past tense spelling of each verb in the table. Tap an option to hear it, then check.",
+  instruction:"選擇正確的過去式串法。按任何一個字會即刻發音，聽完、選好，再按「提交」。",
+  instructionEn:"Choose the correct past tense spelling. Tap any word to hear it at once, choose, then press Check."},
+ {n:2,icon:"⭐",color:"#ef5da8",zh:"認過去分詞",en:"Recognise the Past Participle",tag:"🅰️ 選擇題 Multiple Choice",
+  desc:"選擇題 100 題：認熟動詞表每個動詞過去分詞的串法。按選項的字會發音，選好再提交。",
+  descEn:"100 multiple-choice questions: recognise the past participle spelling of each verb in the table. Tap an option to hear it, then check.",
+  instruction:"選擇正確的過去分詞串法。小心分辨過去式和過去分詞，例如 went / gone。按字會發音！",
+  instructionEn:"Choose the correct past participle spelling. Watch out: past and past participle can differ, e.g. went / gone. Tap a word to hear it!"},
+ {n:3,icon:"🧩",color:"#1e88e5",zh:"填兩個（一）",en:"Fill in Two Forms 1",tag:"✍️ 填空 Fill in",
+  desc:"給你現在式和過去分詞（例如 go ___ gone ___），串出過去式和 -ing 形式。",
+  descEn:"You are given the present and past participle (e.g. go ___ gone ___). Spell the past tense and the -ing form.",
+  instruction:"給你兩個形式，填另外兩個：go ___ gone ___ → go went gone going。按給你的字會發音，幫你想起串法。",
+  instructionEn:"Two forms are given — fill in the other two: go ___ gone ___ → go went gone going. Tap a given word to hear it."},
+ {n:4,icon:"🔍",color:"#7c5cd6",zh:"填兩個（二）",en:"Fill in Two Forms 2",tag:"✍️ 填空 Fill in",
+  desc:"給你任何兩個形式，串出另外兩個。有時現在式也要自己串出來！",
+  descEn:"Any two forms are given — spell the other two. Sometimes you must spell the present form yourself!",
+  instruction:"給你任何兩個形式，填另外兩個。先按字聽讀音，讀出四個形式的順序，再串缺少的兩個。",
+  instructionEn:"Any two forms are given. Tap them to listen, say the four forms in order, then spell the two missing ones."},
+ {n:5,icon:"✏️",color:"#ff8a3d",zh:"串三個（一）",en:"Spell Three Forms 1",tag:"✍️ 串字 Spelling",
+  desc:"給你第一個字，串出後面三個：過去式、過去分詞、-ing 形式。空格下面有字母提示。",
+  descEn:"Given the first word, spell the next three: past, past participle and -ing. Letter hints are shown under each blank.",
+  instruction:"給你第一個字，串後面三個：go → went, gone, going。空格下面有第一個字母和字母數目提示。按第一個字會發音！",
+  instructionEn:"Given the first word, spell the next three: go → went, gone, going. The first letter and number of letters are shown as hints. Tap the first word to hear it!"},
+ {n:6,icon:"👑",color:"#b8860b",zh:"串三個（二）",en:"Spell Three Forms 2",tag:"✍️ 串字 Spelling",
+  desc:"給你第一個字，串出後面三個，今次沒有字母提示。背熟動詞表就做到！",
+  descEn:"Given the first word, spell the next three — no letter hints this time. Learn the verb table by heart!",
+  instruction:"給你第一個字，串後面三個，今次沒有字母提示。按第一個字聽讀音，慢慢想：過去式、過去分詞、-ing。",
+  instructionEn:"Given the first word, spell the next three with no letter hints. Tap the first word to hear it, then think: past, past participle, -ing."}
 ];
 
 /* ---------- question generation: exactly 100 per level ---------- */
-function formQuestion(verb,form){
-  var map={past:"formPast",pp:"formPp",ing:"formIng",pres3:"formPres3"};
-  var label={past:"過去式 Past tense",pp:"過去分詞 Past participle",ing:"-ing 形式 -ing form",pres3:"現在式 Present tense (He / She / It)"};
-  var labelZh={past:"過去式",pp:"過去分詞",ing:"-ing 形式",pres3:"現在式（He / She / It 後面）"};
-  var egZh={past:"昨天我"+phraseZh(verb)+"了。",pp:"我已經"+phraseZh(verb)+"了。",ing:"看！我"+ingPhrase(phraseZh(verb))+"。",pres3:"他每天"+phraseZh(verb)+"。"}[form];
-  var ans={past:verb.past,pp:verb.pp,ing:verb.ing,pres3:verb.pres3}[form];
-  var EG_SPECIAL={
-    be:{past:"Yesterday I …… happy.",pp:"I have …… happy.",ing:"Look! I am …… happy.",pres3:"He …… happy every day."},
-    can:{past:"Yesterday I …… swim.",pres3:"He …… swim every day."},
-    may:{past:"Yesterday I …… go home.",pres3:"He …… go home every day."},
-    cost:{past:"It …… ten dollars yesterday.",pp:"It has …… ten dollars.",ing:"Look! It is …… ten dollars.",pres3:"It …… ten dollars."},
-    happen:{past:"It …… yesterday.",pp:"It has …… already.",ing:"Look! It is …… now.",pres3:"It …… every day."},
-    hurt:{past:"Yesterday my leg …….",pp:"My leg has …….",ing:"Look! My leg is …… now.",pres3:"His leg …… every day."},
-    steal:{past:"The thief …… a pen yesterday.",pp:"The thief has …… a pen.",ing:"Look! The thief is …… a pen.",pres3:"The thief …… a pen every day."}
+function spellZh(v){
+  return v.zh+(v.comp?" · "+v.base+" "+v.comp+"（"+phraseZh(v)+"）":"");
+}
+function baseQuestion(verb,type,tense,given,blanks){
+  var answers={};
+  blanks.forEach(function(k){answers[k]=formWord(verb,k);});
+  var givenWords=given.map(function(k){return formWord(verb,k);});
+  return {
+    verb:verb,type:type,tense:tense,given:given,blanks:blanks,answers:answers,
+    answer:blanks.map(function(k){return answers[k];}).join(", "),
+    zh:spellZh(verb),
+    speakPrompt:givenWords.join(". ")+".",
+    speak:FORMS.map(function(f){return formWord(verb,f.key);}).join(". ")+".",
+    html:"",options:null,form:blanks.length===1?blanks[0]:null,indicator:""
   };
-  var EG_ZH_SPECIAL={
-    be:{past:"昨天我很開心。",pp:"我一直很開心。",ing:"看！我現在很開心。",pres3:"他每天都很開心。"},
-    can:{past:"昨天我能游泳。",pres3:"他每天都能游泳。"},
-    may:{past:"昨天我可以回家。",pres3:"他每天都可以回家。"},
-    cost:{past:"它昨天花費十元。",pp:"它已經花費十元。",ing:"看！它正在花費十元。",pres3:"它花費十元。"},
-    happen:{past:"它昨天發生了。",pp:"它已經發生了。",ing:"看！它現在正在發生。",pres3:"它每天都發生。"},
-    hurt:{past:"昨天我的腿疼痛。",pp:"我的腿已經疼痛。",ing:"看！我的腿現在正在疼痛。",pres3:"他的腿每天都疼痛。"},
-    steal:{past:"小偷昨天偷了一支筆。",pp:"小偷已經偷了一支筆。",ing:"看！小偷正在偷一支筆。",pres3:"小偷每天都偷一支筆。"}
-  };
-  var eg=(EG_SPECIAL[verb.base]&&EG_SPECIAL[verb.base][form])||{past:"Yesterday I …… "+verb.comp+".",pp:"I have …… "+verb.comp+".",ing:"Look! I am …… "+verb.comp+".",pres3:"He …… "+verb.comp+" every day."}[form];
-  if(EG_ZH_SPECIAL[verb.base]&&EG_ZH_SPECIAL[verb.base][form])egZh=EG_ZH_SPECIAL[verb.base][form];
-  var q=mkQ(verb,map[form],"<b>"+label[form]+"</b>："+verb.base+" → ____<br><span style='font-size:.78em'>"+eg+"</span>",ans,"");
-  q.form=form;
-  q.zh="寫出 "+verb.base+"（"+verb.zh+"）的"+labelZh[form]+"。例句意思："+egZh;
-  if(form==="past"&&verb.pastAlt)q.alt=[verb.pastAlt];
-  if(form==="pp"&&verb.ppAlt)q.alt=[verb.ppAlt];
-  q.speak=verb.base+". "+verb.past+". "+verb.pp+". "+verb.ing+".";
-  return q;
 }
-function genFormLevel(verbs,seed){
-  var forms=["past","pp","ing","pres3"],combos=[];
-  verbs.forEach(function(v){forms.forEach(function(f){
-    var val={past:v.past,pp:v.pp,ing:v.ing,pres3:v.pres3}[f];
-    if(val&&val!=="-")combos.push([v,f]);
-  });});
-  return shuffled(combos,seed).slice(0,100).map(function(c){return formQuestion(c[0],c[1]);});
-}
-function genSentenceLevel(recipe,seed){
-  /* recipe: [[tenseKey,count],...] counts sum to 100 */
-  var qs=[],verbs=shuffled(ALL,seed),vi=0,si=0;
-  recipe.forEach(function(pair){
-    var tense=pair[0],count=pair[1];
-    for(var i=0;i<count;i++){
-      var verb;
-      if(tense==="perfSince"||tense==="perfFor"){
-        verb=DURATIVE_VERBS[(vi*7+i*3)%DURATIVE_VERBS.length];
-      }else if(tense==="cont"||tense==="pastcont"||tense==="willcont"||tense==="perf"){
-        do{verb=verbs[vi%verbs.length];vi++;}while(STATIVE[verb.base]);
-      }else{
-        verb=verbs[vi%verbs.length];vi++;
+/* plausible wrong spellings for the recognition levels */
+function wrongSpellings(verb,formKey,seed){
+  var ans=formWord(verb,formKey),alt=formAlt(verb,formKey),b=verb.base;
+  var formCand=[],spellCand=[];
+  FORMS.forEach(function(f){formCand.push(formWord(verb,f.key));}); /* other forms */
+  formCand.push(verb.pres3);
+  spellCand.push(pastRegular(b));                                   /* goed, eated, seed */
+  spellCand.push(b+"ed");                                           /* arriveed */
+  if(/[aeiou]y$/.test(b))spellCand.push(b.slice(0,-1)+"ied");      /* plaied */
+  if(/[^aeiou]y$/.test(b))spellCand.push(b+"ed");                   /* carryed */
+  if(/ed$/.test(ans))spellCand.push(ans.slice(0,-2)+"d");           /* playd, answerd */
+  if(!/ed$/.test(ans))spellCand.push(ans+"ed");                     /* wented */
+  spellCand.push(b+"en");                                           /* goen-type */
+  if(/en$/.test(ans))spellCand.push(ans.slice(0,-2)+"ed");
+  if(/(.)\1/.test(ans))spellCand.push(ans.replace(/(.)\1/,"$1"));   /* writen, stoped */
+  if(DOUBLE[b])spellCand.push(b+"ed");                              /* stoped, cuted */
+  if(DOUBLE[b])spellCand.push(b+b.slice(-1)+"ed");                  /* cutted, hitted */
+  var seen={};
+  function clean(list){
+    var out=[];
+    list.forEach(function(x){
+      if(!x||x==="-")return;
+      var n=norm(x);
+      if(n===norm(ans)||(alt&&n===norm(alt))||seen[n])return;
+      seen[n]=1;out.push(x);
+    });
+    return out;
+  }
+  /* mix: up to two other real forms + plausible misspellings */
+  var forms=shuffled(clean(formCand),seed);
+  var spells=shuffled(clean(spellCand),seed+3);
+  var out=forms.slice(0,2);
+  spells.forEach(function(x){if(out.length<3)out.push(x);});
+  forms.slice(2).forEach(function(x){if(out.length<3)out.push(x);});
+  if(out.length<3){ /* fill with the same form of other verbs */
+    var pool=shuffled(SPELL_VERBS.filter(function(v){return v!==verb;}),seed+5);
+    for(var i=0;i<pool.length&&out.length<3;i++){
+      var w=formWord(pool[i],formKey);
+      if(norm(w)!==norm(ans)&&!(alt&&norm(w)===norm(alt))&&!seen[norm(w)]){
+        seen[norm(w)]=1;out.push(w);
       }
-      var subj=SUBJECTS[(si*5+i)%SUBJECTS.length];si++;
-      if(tense==="qPerf"&&i%2===1&&subj.pl)subj=SUBJECTS[6];
-      var q=buildSentence(verb,subj,tense,i+vi);
-      q.zh=sentenceGloss(verb,subj,tense,q.indicator);
-      qs.push(q);
     }
-  });
-  return shuffled(qs,seed+99);
+  }
+  return out.slice(0,3);
 }
-function genParagraphLevel(recipe,seed,hard){
-  var qs=[],verbs=shuffled(ACTION_VERBS,seed),vi=0;
-  recipe.forEach(function(pair){
-    var tense=pair[0],count=pair[1];
-    for(var i=0;i<count;i++){
-      var verb;
-      if(tense==="perfSince"||tense==="perfFor"){
-        verb=DURATIVE_VERBS[(vi*5+i*2)%DURATIVE_VERBS.length];
-      }else{
-        verb=verbs[vi%verbs.length];vi++;
-      }
-      var who=PARA_NAMES[(vi+i)%PARA_NAMES.length];
-      var q=buildParagraph(verb,who,tense,hard);
-      q.zh=paragraphGloss(verb,who,tense,hard);
-      q.type="mcq";
-      q.options=shuffled([q.answer].concat(distractors(q,seed+vi*13+i)),seed+vi*29+i*7);
-      qs.push(q);
-    }
+function genMcqLevel(formKey,seed){
+  var verbs=shuffled(SPELL_VERBS,seed).slice(0,100);
+  return verbs.map(function(verb,i){
+    var q=baseQuestion(verb,"mcq",formKey==="past"?"formPast":"formPp",["base"],[formKey]);
+    var label=formKey==="past"?"過去式 Past tense":"過去分詞 Past participle";
+    q.html="<b>"+label+"</b>："+esc(verb.base)+" → ?";
+    q.speakPrompt=verb.base+". What is the "+(formKey==="past"?"past tense":"past participle")+" of "+verb.base+"?";
+    q.options=shuffled([q.answers[formKey]].concat(wrongSpellings(verb,formKey,seed+i*17)),seed+i*31);
+    return q;
   });
-  return shuffled(qs,seed+7);
+}
+function genFillLevel(n,seed){
+  var verbs=shuffled(SPELL_VERBS,seed).slice(0,100);
+  var patterns4=[["base","past"],["past","ing"],["base","ing"],["past","pp"]];
+  return verbs.map(function(verb,i){
+    var given;
+    if(n===3)given=["base","pp"];
+    else if(n===4)given=patterns4[i%patterns4.length];
+    else given=["base"];
+    var blanks=FORMS.map(function(f){return f.key;})
+      .filter(function(k){return given.indexOf(k)<0;});
+    var q=baseQuestion(verb,"fill",n<=4?"fill2":"spell3",given,blanks);
+    q.hintLetters=(n===5);
+    if(n<=4){
+      q.html="填上缺少的<b>兩個</b>形式 <span class='en'>Fill in the <b>two</b> missing forms</span>";
+      q.speakPrompt=q.speakPrompt+" Fill in the two missing forms.";
+    }else{
+      q.html="串出後面<b>三個</b>形式 <span class='en'>Spell the next <b>three</b> forms</span>";
+      q.speakPrompt=verb.base+". Spell the past tense, the past participle and the -ing form.";
+    }
+    return q;
+  });
 }
 function genLevel(n){
   switch(n){
-    case 1:return genFormLevel(REG,101);
-    case 2:return genFormLevel(IRR,202);
-    case 3:return genSentenceLevel([["pres",25],["past",25],["cont",25],["perf",25]],303);
-    case 4:return genSentenceLevel([["past",20],["perf",15],["perfSince",15],["perfFor",15],["pastcont",15],["qPerf",10],["negPerf",10]],404);
-    case 5:return genParagraphLevel([["past",20],["pres",20],["cont",20],["perf",20],["will",20]],505,false);
-    case 6:return genParagraphLevel([["pastcont",20],["perfSince",15],["perfFor",15],["goingto",20],["will",15],["perf",15]],606,true);
-    case 7:return genSentenceLevel([["pres",15],["past",20],["cont",15],["perf",15],["will",20],["goingto",15]],707);
-    case 8:return genSentenceLevel([["pastcont",15],["perfSince",10],["perfFor",10],["negPast",15],["negPerf",10],["negWill",10],["qPast",10],["qWill",10],["will",10]],808);
-    case 9:return genSentenceLevel([["willcont",20],["goingto",15],["perf",15],["qPerf",10],["pastcont",15],["pres",10],["past",10],["will",5]],909);
-    case 10:return genSentenceLevel([["pres",10],["past",10],["cont",10],["pastcont",10],["perf",10],["perfSince",8],["perfFor",7],["will",10],["goingto",8],["willcont",7],["negPast",5],["qPerf",5]],1010);
+    case 1:return genMcqLevel("past",101);
+    case 2:return genMcqLevel("pp",202);
+    case 3:return genFillLevel(3,303);
+    case 4:return genFillLevel(4,404);
+    case 5:return genFillLevel(5,505);
+    case 6:return genFillLevel(6,606);
   }
   return [];
 }
@@ -1286,13 +1133,13 @@ var BADGES=[
  {id:"first",icon:"🌟",zh:"第一步",en:"First Step",desc:"答對第一題",descEn:"Answer your first question correctly"},
  {id:"streak5",icon:"🔥",zh:"連對 5 題",en:"On Fire",desc:"連續答對 5 題",descEn:"Get 5 answers right in a row"},
  {id:"streak10",icon:"⚡",zh:"連對 10 題",en:"Super Fast",desc:"連續答對 10 題",descEn:"Get 10 answers right in a row"},
- {id:"level1",icon:"🌱",zh:"默寫高手",en:"Spelling Star",desc:"完成第 1 或第 2 關",descEn:"Finish Level 1 or Level 2"},
- {id:"para",icon:"📖",zh:"閱讀小達人",en:"Reading Star",desc:"完成第 5 或第 6 關",descEn:"Finish Level 5 or Level 6"},
- {id:"future",icon:"🚀",zh:"將來式專家",en:"Future Expert",desc:"完成第 7 關或以上任何一關",descEn:"Finish any level from Level 7 up"},
+ {id:"level1",icon:"👀",zh:"認字高手",en:"Word Spotter",desc:"完成第 1 或第 2 關選擇題",descEn:"Finish Level 1 or Level 2"},
+ {id:"para",icon:"🧩",zh:"填空小達人",en:"Fill-in Star",desc:"完成第 3 或第 4 關",descEn:"Finish Level 3 or Level 4"},
+ {id:"future",icon:"✏️",zh:"串字專家",en:"Spelling Expert",desc:"完成第 5 關串三個形式",descEn:"Finish Level 5: spell three forms"},
  {id:"coins500",icon:"💰",zh:"金幣收藏家",en:"Coin Collector",desc:"儲到 500 金幣",descEn:"Collect 500 coins"},
  {id:"coins1000",icon:"💎",zh:"金幣大富翁",en:"Coin Master",desc:"儲到 1000 金幣",descEn:"Collect 1000 coins"},
  {id:"perfect",icon:"🎯",zh:"接近完美",en:"Nearly Perfect",desc:"一關有 90 題或以上第一次答對",descEn:"Get 90 or more first-try answers in one level"},
- {id:"king",icon:"👑",zh:"動詞大王",en:"Verb King/Queen",desc:"完成第 10 關終極挑戰",descEn:"Finish the Level 10 final challenge"}
+ {id:"king",icon:"👑",zh:"動詞大王",en:"Verb King/Queen",desc:"完成第 6 關串三個形式（無提示）",descEn:"Finish Level 6: spell three forms with no hints"}
 ];
 
 /* ---------- state + student records (kept for this visit) ----------
@@ -1400,6 +1247,24 @@ function speakZhThenEn(zh,en){
     if(en)window.speechSynthesis.speak(mk(en,"en-US"));
   }catch(e){}
 }
+function speakForms(verb){
+  try{
+    if(!window.speechSynthesis)return;
+    window.speechSynthesis.cancel();
+    var voices=window.speechSynthesis.getVoices();
+    var v=voices.filter(function(x){return x.lang&&x.lang.toLowerCase().indexOf("en")===0;})[0];
+    FORMS.forEach(function(f){
+      var u=new SpeechSynthesisUtterance(formWord(verb,f.key));
+      u.lang="en-US";u.rate=.8;if(v)u.voice=v;
+      window.speechSynthesis.speak(u);
+    });
+  }catch(e){}
+}
+/* tap any English word to hear it at once 按字即刻發音 */
+document.addEventListener("click",function(e){
+  var el=e.target.closest?e.target.closest("[data-say-word]"):null;
+  if(el)speak(el.getAttribute("data-say-word"),"en-US");
+});
 if(window.speechSynthesis)window.speechSynthesis.getVoices();
 
 /* ---------- DOM ---------- */
@@ -1500,16 +1365,20 @@ function renderTable(){
   $("tableCount").textContent="共 "+list.length+" 個動詞（全表 132 個：規則動詞 regular "+regTotal+" 個 · 不規則動詞 irregular "+(132-regTotal)+" 個）· Showing "+list.length+" of 132 verbs ("+regTotal+" regular · "+(132-regTotal)+" irregular)";
   $("verbGrid").innerHTML=list.map(function(v){
     var say=[v.base,v.past,v.pp,v.ing].filter(function(x){return x&&x!=="-";}).join(". ")+".";
+    function cell(label,display,word){
+      if(!word||word==="-")return "<div class='form-cell'><span>"+label+"</span><b>"+display+"</b></div>";
+      return "<button class='form-cell' type='button' data-say-word='"+esc(word)+"' aria-label='聽 "+esc(word)+" Listen to "+esc(word)+"'><span>"+label+"</span><b>"+display+" 🔊</b></button>";
+    }
     return "<div class='verb-card'><div class='verb-head'><span class='verb-no'>"+v.no+"</span><span class='pic'>"+v.pic+"</span>"
-      +"<div><div class='base'>"+v.present+"</div><div class='zh'>"+v.zh+" "
+      +"<div><button class='base say-word' type='button' data-say-word='"+esc(v.base)+"' aria-label='聽 "+esc(v.base)+" Listen to "+esc(v.base)+"'>"+v.present+" <span class='spk'>🔊</span></button><div class='zh'>"+v.zh+" "
       +"<span class='kind-tag "+v.kind+"'>"+(v.modal?"情態動詞 Modal":v.kind==="reg"?"規則動詞 Regular":"不規則動詞 Irregular")+"</span></div></div>"
       +"<button class='say' type='button' data-say='"+say+"' aria-label='聽 "+v.base+" Listen to "+v.base+"'>🔊</button></div>"
       +(v.comp?"<div class='verb-phrase'><span class='en'>"+v.base+" "+v.comp+"</span> · "+phraseZh(v)+"</div>":"")
       +"<div class='forms'>"
-      +"<div class='form-cell'><span>現在式 Present (he/she/it)</span><b>"+v.pres3+"</b></div>"
-      +"<div class='form-cell'><span>過去式 Past</span><b>"+v.pastDisplay+"</b></div>"
-      +"<div class='form-cell'><span>過去分詞 Past Participle</span><b>"+v.ppDisplay+"</b></div>"
-      +"<div class='form-cell'><span>現在分詞 Present Participle (-ing)</span><b>"+v.ingDisplay+"</b></div>"
+      +cell("現在式 Present (he/she/it)",v.pres3,v.pres3)
+      +cell("過去式 Past",v.pastDisplay,v.past)
+      +cell("過去分詞 Past Participle",v.ppDisplay,v.pp)
+      +cell("現在分詞 Present Participle (-ing)",v.ingDisplay,v.ing)
       +"</div></div>";
   }).join("")||"<p class='section-sub'>找不到這個動詞，試試其他字。<span class='en-sub'>That verb was not found. Try another word.</span></p>";
   Array.prototype.forEach.call(document.querySelectorAll(".say"),function(b){
@@ -1547,43 +1416,106 @@ function currentQ(){
   var st=levelState(state.current);
   return st.qs[st.idx];
 }
+function renderSlots(q,reveal){
+  $("slots").innerHTML=FORMS.map(function(f){
+    var word=formWord(q.verb,f.key);
+    var label="<label>"+f.zh+"<span class='en'>"+f.en+"</span></label>";
+    if(reveal||q.given.indexOf(f.key)>-1){
+      return "<div class='slot'>"+label
+        +"<button class='word-chip"+(reveal&&q.blanks.indexOf(f.key)>-1?" revealed":"")
+        +"' type='button' data-say-word='"+esc(word)+"' aria-label='聽 "+esc(word)+" Listen to "+esc(word)+"'>"
+        +esc(word)+" <span class='spk'>🔊</span></button></div>";
+    }
+    if(q.type==="fill"){
+      var hint=q.hintLetters
+        ?"<span class='letters'>"+esc(patternOf(word))+"（"+word.length+" 個字母 letters）</span>":"";
+      return "<div class='slot'>"+label
+        +"<input class='slot-input' type='text' data-form='"+f.key+"' autocomplete='off' "
+        +"autocapitalize='none' spellcheck='false' placeholder='拼寫 Spell…' "
+        +"aria-label='"+f.zh+" "+f.en+"' />"+hint+"</div>";
+    }
+    if(q.blanks.indexOf(f.key)>-1){
+      return "<div class='slot'>"+label+"<button class='word-chip target' type='button' disabled>？</button></div>";
+    }
+    return "<div class='slot'>"+label+"<button class='word-chip dim' type='button' disabled>···</button></div>";
+  }).join("");
+  Array.prototype.forEach.call(document.querySelectorAll(".slot-input"),function(inp){
+    inp.addEventListener("keydown",function(e){
+      if(e.key==="Enter"){e.preventDefault();if(!state.answered)checkCurrent();}
+    });
+  });
+}
+function formChipsHTML(verb){
+  return "<div class='form-chips'>"+FORMS.map(function(f){
+    var w=formWord(verb,f.key);
+    return "<button class='form-chip' type='button' data-say-word='"+esc(w)+"'>"+esc(w)
+      +" <span class='spk'>🔊</span><small>"+f.zh+" "+f.en+"</small></button>";
+  }).join("")+"</div>"
+  +"<span class='en-sub'>👆 按字會發音 Tap a word to hear it</span>";
+}
 function showQuestion(){
-  var st=levelState(state.current),q=currentQ(),L=LEVELS[state.current-1];
-  state.attempts=0;state.answered=false;state.hintUsed=false;
+  var st=levelState(state.current),q=currentQ();
+  state.attempts=0;state.answered=false;state.hintUsed=false;state.selectedOpt=null;
   $("progText").textContent="第 "+(st.idx+1)+" / 100 題 Question "+(st.idx+1)+" / 100";
   $("progFill").style.width=st.idx+"%";
   $("progScore").textContent="✅ 答對 Correct: "+st.correct;
   $("qPic").textContent=q.verb.pic;
-  $("qBase").textContent=q.verb.base;
-  $("qZh").textContent=q.verb.zh+(q.verb.comp?" · "+q.verb.comp+" "+compZh(q.verb):"");
+  var baseBtn=$("qBase");
+  baseBtn.setAttribute("data-say-word",q.verb.base);
+  baseBtn.innerHTML=esc(q.verb.base)+" <span class='spk'>🔊</span>";
+  $("qZh").textContent=q.verb.zh;
   var info=TENSE[q.tense];
   $("qTense").textContent=info.zh+" "+info.en;
   Array.prototype.forEach.call(document.querySelectorAll("#miniTl .seg"),function(seg){
-    seg.classList.toggle("hot",info.tl.indexOf(seg.getAttribute("data-seg"))>-1);
+    seg.classList.toggle("hot",q.blanks.indexOf(seg.getAttribute("data-seg"))>-1);
   });
-  var sent=$("qSentence");
-  sent.innerHTML=q.html.replace("____","<span class='blank'>?</span>");
-  sent.classList.toggle("q-para",q.type==="mcq");
+  $("qSentence").innerHTML=q.html;
+  renderSlots(q,false);
   $("qZhMeaning").innerHTML="<b>中文意思 Chinese meaning：</b>"+esc(q.zh||"");
   var fb=$("feedback");fb.className="feedback";fb.innerHTML="";
   $("nextRow").classList.add("hidden");
   $("hintBtn").disabled=false;
+  var check=$("checkBtn");
   if(q.type==="mcq"){
-    $("answerRow").classList.add("hidden");
     var box=$("options");box.classList.remove("hidden");
     box.innerHTML=q.options.map(function(opt,i){
-      return "<button class='opt' type='button' data-opt='"+esc(opt)+"'><span class='letter'>"+"ABCD"[i]+"</span>"+esc(opt)+"</button>";
+      return "<button class='opt' type='button' data-opt='"+esc(opt)+"'><span class='letter'>"+"ABCD"[i]+"</span>"+esc(opt)+" <span class='spk'>🔊</span></button>";
     }).join("");
     Array.prototype.forEach.call(box.querySelectorAll(".opt"),function(b){
-      b.addEventListener("click",function(){submitAnswer(b.getAttribute("data-opt"),b);});
+      b.addEventListener("click",function(){
+        if(state.answered||b.disabled)return;
+        /* tap the word: hear it at once and select it 按字即刻發音並選取 */
+        speak(b.getAttribute("data-opt"),"en-US");
+        state.selectedOpt=b.getAttribute("data-opt");
+        Array.prototype.forEach.call(box.querySelectorAll(".opt"),function(x){
+          x.classList.toggle("selected",x===b);
+        });
+        check.disabled=false;
+        check.innerHTML="✅ 提交 Check：<span class='en'>"+esc(state.selectedOpt)+"</span>";
+      });
     });
+    check.disabled=true;
+    check.innerHTML="👆 先按字聽讀音，再選答案 <span class='en'>Tap a word, then choose</span>";
   }else{
     $("options").classList.add("hidden");
-    $("answerRow").classList.remove("hidden");
-    var input=$("answerInput");
-    input.value="";input.className="";input.disabled=false;
-    $("checkBtn").disabled=false;
-    setTimeout(function(){input.focus();},60);
+    check.disabled=false;
+    check.innerHTML="✅ 提交 Check";
+    var first=document.querySelector(".slot-input");
+    if(first)setTimeout(function(){first.focus();},60);
+  }
+}
+function checkCurrent(){
+  var q=currentQ();
+  if(q.type==="mcq"){
+    if(!state.selectedOpt)return;
+    var btn=document.querySelector(".opt.selected");
+    submitAnswer(state.selectedOpt,btn);
+  }else{
+    var given={};
+    Array.prototype.forEach.call(document.querySelectorAll(".slot-input"),function(inp){
+      given[inp.getAttribute("data-form")]=inp.value;
+    });
+    submitAnswer(given,null);
   }
 }
 function patternOf(answer){
@@ -1592,12 +1524,20 @@ function patternOf(answer){
 function hintHTML(q,strong){
   var info=TENSE[q.tense];
   var h="<div class='hint-box'><b>💡 提示 Hint</b><br>";
-  if(q.indicator)h+="時間詞 Time word：<mark>"+esc(q.indicator)+"</mark><br>";
   h+=esc(info.rule)+"<br><span class='en'>"+esc(info.ruleEn)+"</span>";
-  if(q.form)h+="<br>"+esc(spellingHint(q.verb,q.form));
+  q.blanks.forEach(function(k){
+    if(k==="past"||k==="pp"||k==="ing"){
+      h+="<br><b>"+formLabel(k)+"：</b>"+esc(spellingHint(q.verb,k));
+    }else if(k==="base"){
+      h+="<br><b>"+formLabel(k)+"：</b>想想動詞表第一個字，讀出四個形式就會想起。Think of the first word in the verb table — say the four forms in order.";
+    }
+  });
   if(strong){
-    h+="<br>答案開頭 The answer starts like this：<br><span class='pattern'>"+esc(patternOf(q.answer))+"</span>"
-      +"<br>（共 "+q.answer.replace(/ /g,"").length+" 個字母 · "+q.answer.replace(/ /g,"").length+" letters in total）";
+    h+="<br>答案開頭 The answer starts like this：";
+    q.blanks.forEach(function(k){
+      h+="<br>"+formLabel(k)+"：<span class='pattern'>"+esc(patternOf(q.answers[k]))+"</span>"
+        +"（共 "+q.answers[k].length+" 個字母 · "+q.answers[k].length+" letters）";
+    });
   }
   h+="<br><button class='bigbtn blue' type='button' id='speakHintBtn' style='margin-top:10px'>🔊 聽解釋 Listen to the explanation</button></div>";
   return h;
@@ -1606,7 +1546,7 @@ function bindHintSpeak(q){
   var b=$("speakHintBtn");
   if(b)b.addEventListener("click",function(){
     var info=TENSE[q.tense];
-    speakZhThenEn(info.rule,q.speak);
+    speakZhThenEn(info.rule,q.speakPrompt);
   });
 }
 function coinPop(text){
@@ -1629,14 +1569,39 @@ function confetti(){
     (function(el){setTimeout(function(){el.remove();},3800);})(c);
   }
 }
+function answerOk(q,key,given){
+  if(given==null)return false;
+  if(norm(given)===norm(q.answers[key]))return true;
+  var alt=formAlt(q.verb,key);
+  return !!(alt&&norm(given)===norm(alt));
+}
 function submitAnswer(given,optBtn){
   if(state.answered)return;
   var st=levelState(state.current),q=currentQ();
-  var ok=norm(given)===norm(q.answer)
-    ||(q.alt&&q.alt.some(function(a){return norm(given)===norm(a);}))
-    ||(q.verb.ppAlt&&norm(given)===norm(q.answer.replace(q.verb.pp,q.verb.ppAlt)));
   var fb=$("feedback");
-  if(ok){
+  var perBlank={},allOk=true,anyEmpty=false;
+  if(q.type==="mcq"){
+    perBlank[q.blanks[0]]=answerOk(q,q.blanks[0],given);
+    allOk=perBlank[q.blanks[0]];
+  }else{
+    q.blanks.forEach(function(k){
+      if(!String(given[k]||"").trim())anyEmpty=true;
+      perBlank[k]=answerOk(q,k,given[k]);
+      if(!perBlank[k])allOk=false;
+    });
+    if(anyEmpty){
+      fb.className="feedback show bad";
+      fb.innerHTML="<div class='fb-title'>✏️ 請填好所有空格 Please fill in every blank</div>"
+        +"填好"+q.blanks.length+"個空格再按「提交」。Fill in all "+q.blanks.length+" blanks, then press Check.";
+      var empty=document.querySelector(".slot-input:not(:disabled)");
+      Array.prototype.forEach.call(document.querySelectorAll(".slot-input"),function(inp){
+        if(!inp.value.trim()){inp.classList.add("bad");if(!empty)empty=inp;}
+      });
+      if(empty)empty.focus();
+      return;
+    }
+  }
+  if(allOk){
     state.answered=true;
     var coins=state.attempts===0?10:(state.attempts===1?6:3);
     var firstTry=state.attempts===0;
@@ -1656,14 +1621,14 @@ function submitAnswer(given,optBtn){
     updateTopBar();
     beep([659,784,1047],.35);
     coinPop("🪙 +"+(coins+bonus));
-    if(q.type==="mcq"&&optBtn){optBtn.classList.add("good");disableOptions();}
-    else{var input=$("answerInput");input.classList.remove("bad");input.classList.add("good");input.disabled=true;$("checkBtn").disabled=true;}
-    $("qSentence").innerHTML=q.html.replace("____","<span class='blank' style='color:var(--green);border-color:var(--green)'>"+esc(q.answer)+"</span>");
+    if(q.type==="mcq"&&optBtn){optBtn.classList.remove("selected");optBtn.classList.add("good");disableOptions();}
+    $("checkBtn").disabled=true;
+    renderSlots(q,true);
     $("progScore").textContent="✅ 答對 Correct: "+st.correct;
     var praise=["太棒了！Excellent!","答對了！That's right!","好厲害！Amazing!","做得好！Well done!","非常好！Great job!"][st.correct%5];
     fb.className="feedback show good";
     fb.innerHTML="<div class='fb-title'>🎉 "+praise+" +"+coins+" 金幣 coins"+(bonus?"，連續答對獎勵 Streak bonus +"+bonus+" 金幣 coins 🔥":"")+"</div>"
-      +"<span class='en' style='font-size:1.3rem'>"+esc(q.speak)+"</span>"
+      +formChipsHTML(q.verb)
       +"<span class='en-sub'>中文意思 Chinese meaning："+esc(q.zh||"")+"</span>"
       +(newBadges.length?"<br>🏅 新徽章 New badge："+newBadges.map(function(b){return b.icon+" "+b.zh+" "+b.en;}).join("、"):"");
     $("nextRow").classList.remove("hidden");
@@ -1680,28 +1645,48 @@ function submitAnswer(given,optBtn){
     state.streak=0;updateTopBar();
     beep([220,185],.3);
     var card=$("qcard");card.classList.remove("shake");void card.offsetWidth;card.classList.add("shake");
-    if(q.type==="mcq"&&optBtn){optBtn.classList.add("bad");optBtn.disabled=true;}
-    else{var inp=$("answerInput");inp.classList.add("bad");inp.select();}
+    if(q.type==="mcq"&&optBtn){
+      optBtn.classList.remove("selected");optBtn.classList.add("bad");optBtn.disabled=true;
+      state.selectedOpt=null;
+      $("checkBtn").disabled=true;
+      $("checkBtn").innerHTML="👆 再按另一個字 <span class='en'>Tap another word</span>";
+    }else if(q.type==="fill"){
+      var firstBad=null;
+      Array.prototype.forEach.call(document.querySelectorAll(".slot-input"),function(inp){
+        var k=inp.getAttribute("data-form");
+        if(perBlank[k]){
+          inp.classList.remove("bad");inp.classList.add("good");inp.disabled=true;
+        }else{
+          inp.classList.add("bad");
+          if(!firstBad)firstBad=inp;
+        }
+      });
+      if(firstBad){firstBad.focus();firstBad.select();}
+    }
     fb.className="feedback show bad";
     if(state.attempts>=3){
       state.answered=true;
       stats().answered++;touch();
       if(q.type==="mcq")disableOptions();
-      else{$("answerInput").disabled=true;$("checkBtn").disabled=true;}
-      $("qSentence").innerHTML=q.html.replace("____","<span class='blank' style='color:var(--green);border-color:var(--green)'>"+esc(q.answer)+"</span>");
+      $("checkBtn").disabled=true;
+      renderSlots(q,true);
       fb.innerHTML="<div class='fb-title'>💪 不要緊，記住答案！Never mind — remember the answer!</div>"
-        +"正確答案是 The correct answer is <b class='en' style='font-size:1.4rem'>"+esc(q.answer)+"</b><br>"
-        +"<span class='en' style='font-size:1.25rem'>"+esc(q.speak)+"</span>"
+        +"正確答案是 The correct answer is："
+        +formChipsHTML(q.verb)
         +"<span class='en-sub'>中文意思 Chinese meaning："+esc(q.zh||"")+"</span>"
         +hintHTML(q,false);
       $("nextRow").classList.remove("hidden");
       $("nextBtn").textContent=st.idx>=99?"🏆 看成績 See results":"下一題 Next ➡️";
       $("nextBtn").focus();
     }else{
+      var rightCount=q.blanks.filter(function(k){return perBlank[k];}).length;
       fb.innerHTML="<div class='fb-title'>❌ 再試一次 Try again!</div>"
-         +(state.attempts===1?"想一想時間詞和規則。Think about the time word and the rule.":"多一個提示，看看答案的開頭！Here is another hint — look at how the answer starts!")
+        +(q.type==="fill"&&rightCount>0
+          ?"已經串對 "+rightCount+" 個，綠色的是正確的，再想想紅色的空格。You spelled "+rightCount+" correctly — the green ones are right. Think about the red blanks."
+          :(state.attempts===1
+            ?"想一想四個形式的順序，按給你的字聽讀音。Think about the order of the four forms. Tap a given word to hear it."
+            :"多一個提示，看看答案的開頭！Here is another hint — look at how the answer starts!"))
         +hintHTML(q,state.attempts>=2);
-      if(q.type!=="mcq")$("answerInput").focus();
     }
     bindHintSpeak(q);
   }
@@ -1725,13 +1710,13 @@ function finishLevel(){
   fs.bestFirstTry[n]=Math.max(fs.bestFirstTry[n]||0,st.firstTry);touch();
   var newBadges=[];
   if(n<=2){var a=awardBadge("level1");if(a)newBadges.push(a);}
-  if(n===5||n===6){var b=awardBadge("para");if(b)newBadges.push(b);}
-  if(n>=7){var c=awardBadge("future");if(c)newBadges.push(c);}
+  if(n===3||n===4){var b=awardBadge("para");if(b)newBadges.push(b);}
+  if(n>=5){var c=awardBadge("future");if(c)newBadges.push(c);}
   if(st.firstTry>=90){var d=awardBadge("perfect");if(d)newBadges.push(d);}
-  if(n===10){var e=awardBadge("king");if(e)newBadges.push(e);}
+  if(n===6){var e=awardBadge("king");if(e)newBadges.push(e);}
   updateTopBar();renderLevels();renderRewards();
   beep([523,659,784,1047],.5);confetti();
-  $("resultIcon").textContent=n===10?"👑":"🏆";
+  $("resultIcon").textContent=n===6?"👑":"🏆";
   $("resultTitle").textContent="第 "+n+" 關完成！Level "+n+" completed! "+L.zh+" "+L.en;
   $("resultStars").innerHTML=starsHTML(stars);
   var friends=FRIENDS.filter(function(f){return state.coins>=f.coins;});
@@ -1741,7 +1726,7 @@ function finishLevel(){
     +(friends.length?"動物朋友隊伍 Animal friends："+friends.map(function(f){return f.face+" "+f.zh+" "+f.en;}).join(" · ")+"<br>":"")
     +(newBadges.length?"🏅 新徽章 New badge："+newBadges.map(function(x){return x.icon+" "+x.zh+" "+x.en;}).join("、")+"<br>":"")
     +(stars<3?"再玩一次，第一次答對更多題，可以得到更多星星！<span class='en-sub'>Play again and get more first-try answers to earn more stars!</span>":"三顆星，太厲害了！⭐⭐⭐<span class='en-sub'>Three stars — amazing!</span>");
-  $("resultNext").style.display=n<10?"":"none";
+  $("resultNext").style.display=n<6?"":"none";
   $("recordStatus").className="reg-status";
   $("recordStatus").textContent="";
   $("overlay").classList.add("show");
@@ -1949,7 +1934,7 @@ function aggregateSheet(rows){
     var text=cell(row,idx.text),lm=text.match(/Level\s*(\d+)/i);
     if(!lm)return;
     var n=parseInt(lm[1],10);
-    if(n<1||n>10)return;
+    if(n<1||n>6)return;
     var cm=cell(row,idx.correct).match(/(\d+)\s*\/\s*(\d+)/);
     var rec={score:numVal(cell(row,idx.score)),stars:numVal(cell(row,idx.stars)),
       firstTry:cm?parseInt(cm[1],10):0,answered:cm?parseInt(cm[2],10):0,
@@ -2076,7 +2061,7 @@ function renderRankRows(note){
       +"<div class='rank-stats'>"
       +"<div class='rank-stat score'>"+st.score+"<span>積分 Score</span></div>"
       +"<div class='rank-stat'>⭐ "+st.stars+"<span>星星 Stars</span></div>"
-      +"<div class='rank-stat'>"+st.completed+" / 10<span>完成關卡 Levels done</span></div>"
+      +"<div class='rank-stat'>"+st.completed+" / 6<span>完成關卡 Levels done</span></div>"
       +"<div class='rank-stat'>"+st.firstTry+" / "+st.answered+"（"+firstTryRate(st)+"%）<span>第一次答對 First-try</span></div>"
       +"</div></div>";
   }).join("")
@@ -2173,7 +2158,7 @@ function renderAdminData(note){
       +"<div class='mini-stats'>"
       +"<div class='mini-stat'>"+st.score+"<span>積分 Score</span></div>"
       +"<div class='mini-stat'>⭐ "+st.stars+"<span>星星 Stars</span></div>"
-      +"<div class='mini-stat'>"+st.completed+" / 10<span>完成關卡 Levels done</span></div>"
+      +"<div class='mini-stat'>"+st.completed+" / 6<span>完成關卡 Levels done</span></div>"
       +"<div class='mini-stat'>"+firstTryRate(st)+"%<span>第一次答對率 First-try rate</span></div>"
       +"</div>"
       +"<p class='weak'>第一次答對 First-try correct："+st.firstTry+" / "+st.answered+" 題 questions</p>"
@@ -2287,10 +2272,7 @@ $("adminSearch").addEventListener("input",function(){renderAdminData("");});
 $("adminSort").addEventListener("change",function(){renderAdminData("");});
 $("downloadCsvBtn").addEventListener("click",downloadCsv);
 $("backHome").addEventListener("click",function(){if(state.current)submitRecord(state.current,false);renderLevels();showView("home");});
-$("checkBtn").addEventListener("click",function(){submitAnswer($("answerInput").value,null);});
-$("answerInput").addEventListener("keydown",function(e){
-  if(e.key==="Enter"){e.preventDefault();if(!state.answered)submitAnswer(this.value,null);}
-});
+$("checkBtn").addEventListener("click",function(){if(!state.answered)checkCurrent();});
 document.addEventListener("keydown",function(e){
   if(e.key==="Enter"&&state.answered&&!views.game.classList.contains("hidden")
      &&document.activeElement!==$("nextBtn")&&!$("overlay").classList.contains("show")){
@@ -2299,11 +2281,9 @@ document.addEventListener("keydown",function(e){
 });
 $("nextBtn").addEventListener("click",nextQuestion);
 $("speakBtn").addEventListener("click",function(){
-  var q=currentQ();
-  var text=q.form?(q.verb.base+(q.verb.comp?". "+q.verb.comp:"")+"."):(q.html.replace(/<[^>]+>/g,"").replace("____","..."));
-  speak(text,"en-US");
+  speak(currentQ().speakPrompt,"en-US");
 });
-$("speakAnswerBtn").addEventListener("click",function(){speak(currentQ().speak,"en-US");});
+$("speakAnswerBtn").addEventListener("click",function(){speakForms(currentQ().verb);});
 $("hintBtn").addEventListener("click",function(){
   if(state.answered)return;
   if(!state.hintUsed){state.hintUsed=true;stats().hints++;touch();}
@@ -2321,7 +2301,7 @@ Array.prototype.forEach.call(document.querySelectorAll(".filterbtn"),function(b)
     renderTable();
   });
 });
-$("resultNext").addEventListener("click",function(){$("overlay").classList.remove("show");startLevel(Math.min(10,state.current+1));});
+$("resultNext").addEventListener("click",function(){$("overlay").classList.remove("show");startLevel(Math.min(6,state.current+1));});
 $("resultHome").addEventListener("click",function(){$("overlay").classList.remove("show");renderLevels();showView("home");});
 $("resultAgain").addEventListener("click",function(){$("overlay").classList.remove("show");startLevel(state.current);});
 
